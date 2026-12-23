@@ -11,11 +11,11 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005I birleşik yaşam simülasyonu geçici bireylerde tamamlandı. |
-| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G, 005H ve 005I ayrı deney paketlerinde. |
+| Aşama | 005J tamamlandı. Geçici araştırma bireyleri 20.032. adımda. |
+| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005J ayrı deney paketlerinde. |
 | Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
-| Açık sorun | Besin riskini öğrenmek toplam ölümü azalttı, kıtlıkta açlık kayıpları arttı. Yeni tehlikede eski kaydın etkisi hâlâ maliyetli. |
-| Sıradaki iş | 005J · Aynı geçici bireylerle kıtlıkta ne zaman risk alınacağını öğrenmeyi sına. |
+| Açık sorun | Riskli besine daha sık yaklaşma açlık ölümlerini azalttı, enerji kaybı toplam ölümleri artırdı. |
+| Sıradaki iş | 005K · Kıtlık öncesi güvenli besin fırsatlarıyla stok yapmayı sına. |
 
 ### Her yeni deneyden önce ve sonra
 
@@ -32,7 +32,13 @@ Ek keşif kapalıyken geri çağırma eski tehlikelerin dönüşünde ölümleri
 
 Geri çağırma ve ek keşif açıkken besin riskini öğrenmek toplam ölümü 72.288’den 55.671’e düşürdü. Açlık ölümleri 8.314’ten 14.912’ye çıktı. Öğrenenlerin 192’si de her bölüm sonunda güvenli kaynağı doğru sıraladı. Stok ve enerji eşikleri elle belirlendi. Ölümde stok yenilendiğinden açlık ve enerji sonuçlarını birlikte izle.
 
-**005J için** DIBEKGOZ_005I.zip içindeki 005I_gecici_106–108 kayıtlarını koru. Oyun takvimini genişleterek kıtlıkta aralıklı besin fırsatları sun. Aynı birey stok ve hasar geçmişinden ne zaman bekleyeceğini öğrenebiliyor mu? Mevcut kararla karşılaştır. Su, tehlike ve bellek öğrenmesini sürdür. Kişisel kayıt ayrı kalır.
+### 005J · Düzensiz besin fırsatları ve risk alma
+
+005I’nin ek keşif ve geri çağırma açık kolundaki 192 geçici bireyin 11.840. adımından altı eşlenmiş koşulla devam edildi. Besin fırsatlarının beklenen oranı %20 tutuldu. Kısa ve uzun kıtlıklarla, sabit olasılıklı bir bölümle ve kısa kıtlığa dönüşle 8.192 adım oynandı. Su, savunma ve bellek öğrenmesi sürdü.
+
+Stok 1–8 iken riskli kaynakta beklemek veya yaklaşmak için sonraki sekiz adımdaki ölümlerden öğrenen dört durumlu tablo, tek tabloya göre 110 daha az ölüm verdi. 005I kuralı 55.274, dört durumlu tablo 55.717 ölüm verdi. Açlık ölümleri 1.108 azalırken enerji ölümleri 1.551 arttı. Her bölümün sonunda 192/192 birey güvenli kaynağı doğru sıraladı. 19.653. adımdan yeniden başlatma 20.032. adımda kesintisiz koşuyla eşleşti.
+
+**005K için** DIBEKGOZ_005J.zip içindeki 005J_gecici_106–108 durumlarını koru. Aynı bireylerde kıtlık öncesi daha güvenli fırsatları erken değerlendirmenin stok ve darbe maliyetini karşılaştır. Riskli kaynak kararında 005I kuralını referans al. Kişisel bireye aktarım yapılmadı.
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce ana rotayı ve tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -1544,6 +1550,7 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 | 005G | Geçici deney tamamlandı | GRU, görev geçişlerinde eş eğitimli MLP’nin gerisinde kaldı. | 005H · Tehlike belleğinde kayıt seçimini sına. |
 | 005H | Geçici deney tamamlandı | Risk tahminiyle kayıt seçimi bazı dönüşlerde yararlı oldu. Öğrenme dönemi dahil edildiğinde tek kayda karşı genel üstünlük belirsiz kaldı. | 005I · Birleşik yaşamda eski becerilerin korunmasını ve yeni tehlikeye uyumu sına. |
 | 005I | Geçici deney tamamlandı | Birleşik yaşam ve kayıttan devam doğrulandı. Güvenli kaynağı öğrenenlerde kıtlıkta açlık maliyeti arttı. | 005J · Stok ile tehlike arasındaki kararı deneyimle değiştir. |
+| 005J | Geçici deney tamamlandı | Dört durumlu öğrenme 005I’ye göre 443 ek ölüm verdi. | 005K · Daha güvenli fırsatlarla erken stok yapmayı sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
