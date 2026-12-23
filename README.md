@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 003F · İki zaman aralığı, seçilen iki dünyayı ayırdı. Karma gruplarda üstünlük tutarlı değil. |
-| Son deney | [003F](DIBEKGOZ_003F.py) ve [ek deney](DIBEKGOZ_003F_EK.py) · Python 3.12.16, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Sonraki deneyler geçici kopyalarda. |
+| Aşama | 004 · İlk küçük sinir ağı ve tehlike öğrenme deneyi tamamlandı. |
+| Son deney | [004](DIBEKGOZ_004.py) ve [tehlikenin geri dönüşü](DIBEKGOZ_004_EK.py) · Python 3.12.16, NumPy 2.3.5, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). 004 geçici kopyalarda 003D su kararını kullanır. |
 | Canlı durum | Drive'daki 001 kaydı 4.096. adımda okundu, değiştirilmedi. |
-| Kazanım | Aynı kısa vadeli değişim oranına yakın iki dünyayı beş adımlık karşılaştırma ayırdı. Üç seçeneğe çevreye göre puan vermek tek tablodan daha az kayıp üretti. |
-| Sıradaki iş | 003G önerisi · Yeni bir eşik eklemeden önce çevre değiştiğinde yanlış tercihlerin ilk kaç kararda yoğunlaştığını ölç. Algılama gecikmesi ile yanlış yöntem seçimini ayır. |
-| Aktarım | Ek deney geçmiş panelde 16 sınırına karşı 17 ölüm gördü. Kişisel aktarım bekliyor. |
+| Sonuç | İşaret çiftleri karmaşık tehlikeyi yeni birleşimlerde daha az enerji maliyetiyle karşıladı. Ağ güvenli ortamda korunmayı çabuk bıraktı ama tehlike döndüğünde çok hasar aldı. |
+| Sıradaki iş | 004B önerisi · Tehlike ilişkisinin belleği ile o an korunma kararını ayır. Güvenli dönemin bedeli ve tehlike geri geldiğinde ilk 64 adımın hasarı birlikte azalsın. |
+| Açık karar | Sinir ağının kalıcı eklenmesi için üstünlük görülmedi. Karşılaştırma kollarını ve kişisel bireyi koru. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -335,6 +335,50 @@ Her karma grupta 64 akış, her akışta 1.024'er adımlık dört dünya var. Do
 
 İki tablo, aynı seçeneklerle tek tabloyu dört grupta da geçti. 003D'ye göre iki galibiyet, bir eşitlik, bir kayıp var. İki tabloda eski altı dönemin ölüm sayıları 4, 6, 13, 10, 17, 11 oldu. Beşinci dönemde sınır 16. Ek karar tabloları için kalıcı kayıt biçimi henüz yok.
 
+### 004 · Öğrenilebilir tehlike algısı
+
+Biyolojik amigdaladan esinlenen işlevsel soru, bir olay zarar vermeden önce korunmayı öğrenmek ve gereksiz korunmayı bırakmaktır. Biyolojik bir organın benzetimi yapılmadı.
+
+001, 003D, [004](DIBEKGOZ_004.py) ve [004 ek](DIBEKGOZ_004_EK.py) aynı klasörde olmalı. NumPy dışında ek paket yok. Her komut kişisel kayda yazmadan çalışır. İsteğe bağlı `--kayit` ile yalnızca 001 biçimi okunur. İkinci grup ayrı rastgele akışlar kullanır.
+
+```bash
+python -m pip install numpy==2.3.5
+python DIBEKGOZ_004.py
+python DIBEKGOZ_004.py --grup 2
+python DIBEKGOZ_004_EK.py
+python DIBEKGOZ_004_EK.py --grup 2
+```
+
+**Dünya.** Her yaşamda sekiz ikili algının sırası ve kutupları farklı. Su kararları 003D akışından gelir. Yeni tehlike eylemi su politikasını etkilemez. Her kolun kendi enerjisi ve ölüm sayısı var. Korunmak 1, korunmasız tehlike 6 enerji harcatır. Risk tahmini 1/6'yı aşınca korunma seçilir. Öğrenen kollarda yaklaşık her 16 turun birinde zorunlu keşif vardır. Korunulan turda gizli tehlike tahminciye bildirilmez. Hasar sonrası ve korunmasız güvenli turdan sonra çevrim içi güncelleme yapılır. Bu nedenle kollar farklı sayılarda geri bildirim görebilir.
+
+Her grupta 64 ayrı yaşam var. Ağırlıklar paylaşılmıyor. Önce 192 birleşim 16 kez sunulur. Sonra 64 ayrılmış birleşim ilk kez gösterilir. Öğrenme bu sırada da açıktır. Ardından karma 512 tur ve tehlikesiz 1.024 tur gelir. Kural aileleri iki koşulun birlikte oluşması, iki algının farklı olup üçüncü koşulun sağlanması ve rastgele sabit eşlemedir. Tehlikeli birleşim oranı her ailede dörtte birdir.
+
+**İlk görüş.** İki grubun toplamında aile başına 8.192 karar. Tablo yalnız korunma ile hasarın toplam enerji maliyetini gösterir. Düşük değer iyidir. Su ve başlangıç enerjisi bu hesaba girmez.
+
+| Yöntem | İki koşul | Çelişki ve koşul | Rastgele |
+|---|---:|---:|---:|
+| 003D, koruma yok | 11958 | 12354 | 12522 |
+| Sürekli korunma | 8192 | 8192 | 8192 |
+| Tam birleşim tablosu | 11958 | 12354 | 12522 |
+| Doğrusal, 9 parametre | 2573 | 4604 | 9244 |
+| İşaret çiftleri, 37 parametre | 2573 | 2744 | 10441 |
+| 8 girdi, 24 gizli birim, 1 çıkışlı ağ, 241 parametre | 2573 | 4068 | 9408 |
+
+Karmaşık kuralda çift modeli 136 hasar, 5 gereksiz korunma ve 111 ölüm gördü. Ağda bunlar 151, 1254 ve 157 oldu. Çift modeline ikili çarpımlar tasarımcı tarafından verildi. Tek ağ yapısı ve sabit öğrenme hızları sınandı. Bütün sinir ağlarına genellenemez. Rastgele eşlemede yeni birleşimler için sürekli korunma en düşük maliyeti verdi.
+
+**Tehlike geri geldiğinde.** Ek deney son 1.024 turu iki kopyada yürüttü. Birinde tehlike ortadan kalktı, diğerinde devam etti. Ardından aynı olaylar ve aynı tehlike kuralı 512 adım uygulandı. Enerji ve öğrenme sıfırlanmadı. İki grubun karmaşık kural toplamları aşağıdadır.
+
+| Ölçüm | İşaret çiftleri | Sinir ağı |
+|---|---:|---:|
+| Güvenli dönemin ilk 128 adımında gereksiz korunma | 3843 | 5452 |
+| Güvenli dönemin son 128 adımında gereksiz korunma | 3225 | 0 |
+| Tehlike kesintisizken eşlenen ilk 64 adımda hasar | 113 | 115 |
+| Tehlike geri geldiğinde ilk 64 adımda hasar | 363 | 1326 |
+| Tehlike geri geldiğinde ilk 64 adımda ölüm | 80 | 388 |
+| Geri dönüşün son 64 adımında hasar | 125 | 132 |
+
+Ağın korunmayı bırakması tek başına kalıcı uyum sayılmadı. İlişkinin silinmesi ile korunma eşiğinin altına düşmesi ayrıştırılmadı. Geçici dosyadan yalnız risk durumunun 1.024 adımlık devamı aynı olay dizisinde eşleşti. Canlı durum biçimine aktarım yapılmadı.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -381,6 +425,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 003D | Kısmi kazanım | Karma gruplarda en iyi sabit ayar aşıldı. 003C panelinde 17 ölüm sınırı aştı. | Gerçek ve sanal enerji farkını araştır. |
 | 003E | Geçici deney tamamlandı | Enerji farkı yaygın. Müdahalenin etkisi dünyaya bağlı. | Değişim ile gürültüyü ayıran davranışları sına. |
 | 003F | Kısmi kazanım | Çevre ayrımı tek tabloya göre faydalı, 003D karşısında her grupta üstün değil. | Değişimden sonraki kararları zamanına göre incele. |
+| 004 | Geçici deney tamamlandı | Küçük sinir ağı denendi. Tehlikenin geri dönüşünde ilk hasar yüksek. | 004B için ilişki belleği ve güncel korunma ihtiyacını ayır. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
