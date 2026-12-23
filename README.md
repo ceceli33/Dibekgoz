@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004B · Tehlike ilişkisi ve hızlı iç durum deneyi tamamlandı. |
-| Son deney | [004B](DIBEKGOZ_004B.py) · Python 3.12.16, NumPy 2.3.5, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Geçici deneyler 003D su kararını kullanıyor. |
-| Canlı durum | Drive'daki 001 kaydı 4.096. adımda okundu, değiştirilmedi. |
-| Sonuç | Karmaşık oyunda 37 ağırlık ve bir hızlı iç durum en az ölümle sonuçlandı. Basit oyunda gizli katmanlı birleşim önde. |
-| Sıradaki iş | 004C · Güvenli dönemden sonra eski tehlike ile farklı bir tehlikenin dönüşünü ayrı ayrı dene. |
-| Açık karar | İç durumun güncelleme katsayıları elle seçildi. Kişisel bireye aktarım ve kalıcı mimari kararı açık. |
+| Aşama | 004C · Eski deneyimin değişen dünyaya etkisi ölçüldü. |
+| Son deney | [004C](DIBEKGOZ_004C.py) · CPU, NumPy, üç grupta 192 başlangıç |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
+| Canlı durum | Son okuma 4.096. adım. 004C Drive kullanmadan çalıştı. |
+| Sonuç | Çiftler + iç durum aynı kuralda 192/192 başlangıçta daha az, iki değişmiş kuralın her birinde 192/192 başlangıçta daha çok ölüm verdi. Karşılaştırma aynı enerjiyle risk öğrenmesine sıfırdan başlayan kolla yapıldı. |
+| Sıradaki iş | 004D · İlk hasarın eski ilişkiyi ne ölçüde desteklediğini öğrenerek seçici tepki vermeyi dene. |
+| Açık karar | Genel geçerlilik değeri eski işaretleri topluca etkinleştirebiliyor. Kişisel bireye aktarım yapılmadı. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -404,6 +404,35 @@ Her grubun ilk koşusunda geçici risk kaydı yeniden açıldı. Aynı olay dizi
 
 **004C için** aynı öğrenilmiş durumdan iki oyun başlat. Birinde eski kuralı geri getir, diğerinde tehlikeli işaretleri değiştir. İlk 64 adımdaki hasarı, eski işaretlere gereksiz tepkiyi ve toplam ölümü karşılaştır. Tek bir hızlı değer eski ilişkiyi yanlış zamanda canlandırıyor mu?
 
+### 004C · Eski deneyim ne zaman zarar veriyor?
+
+[Deney kodu](DIBEKGOZ_004C.py) · Depo kökünde NumPy ile `python DIBEKGOZ_004C.py --grup 1` çalıştır. Diğer gruplar 2 ve 3. Kayıt gerekmiyor. İsteğe bağlı `--kayit` yalnız okur.
+
+004B karmaşık oyununda 4.672. adımın sonunda aynı durumu üç geçici dünyaya kopyaladık. Her dünyada 256 girdinin 64'ü tehlikeli. Eski tehlikelerle kesişim sırasıyla 64, 0 ve 16. İkinci dünyada üçüncü işaretin kutbu ters, üçüncü dünyada kural başka üç işarete bağlı. Her yöntemin kontrolünde risk sistemi başlangıç ayarlarına döner. Enerji, su, olaylar ve keşif zamanları eşleşir. Aynı kuralda altı yöntemin ilk 64 ve toplam 512 adımlık sonuçları üç grupta da 004B ile eşleşti.
+
+**37 ağırlık ve hızlı iç durum** · 192 başlangıcın toplamı. Her hücrede önce deneyimli kol, sonra sıfırdan başlayan kontrol var. Ölümde enerji yenilenir.
+
+| Kural | İlk 64 adımda hasar | 512 adımda eski ve artık güvenli işaretlere gereksiz tepki | 512 adımda ölüm |
+|---|---:|---:|---:|
+| Aynı | 449 / 2.065 | 0 / 0 | 583 / 1.568 |
+| Üçüncü işaret ters | 2.863 / 2.007 | 22.508 / 1.939 | 3.170 / 1.611 |
+| Bağımsız işaretler | 2.442 / 2.091 | 11.427 / 1.081 | 3.226 / 1.605 |
+
+**İlk hasarın etkisi.** Kutupları değişen oyunda ilk hasarın hemen ardından ağırlıkları aynı tutup eski 64 tehlikenin her birini yeniden puanladık. Hasar öncesi iç değerle 12.288 karşılaştırmanın 42'si (%0,34), güncellenmiş değerle 11.399'u (%92,77) korunma eşiğini geçti. Bu ölçüm keşif zorlaması kapalıyken yapılan ayrı bir taramadır. Oyundaki gerçek eylem sayısı üstteki tabloda. Son 64 adımda hâlâ 2.841 kez eski işaretlere gereksiz tepki verildi.
+
+| Deneyimli yöntem | Aynı kuralda ölüm | Ters işarette ölüm | Bağımsız işaretlerde ölüm |
+|---|---:|---:|---:|
+| 004 ağı | 1.312 | 1.944 | 2.219 |
+| Çiftler | 683 | 3.281 | 3.156 |
+| Ağ + iç durum | 1.119 | 1.981 | 2.152 |
+| Ağ + çiftler | 1.054 | 1.359 | 2.174 |
+| Ağ + çiftler + iç durum | 705 | 1.557 | 2.198 |
+| Çiftler + iç durum | 583 | 3.170 | 3.226 |
+
+Ağ + çiftler ters işarette en az ölüm verdi. Bağımsız işaretlerde altı yöntem de kendi sıfır kontrolünden daha fazla ölüm verdi. İç durum olmadan da eski deneyim zarar verebiliyor. İlk hasar taraması iç değerin anlık etkisini ayırıyor, toplam kaybın ne kadarını açıkladığı henüz bilinmiyor.
+
+**004D için** hasar öncesi ilişki puanını kullanarak eski bilgiyi ne zaman yeniden etkinleştireceğini deneyimden öğrenen küçük bir bağlantı dene. Kural bilgisi verme. Sabit güncelleme, iç durumsuz ve sıfır kontrollerini koru. Aynı kuraldaki kazanımı, değişen dünyalardaki ilk hasarları, eski işaretlere tepkileri ve ölümleri ayrı izle. Yeni başlangıçlarda sınamayı tekrarla.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -452,6 +481,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 003F | Kısmi kazanım | Çevre ayrımı tek tabloya göre faydalı, 003D karşısında her grupta üstün değil. | Değişimden sonraki kararları zamanına göre incele. |
 | 004 | Geçici deney tamamlandı | Küçük sinir ağı denendi. Tehlikenin geri dönüşünde ilk hasar yüksek. | 004B için ilişki belleği ve güncel korunma ihtiyacını ayır. |
 | 004B | Geçici deney tamamlandı | Karmaşık oyunda işaret çiftleri ve hızlı iç durum birlikte en az ölüm verdi. | 004C ile kural değişimini sına. |
+| 004C | Geçici deney tamamlandı | İlk hasar eski tehlikelerin çoğunu yeniden etkinleştirdi. | 004D ile seçici etkinleşmeyi dene. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
