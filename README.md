@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004T · Dört karar eşiği bağımsız bedenlerde sınandı. |
-| Son deney | [004T](DIBEKGOZ_004T.py) · CPU, NumPy |
+| Aşama | 004U · Ölüm nedenine göre eşik güncellemesi sınandı. |
+| Son deney | [004U](DIBEKGOZ_004U.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004T Drive kullanmadan çalıştı. |
-| Sonuç | 0,75 eşiğinde 0,10’a göre yerelde 317 daha az, ortak eğitimde 340 daha fazla ölüm oldu. |
-| Sıradaki iş | 004U · Deneyimle değişen karar eşiğini sına. |
+| Canlı durum | Son okuma 4.096. adım. 004U Drive kullanmadan çalıştı. |
+| Sonuç | 0,75’e göre yerelde 197, ortak eğitimde 531 daha az ölüm. 004N hâlâ önde. |
+| Sıradaki iş | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
 | Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -895,6 +895,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004R | Geçici deney tamamlandı | Yemek hedefiyle 841 daha az açlık ölümü, 115 daha fazla enerji ölümü. | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
 | 004S | Geçici deney tamamlandı | İki panelde de ağ sürekli açık kontrolle adım adım eşleşti. | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
 | 004T | Geçici deney tamamlandı | Sabit eşik değişikliği yeni dünyalara aktarım sorununu çözmedi. | 004U · Deneyimle değişen karar eşiğini sına. |
+| 004U | Geçici deney tamamlandı | Ölümden sonra güncelleme bollukta erken yaklaşmayı azalttı. Kıtlıkta uyum daha yavaş. | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1060,6 +1061,44 @@ Her iki panelde uygun adımların tamamında izin verildi. Sürekli açık kolla
 **Denetim ve karar.** 58. grup ayrıca çalıştırıldı. 004S'nin dört kolundaki dokuz sayaç birebir, uygun adım kayıtları 1e−12 mutlak toleransla eşleşti. 58. grup yeni sonuçlara katılmadı. 004N iki panelde de en az toplam ölümü verdi. Ağın hiç reddetmemesi 0,10 eşiğine bağlıydı. Eşiği değiştirmek aktarım sorununu çözmedi. Drive kullanılmadı.
 
 **004U için.** Test sırasında yalnız gerçekleşmiş deneyimlerden güncellenen bir eşik dene. Ağırlıkları ve kaynak riski tahminini ilk karşılaştırmada sabit tut. Değişen eşik ile sabit eşikleri aynı akışlarda karşılaştır. Ölüm ve açlık yanında ilk uyum süresini de ölç.
+
+
+### 004U · Ölüm nedenine göre değişen erken yaklaşma eşiği
+
+[Deney kodu](DIBEKGOZ_004U.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004U.py --grup 64 65 66 --kaydet`. İsteğe bağlı NPZ dosyasında esik, karar öncesi yüzde puanlarını, ayrim ise 0,75 kolundan ilk eylem farkını gösterir. Sıfır, fark oluşmadığı anlamına gelir.
+
+004T düzeninde 192 yeni başlangıç, üç arka plan ve dört dünya. Her panel ve yöntem için 2.304 koşu var. Her koşu 512 adım eğitim ve 512 adım test içerir. Yerelde eğitim ve test dağılımı aynı. Ortak panelde aynı geçmişten dört dünyaya geçilir. İki panel aynı başlangıçları kullanır. Testte 66 ağ parametresi ve kaynak riski tahmini sabit kalır.
+
+Eşik %75 ile başlar. Açlık ölümünde 10 puan düşer, enerji tükenmesinde 10 puan yükselir ve %10–95 aralığında kalır. Güncelleme yalnız olaydan sonraki kararları etkiler. Beden yenilendiğinde eşik korunur. Enerji çevre veya saldırı nedeniyle bitebilir. Stok da aynı anda biterse enerjiye yazılır. Güncelleme yönünü ve adımını araştırmacı belirledi. Yalnız bir nedeni kullanan iki kontrol ve yönü ters çevrilmiş bir kontrol kendi deneyimleriyle güncellenir.
+
+| Yöntem | Yerel ölüm | Yerel açlık | Ortak ölüm | Ortak açlık |
+|---|---:|---:|---:|---:|
+| Erken kapalı | 28.745 | 10.319 | 27.943 | 10.432 |
+| Erken açık | 28.734 | 8.775 | 27.303 | 8.625 |
+| 004N | 27.840 | 8.859 | 26.786 | 8.765 |
+| 0,10 | 28.734 | 8.775 | 27.303 | 8.625 |
+| 0,50 | 28.565 | 8.788 | 27.325 | 8.660 |
+| 0,75 | 28.386 | 9.045 | 27.683 | 9.386 |
+| 0,90 | 28.533 | 9.942 | 27.983 | 10.430 |
+| İki neden | 28.189 | 9.412 | 27.152 | 9.363 |
+| Yalnız açlık | 28.269 | 8.885 | 27.299 | 8.797 |
+| Yalnız enerji | 28.564 | 9.987 | 27.874 | 10.272 |
+| Ters yön | 28.860 | 9.143 | 27.980 | 9.500 |
+
+Sabit 0,75'e göre yerelde 564 daha az enerji ölümü ve 367 daha çok açlık ölümü görüldü. Ortak eğitimde azalmalar sırasıyla 508 ve 23. Toplam farkın yaklaşık %95 aralığı yerelde −344 ile −51, ortak panelde −709 ile −355. Ortak panelde 0,10'a göre fark −151 ve aralık −350 ile +46. İki nedeni kullanmanın yalnız açlığa üstünlüğü de belirsiz. Başlangıç bazında 12 koşulu birlikte tutan 10.000 eşlenmiş yeniden örnekleme kullanıldı. Çoklu karşılaştırma düzeltmesi yok.
+
+**Ortak geçmişten sonra davranış.** Son 128 adımda uygun erken yaklaşma anları üzerinden izin oranı hesaplandı. İlk uyum göstergesi kıtlıkta üç uygun fırsatta art arda izin, bollukta üç uygun fırsatta art arda rettir. Dünya bilgisi yalnız puanlayıcıya verilir. Süre, bu diziyi tamamlayan koşuların üçüncü karar adımının medyanıdır. Bu gösterge kalıcılığı veya en iyi kararı kanıtlamaz.
+
+| Dünya | 0,75 izin | İki neden izin | Üç karar, iki neden | Medyan adım |
+|---|---:|---:|---:|---:|
+| Kıt, düşük risk | %64,5 | %82,2 | 459/576 | 239 |
+| Kıt, yüksek risk | %61,4 | %77,3 | 427/576 | 269 |
+| Bol, düşük risk | %62,0 | %0,7 | 574/576 | 72 |
+| Bol, yüksek risk | %64,5 | %0,3 | 576/576 | 58 |
+
+**Denetim ve karar.** 61. grup ayrıca tekrarlandı. 004T'nin yedi kolundaki sayaçlar birebir, tahmin kayıtları 1e−12 mutlak toleransla eşleşti. İki panelde de 004N en az toplam ölümü verdi. İlk ölüm öncesinde eşik değişemediği için ilk yaşam süresi sabit 0,75 ile aynı. Drive kullanılmadı.
+
+**004V için.** Ölümden önce gözlenebilen stok kaybı ve doğrudan yaklaşma kaynaklı darbeyle güncellemeyi ayrı ayrı sına. Çevresel enerji kaybını saldırıdan ayır. İlk yaşam süresini ve kıtlıkta açlık ölümlerini 004U ve 004N ile karşılaştır.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
