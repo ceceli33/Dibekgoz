@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 002C ve ek deney tamamlandı. Bu oyunda kendi izini korumak yeterli. |
-| Son deney | [002C](DIBEKGOZ_002C.py) ve [ek karşılaştırma](DIBEKGOZ_002C_EK.py) · Python 3.12.16, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). 002 serisi geçici deneylerde kaldı. |
-| Canlı durum | Drive'da tek kayıt, `Dibekgoz-001/1`. 4.096. adımda doğrulandı. Yeni oturumda dosyadan oku. |
-| Açık soru | Kendi deneyimi tek başına yetmediğinde dış gözlem yararlı oluyor mu? |
-| Sıradaki iş | 003 önerisi · Son su sonucuyla tahmin edilemeyen, seçimden önce dışarıdan görülebilen bir değişiklik tasarla. |
-| İlk karşılaştırma | Kendi izi, dış işaret, ikisi birlikte ve karıştırılmış işaret. Ek yapıyı ancak yeni bir ihtiyaç varsa dene. Kişisel kaydı değiştirme. |
+| Aşama | 003 · Değişim işareti deneyi iki grupta geçti. |
+| Son deney | [003 kodu](DIBEKGOZ_003.py) · Python 3.12.16, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). 002 ve 003 geçici deneylerdir. |
+| Canlı durum | Drive'da tek kayıt, `Dibekgoz-001/1`. 003'te 4.096. adımda doğrulandı, değiştirilmedi. |
+| Kazanım | Önceki deneyim ve zamanında gelen dış işaret birlikte kullanıldığında su bulma yaklaşık %88. |
+| Sıradaki iş | 003 devamı · Aynı yaşam içinde işaretin anlamı değiştiğinde, sayaçları sıfırlamadan toparlanmayı ölç. |
+| Açık karar | 003 için eklenen sekiz satır kalıcı bireye henüz aktarılmadı. Önce geçici kopyada biçim geçişini ve 001'e dönüşü sına. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -209,6 +209,26 @@ Her iki deneme için 001, 002, 002B, 002C ve 002C_EK dosyalarını aynı klasör
 
 Tek geçişte tutarlılık kuralı ilk 256 tercihte %99,2 güvenilir kanal seçti. Bağımsız dünyada 1.024 tercihte %99,8 güvenilir kanal seçmesine rağmen su bulma %49,6 idi. Doğru bilgi ancak gelecekle ilgiliyse işe yarıyor. Ek deneyin 001'e dönüşü tüm kollarda %87,92. Geçici dosyadan 1.024 adım devam eşleşti. Mevcut oyunda dışarıdan gelen bilgi iç deneyime ek yarar sağlamadı. Kişisel bireyde 001 korundu.
 
+### 003 · Önceki deneyim ve dış işaret
+
+[003 dosyasını](DIBEKGOZ_003.py) ve [001 dosyasını](DIBEKGOZ_001.py) aynı klasöre koy. `python DIBEKGOZ_003.py` ilk 4.096 adımı yerelde yeniden oluşturur. İsteğe bağlı `--kayit` yalnızca 001 biçimindeki dosyayı okur. Drive'a yazmaz. Özel kayıt ve yerel başlangıç aynı çıktıyı verdi.
+
+Su her adımda %50 olasılıkla taraf değiştiriyor. Karardan önce gelen iki değerli işaret, tarafın değişip değişmeyeceğini %90 doğrulukla bildiriyor. Akışların yarısında işaretin anlamı ters. Anlam aynı akış içinde sabit. Bireye anlamı, değişim bilgisi ve doğru taraf verilmez. 001'in seçim ve sayım yöntemi korundu. Önceki yön ve sonucun dört olasılığını iki işaretle eşleyen sekiz satırı biz ekledik. Bu durumda hangi yöne gidileceği deneyimle öğrenildi.
+
+Her grupta aynı koşullara maruz kalan beş yöntem, 64 ayrı geçici akış, 512 alışma ve 1.024 ölçüm adımı var. Ölçüm başında enerji yenilenmedi. Öğrenme devam etti. Her satırda iki ayrı grubun sonuçları aynı sırayla verildi.
+
+| Yöntem | Su bulma, grup 1 / grup 2 | Ölçümde toplam ölüm, grup 1 / grup 2 |
+|---|---:|---:|
+| Önceki yön ve sonuç | %50,04 / %49,95 | 3041 / 3051 |
+| Yalnız işaret | %50,11 / %50,44 | 3029 / 2984 |
+| Önceki yön, sonuç ve güncel işaret | **%88,01 / %88,00** | **1 / 0** |
+| Bağımsız rastgele işaret ve önceki deneyim | %49,77 / %50,25 | 3080 / 3006 |
+| Bir adım gecikmiş işaret ve önceki deneyim | %50,35 / %50,07 | 2991 / 3033 |
+
+Birleşik yöntem ilk 16 adımda %67,48 ve %67,19 su buldu. Alışma sırasında 3 ve 10 ölüm daha oldu. Aynı yöntemde işaret anlamının iki yönünde de ölçüm başarısı en az %87,93. İşaret kaldırılıp 001'in eski satırlarına yönlendirildiğinde başarı %87,95 ve %88,07 oldu. Bu yönlendirme kodla sağlandı. Geçici kayıttan devam 1.024 adımda eşleşti.
+
+İki grup da şu eşikleri geçti. Her işaret anlamında en az %80 su, en iyi kontrolün en az 20 yüzde puanı üzerinde başarı, akış başına en fazla 0,25 ölçüm ölümü, kontrollerde %47–53 ve 001'e dönüşte en az %85,95 su. Sonuç bu oyunda iki bilgi kaynağını birlikte kullanmanın yararını gösteriyor. Yeni bellek yapısının kendiliğinden geliştiği veya öğrenilen ilişkinin kişisel kayda geçtiği anlamına gelmiyor.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -249,6 +269,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 002 | Geçici deney geçti | Boş bekleme iz kaybettirmedi. İki kanalda seçim öğrenildi, %87,02 su bulundu. 001'e dönüş korundu. | Güvenilir kanal değişince uyumu ölç. Canlı biçime henüz geçme. |
 | 002B | Geçici deney tamamlandı | Kayıp sayacı değişime uydu. Sabit ortamda daha çok ölüm görüldü. | 002C için güvenli yön değiştirmeyi araştır. |
 | 002C | Tamamlandı | Enerji kuralları bütün koşulları geçmedi. 001 iç izi ek deneyde yeterliydi. | 003 için dış bilginin işe yaradığı dünyayı tasarla. |
+| 003 | Geçici deney geçti | Zamanında gelen işaret ve geçmiş deneyim birlikte %88 su buldu. | Aynı yaşam içinde işaretin anlamını değiştir. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
