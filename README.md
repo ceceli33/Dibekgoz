@@ -253,3 +253,9 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
 Bir sonraki ajan yeni bir oturumda şu soruyu yanıtlayabilmeli. **Dibekgoz bugün ne yapabiliyor, hangi ihtiyaç karşısında zorlanıyor ve sıradaki küçük deneme bu konuda bize ne öğretecek?**
+
+## Lisans
+
+Telif hakkı © 2026 Mustafa Akbaş · [AkbasCore Araştırma Yazılımı Lisansı — Dibekgoz](LICENSE.md)
+
+Araştırma, eğitim ve bağımsız deneylere izin verilir. Son tamamlanmış mali yılda bağlı kuruluşlarla birlikte konsolide yıllık brüt geliri **50.000.000 ABD dolarının altında** olanlar ayrıca ticari lisans almadan ticari kullanım yapabilir. Gelir **50.000.000 ABD dolarına eşit veya daha yüksekse** ticari kullanım için Mustafa Akbaş’tan ayrı ticari lisans alınmalıdır. Kapsam ve diğer koşullar için [tam metni](LICENSE.md) okuyun.
