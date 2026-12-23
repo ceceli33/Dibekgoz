@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004Y · İki görevin ayrı çıkışları ve ortak katmanın korunması sınandı. |
-| Son deney | [004Y](DIBEKGOZ_004Y.py) · CPU, NumPy |
+| Aşama | 004Z · Görev adı verilmeden iki çıkış arasında seçim sınandı. |
+| Son deney | [004Z](DIBEKGOZ_004Z.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004Y Drive kullanmadan çalıştı. |
-| Sonuç | Dönüşte ortak katman sabitken doğrulama %88,71 kaldı. Besin tekrarı ölüm sayısını 1.549’dan 1.592’ye çıkardı. |
-| Sıradaki iş | 004Z · Görev adı verilmeden çıkış seçimini sına. |
-| Açık karar | Çıkışı henüz deneyci seçiyor. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004Z Drive kullanmadan çalıştı. |
+| Sonuç | Yuvarlanmış gözlemlerle %90,87 seçim doğruluğu. Ham girdide görevi ele veren sayısal ipucu bulundu. |
+| Sıradaki iş | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
+| Açık karar | Seçici eğitimde görev etiketlerini gördü. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -900,6 +900,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004W | Geçici deney tamamlandı | Sabit stokta dış keşif ek maliyet getirdi. Sıklık koşulu bolluktaki kaybı azalttı. | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
 | 004X | Geçici deney tamamlandı | Tam aktarım geride kaldı. Gizli aktarım ve eski çıkışla dönüş yeni panelde sınanacak. | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
 | 004Y | Geçici deney tamamlandı | İki çıkışlı 84 parametreli ağda dönüşte ortak katmanı sabitlemek doğrulama becerisini korudu. | 004Z · Görev adı verilmeden çıkış seçimini sına. |
+| 004Z | Geçici deney tamamlandı | Görev geçişinde yuvarlanmış seçici %90,93 doğruluk verdi. | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1234,6 +1235,35 @@ Tek çıkışlı ağda 66, ayrı çıkışlı ağda 48 ortak ve görev başına 
 **Denetim.** İlk sonuçlardan sonra aynı 192 başlangıçta farklı rastgele akıştan 98.304 yeni soru eklendi. Tek çıkış 1.303, iki görevde de güncellenen ortak katman 123 doğru kaybetti. Diğer üç kol değişmedi. Bu ek soru testi yeni bireylerden oluşmaz. İlk ölçümler yeniden çalıştırıldığında birebir eşleşti. 73. grupta 004X'in karşılık gelen ilk doğrulama sayıları ve besine dönüş sayaçları doğrulandı. Bu grup ana sonuçlara katılmadı. Aralıklar başlangıç bazında 10.000 eşlenmiş yeniden örneklemeden gelir. Çoklu karşılaştırma düzeltmesi yapılmadı. Drive kullanılmadı.
 
 **004Z için.** Görev adı verilmeden iki çıkış arasında seçim yapmayı sına. Deneycinin doğru çıkışı seçtiği koşulu, rastgele ve daima aynı çıkışı seçen kontrolleri koru. Görev değişimini ele veren sabit sıra ve veri biçimi ipuçlarını denetle. İki görevin başarısını ve geçişten sonraki hata sayısını ayrı raporla.
+
+
+### 004Z · Görev adı verilmeden çıkış seçimi
+
+[Deney kodu](DIBEKGOZ_004Z.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004Z.py --grup 79 80 81 --kaydet`. NPZ kaydı isteğe bağlı.
+
+**Düzen.** 192 yeni başlangıçta 004Y'nin dönüşte ortak katmanı sabit tutulan ağını yeniden eğittik. A besin, B doğrulama görevi. Test boyunca 84 ağ parametresi sabit. Her başlangıç için 512 A ve 512 B girdisi rastgele karıştırıldı. Her görevin kendi iç sırası korundu. B'de 16 adayın dördü doğrulandı. Seçiciye yalnız tek gözlem verildi. Blok boyutu, zaman, önceki seçim ve görev adı verilmedi. İki görevin eylem kurallarını, bedenini ve bütçesini simülatör yönetiyor. Seçici yalnız hangi çıkış puanının kullanılacağını belirliyor.
+
+**Seçici.** Her birey için eşit öncüllü Gauss saf Bayes sınıflandırıcısı kullanıldı. Görev başına 508 etiketli eğitim gözlemiyle her girdinin ortalama ve varyansı hesaplandı. Varyans alt sınırı 0,01. Bu 20 ek sayı ağın dışında saklanır. A girdileri eğitim geçmişinden, B girdileri aynı dağılımdan ayrı bir eğitim çekilişinden gelir. Görev ayrımı gözetimli öğrenildi.
+
+| Yöntem | Doğru çıkış | Geçişte doğru çıkış | A ölüm | B doğru / 98.304 |
+|---|---:|---:|---:|---:|
+| Görev adı verilen kontrol | %100 | %100 | 1.588 | 87.300 |
+| Hep A | %50 | %50,00 | 1.588 | 81.449 |
+| Hep B | %50 | %50,00 | 1.698 | 87.300 |
+| Rastgele | %50,05 | %50,19 | 1.636 | 82.239 |
+| Öğrenen, ham | %91,58 | %91,61 | 1.591 | 86.058 |
+| Öğrenen, yuvarlanmış | %90,87 | %90,93 | 1.592 | 85.876 |
+| İlk sayının 1/12 katı olması, ham | %100 | %100 | 1.588 | 87.300 |
+| Aynı kontrol, yuvarlanmış | %50 | %50,00 | 1.588 | 81.449 |
+| Öğrenen, yuvarlanmış, ilk sayı yok | %90,87 | %90,89 | 1.591 | 86.006 |
+
+**Biçim kontrolü.** Stok 1/12 aralıklarla kodlandığı için ilk girdinin 12 katının tam sayıya uzaklığı ham görevleri ayırmaya yetti. Ana yorum için yalnız seçicinin eğitim ve test girdileri en yakın 0,25'e yuvarlandı. Asıl çıkışlar her kolda ham girdileri aldı. İlk girdiyi seçiciden çıkarma kontrolü sonuçlar görüldükten sonra eklendi. Diğer girdilerin dağılımları hâlâ farklıdır. Bu sonuç görevin amacını kavradığını veya başka ortamlara genelleyeceğini kanıtlamaz.
+
+**Hata maliyeti.** Yuvarlanmış seçici 98.085 görev değişiminin ilk gözleminde 8.893 hata yaptı. Tüm adımlarda A'da 9.314, B'de 8.628 yanlış çıkış seçti. Rastgele seçime göre 44 daha az ölüm (yaklaşık %95 fark aralığı −75 ile −13) ve 3.637 daha fazla doğru yanıt (+3.459 ile +3.814) elde edildi. Görev adı verilen kontrole göre 4 fazla ölüm (−2 ile +10) ve 1.424 daha az doğru yanıt (−1.535 ile −1.316) görüldü. 10.000 eşlenmiş yeniden örneklemede birim başlangıçtır. Çoklu karşılaştırma düzeltmesi yok.
+
+**Denetim.** 76. grupta görev adı verilen kolun besin sayaçları ve doğrulama sonuçları 004Y ile birebir eşleşti. Bu grup ana sonuçlara dahil edilmedi. İlk sayıyı çıkarma kontrolü eklenince önceki sekiz kolun kayıtları değişmedi. Drive kullanılmadı.
+
+**005A için öneri.** İki görevin gözlem dağılımlarını birbirine yaklaştır. Görevlerin birkaç adım sürdüğü ve beklenmedik anlarda değiştiği bir ortamda tek gözlem ile geçmiş sonuçları kullanan seçiciyi karşılaştır. Geçişten sonraki toparlanmayı ve iki görevdeki kaybı ayrı ölç.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
