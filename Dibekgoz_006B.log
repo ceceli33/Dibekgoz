@@ -1,0 +1,123 @@
+Dibekgoz 006B-Drive-GitHub-1.2 · [CudaDevice(id=0)]
+Mounted at /content/drive
+Drive özel kayıt • GitHub herkese açık model • okul/006B/son.npz
+GitHub anahtarı yok. Yalnızca Drive kullanılacak.
+Drive klasörü /content/drive/MyDrive/Dibekgoz/006B · Tek oturum kullan.
+İlk Craftax dersi · öğrenci 005R-106-4-0 · sabit 006A kaydından içe aktarıldı (85.568 eski oyun adımı; Craftax sayaçları 0'dan başlar)
+Ön kontrol tamam · eski 256 girdi farkı 2.1e-07 · derleme+ilk güncelleme 53 sn · sonraki güncelleme 0.46 sn (≈17,713 geçiş/sn) · kayıt 1.16 MB
+Devam sınaması · kaydet/yükle bire bir · 2 güncelleme ile 1+yükle+1: tam sayılar aynı, en büyük kayan nokta farkı 1.5e-08
+1. ders · 60 dk eğitim · başlangıç: 0 güncelleme, 0 Craftax geçişi
+Yüklenen ağırlık kimliği b6c9a08a8e4d4379
+Sabit 64 test dünyasında başlangıç ölçümü (39 sn, bölüm sınırı 2048):
+  başlangıç                yaşam   160.7 · ölüm 64 (lav 0) · bitmeyen 0 · ölüm/1000 6.22 · ödül 2.08 · başarım 2.98 · su 27 · besin 1 · ilk su 15/64 (ortanca 160. adım) · ilk besin 1/64 (ortanca 118. adım)
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 61 güncelleme
+  1.0 dk · geçiş 991,232 · bölüm 6125 · yaşam 161 · başarım 4.16 · su/besin 3885/328 · ölüm/1000 6.18 · bellek 32+32 (yazma 885, silme 821, okuma %86) · kapı eski 0.122 yeni 0.132 · KL 0.0018 · entropi 2.15 · değer kaybı 0.070 · gradyan 0.40
+  2.0 dk · geçiş 1,966,080 · bölüm 6000 · yaşam 162 · başarım 4.57 · su/besin 6622/211 · ölüm/1000 6.15 · bellek 32+32 (yazma 811, silme 811, okuma %86) · kapı eski 0.129 yeni 0.137 · KL 0.0061 · entropi 2.10 · değer kaybı 0.080 · gradyan 0.50
+  3.0 dk · geçiş 2,957,312 · bölüm 6180 · yaşam 161 · başarım 5.19 · su/besin 9077/228 · ölüm/1000 6.23 · bellek 32+32 (yazma 791, silme 791, okuma %99) · kapı eski 0.135 yeni 0.151 · KL 0.0069 · entropi 1.99 · değer kaybı 0.097 · gradyan 0.60
+  4.0 dk · geçiş 3,948,544 · bölüm 5952 · yaşam 167 · başarım 5.82 · su/besin 9636/337 · ölüm/1000 6.00 · bellek 32+32 (yazma 773, silme 773, okuma %100) · kapı eski 0.141 yeni 0.164 · KL 0.0040 · entropi 1.89 · değer kaybı 0.109 · gradyan 0.55
+  5.0 dk · geçiş 4,939,776 · bölüm 5868 · yaşam 169 · başarım 6.45 · su/besin 9042/429 · ölüm/1000 5.92 · bellek 32+32 (yazma 786, silme 786, okuma %100) · kapı eski 0.148 yeni 0.181 · KL 0.0039 · entropi 1.75 · değer kaybı 0.136 · gradyan 0.59
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 660 güncelleme
+  6.0 dk · geçiş 5,922,816 · bölüm 5475 · yaşam 180 · başarım 7.24 · su/besin 9403/684 · ölüm/1000 5.57 · bellek 32+32 (yazma 861, silme 861, okuma %100) · kapı eski 0.155 yeni 0.200 · KL 0.0040 · entropi 1.55 · değer kaybı 0.155 · gradyan 0.91
+  7.0 dk · geçiş 6,922,240 · bölüm 4830 · yaşam 207 · başarım 8.31 · su/besin 10189/1179 · ölüm/1000 4.83 · bellek 32+32 (yazma 897, silme 897, okuma %100) · kapı eski 0.161 yeni 0.219 · KL 0.0046 · entropi 1.51 · değer kaybı 0.165 · gradyan 0.74
+  8.0 dk · geçiş 7,921,664 · bölüm 4442 · yaşam 225 · başarım 9.21 · su/besin 11270/2063 · ölüm/1000 4.44 · bellek 32+32 (yazma 924, silme 924, okuma %100) · kapı eski 0.166 yeni 0.231 · KL 0.0033 · entropi 1.44 · değer kaybı 0.143 · gradyan 0.60
+  9.1 dk · geçiş 8,912,896 · bölüm 4126 · yaşam 240 · başarım 9.86 · su/besin 12358/4217 · ölüm/1000 4.16 · bellek 32+32 (yazma 914, silme 914, okuma %100) · kapı eski 0.174 yeni 0.247 · KL 0.0045 · entropi 1.36 · değer kaybı 0.144 · gradyan 0.56
+ 10.1 dk · geçiş 9,912,320 · bölüm 4089 · yaşam 245 · başarım 10.33 · su/besin 12111/5718 · ölüm/1000 4.09 · bellek 32+32 (yazma 872, silme 872, okuma %100) · kapı eski 0.180 yeni 0.261 · KL 0.0041 · entropi 1.32 · değer kaybı 0.140 · gradyan 0.66
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 1265 güncelleme
+ 11.1 dk · geçiş 10,919,936 · bölüm 3982 · yaşam 253 · başarım 10.69 · su/besin 12276/6621 · ölüm/1000 3.95 · bellek 32+32 (yazma 904, silme 904, okuma %100) · kapı eski 0.188 yeni 0.275 · KL 0.0034 · entropi 1.37 · değer kaybı 0.136 · gradyan 0.79
+ 12.1 dk · geçiş 11,927,552 · bölüm 3906 · yaşam 257 · başarım 11.04 · su/besin 12524/6877 · ölüm/1000 3.88 · bellek 32+32 (yazma 912, silme 912, okuma %100) · kapı eski 0.195 yeni 0.287 · KL 0.0057 · entropi 1.28 · değer kaybı 0.146 · gradyan 0.85
+ 13.1 dk · geçiş 12,918,784 · bölüm 3756 · yaşam 264 · başarım 11.29 · su/besin 12288/7105 · ölüm/1000 3.79 · bellek 32+32 (yazma 889, silme 889, okuma %100) · kapı eski 0.203 yeni 0.295 · KL 0.0029 · entropi 1.25 · değer kaybı 0.147 · gradyan 0.64
+ 14.1 dk · geçiş 13,918,208 · bölüm 3715 · yaşam 269 · başarım 11.67 · su/besin 12421/7326 · ölüm/1000 3.72 · bellek 32+32 (yazma 849, silme 849, okuma %100) · kapı eski 0.211 yeni 0.304 · KL 0.0032 · entropi 1.22 · değer kaybı 0.132 · gradyan 0.63
+ 15.1 dk · geçiş 14,909,440 · bölüm 3521 · yaşam 281 · başarım 11.90 · su/besin 12669/7271 · ölüm/1000 3.55 · bellek 32+32 (yazma 815, silme 815, okuma %100) · kapı eski 0.217 yeni 0.310 · KL 0.0044 · entropi 1.25 · değer kaybı 0.112 · gradyan 0.98
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 1872 güncelleme
+ 16.1 dk · geçiş 15,900,672 · bölüm 3554 · yaşam 279 · başarım 11.95 · su/besin 12384/7748 · ölüm/1000 3.59 · bellek 32+32 (yazma 838, silme 838, okuma %100) · kapı eski 0.224 yeni 0.314 · KL 0.0080 · entropi 1.23 · değer kaybı 0.115 · gradyan 0.87
+ 17.1 dk · geçiş 16,883,712 · bölüm 3492 · yaşam 282 · başarım 12.10 · su/besin 11662/7581 · ölüm/1000 3.55 · bellek 32+32 (yazma 779, silme 779, okuma %100) · kapı eski 0.229 yeni 0.320 · KL 0.0042 · entropi 1.21 · değer kaybı 0.142 · gradyan 0.73
+ 18.1 dk · geçiş 17,874,944 · bölüm 3416 · yaşam 290 · başarım 12.34 · su/besin 12274/8171 · ölüm/1000 3.45 · bellek 32+32 (yazma 766, silme 766, okuma %100) · kapı eski 0.235 yeni 0.321 · KL 0.0067 · entropi 1.21 · değer kaybı 0.134 · gradyan 0.72
+ 19.1 dk · geçiş 18,874,368 · bölüm 3474 · yaşam 288 · başarım 12.48 · su/besin 12413/8237 · ölüm/1000 3.48 · bellek 32+32 (yazma 766, silme 766, okuma %100) · kapı eski 0.240 yeni 0.325 · KL 0.0054 · entropi 1.14 · değer kaybı 0.159 · gradyan 0.87
+ 20.1 dk · geçiş 19,857,408 · bölüm 3239 · yaşam 304 · başarım 12.71 · su/besin 12821/7953 · ölüm/1000 3.29 · bellek 32+32 (yazma 748, silme 748, okuma %100) · kapı eski 0.247 yeni 0.330 · KL 0.0059 · entropi 1.20 · değer kaybı 0.139 · gradyan 0.84
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 2474 güncelleme
+ 21.1 dk · geçiş 20,832,256 · bölüm 3317 · yaşam 293 · başarım 12.88 · su/besin 11905/7876 · ölüm/1000 3.40 · bellek 32+32 (yazma 763, silme 763, okuma %100) · kapı eski 0.251 yeni 0.337 · KL 0.0028 · entropi 1.21 · değer kaybı 0.130 · gradyan 0.84
+ 22.1 dk · geçiş 21,823,488 · bölüm 3259 · yaşam 304 · başarım 12.99 · su/besin 12533/7983 · ölüm/1000 3.29 · bellek 32+32 (yazma 808, silme 808, okuma %100) · kapı eski 0.254 yeni 0.343 · KL 0.0045 · entropi 1.18 · değer kaybı 0.123 · gradyan 0.83
+ 23.1 dk · geçiş 22,822,912 · bölüm 3342 · yaşam 299 · başarım 13.10 · su/besin 12641/8061 · ölüm/1000 3.34 · bellek 32+32 (yazma 776, silme 776, okuma %100) · kapı eski 0.260 yeni 0.350 · KL 0.0058 · entropi 1.10 · değer kaybı 0.156 · gradyan 0.76
+ 24.1 dk · geçiş 23,814,144 · bölüm 3182 · yaşam 312 · başarım 13.30 · su/besin 12329/8148 · ölüm/1000 3.21 · bellek 32+32 (yazma 788, silme 788, okuma %100) · kapı eski 0.265 yeni 0.361 · KL 0.0043 · entropi 1.13 · değer kaybı 0.123 · gradyan 0.67
+ 25.1 dk · geçiş 24,805,376 · bölüm 3190 · yaşam 310 · başarım 13.40 · su/besin 11755/7984 · ölüm/1000 3.22 · bellek 32+32 (yazma 804, silme 804, okuma %100) · kapı eski 0.269 yeni 0.364 · KL 0.0066 · entropi 1.08 · değer kaybı 0.133 · gradyan 0.63
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 3075 güncelleme
+ 26.1 dk · geçiş 25,788,416 · bölüm 3118 · yaşam 315 · başarım 13.45 · su/besin 13164/7914 · ölüm/1000 3.17 · bellek 32+32 (yazma 806, silme 806, okuma %100) · kapı eski 0.273 yeni 0.370 · KL 0.0034 · entropi 1.22 · değer kaybı 0.105 · gradyan 0.53
+ 27.1 dk · geçiş 26,787,840 · bölüm 3194 · yaşam 314 · başarım 13.56 · su/besin 12367/7974 · ölüm/1000 3.20 · bellek 32+32 (yazma 782, silme 782, okuma %100) · kapı eski 0.276 yeni 0.375 · KL 0.0050 · entropi 1.11 · değer kaybı 0.133 · gradyan 0.88
+ 28.2 dk · geçiş 27,770,880 · bölüm 3061 · yaşam 322 · başarım 13.70 · su/besin 12518/7735 · ölüm/1000 3.11 · bellek 32+32 (yazma 810, silme 810, okuma %100) · kapı eski 0.280 yeni 0.378 · KL 0.0023 · entropi 0.98 · değer kaybı 0.144 · gradyan 0.65
+ 29.2 dk · geçiş 28,770,304 · bölüm 3046 · yaşam 328 · başarım 13.72 · su/besin 12920/7532 · ölüm/1000 3.05 · bellek 32+32 (yazma 786, silme 786, okuma %100) · kapı eski 0.283 yeni 0.386 · KL 0.0035 · entropi 1.17 · değer kaybı 0.122 · gradyan 0.63
+ 30.2 dk · geçiş 29,777,920 · bölüm 3136 · yaşam 321 · başarım 13.82 · su/besin 13544/7671 · ölüm/1000 3.11 · bellek 32+32 (yazma 829, silme 829, okuma %100) · kapı eski 0.286 yeni 0.393 · KL 0.0059 · entropi 1.03 · değer kaybı 0.113 · gradyan 0.74
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 3678 güncelleme
+ 31.2 dk · geçiş 30,777,344 · bölüm 3086 · yaşam 323 · başarım 13.82 · su/besin 13131/8002 · ölüm/1000 3.09 · bellek 32+32 (yazma 820, silme 820, okuma %100) · kapı eski 0.288 yeni 0.397 · KL 0.0048 · entropi 1.18 · değer kaybı 0.116 · gradyan 0.84
+ 32.2 dk · geçiş 31,760,384 · bölüm 3038 · yaşam 322 · başarım 13.82 · su/besin 12086/7815 · ölüm/1000 3.09 · bellek 32+32 (yazma 761, silme 761, okuma %100) · kapı eski 0.290 yeni 0.399 · KL 0.0024 · entropi 1.20 · değer kaybı 0.132 · gradyan 0.72
+ 33.2 dk · geçiş 32,759,808 · bölüm 3032 · yaşam 333 · başarım 14.03 · su/besin 13122/7763 · ölüm/1000 3.03 · bellek 32+32 (yazma 811, silme 811, okuma %100) · kapı eski 0.293 yeni 0.407 · KL 0.0030 · entropi 1.14 · değer kaybı 0.117 · gradyan 0.99
+ 34.2 dk · geçiş 33,759,232 · bölüm 2941 · yaşam 336 · başarım 14.05 · su/besin 13424/7960 · ölüm/1000 2.94 · bellek 32+32 (yazma 838, silme 838, okuma %100) · kapı eski 0.297 yeni 0.411 · KL 0.0027 · entropi 1.11 · değer kaybı 0.127 · gradyan 0.70
+ 35.2 dk · geçiş 34,758,656 · bölüm 2964 · yaşam 340 · başarım 14.09 · su/besin 13603/7927 · ölüm/1000 2.97 · bellek 32+32 (yazma 854, silme 854, okuma %100) · kapı eski 0.298 yeni 0.416 · KL 0.0025 · entropi 1.03 · değer kaybı 0.107 · gradyan 0.76
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 4285 güncelleme
+ 36.2 dk · geçiş 35,749,888 · bölüm 3088 · yaşam 322 · başarım 14.13 · su/besin 11535/7979 · ölüm/1000 3.12 · bellek 32+32 (yazma 868, silme 868, okuma %100) · kapı eski 0.302 yeni 0.421 · KL 0.0056 · entropi 1.23 · değer kaybı 0.104 · gradyan 0.77
+ 37.2 dk · geçiş 36,749,312 · bölüm 3109 · yaşam 320 · başarım 14.11 · su/besin 11456/7950 · ölüm/1000 3.11 · bellek 32+32 (yazma 858, silme 858, okuma %100) · kapı eski 0.304 yeni 0.426 · KL 0.0034 · entropi 1.17 · değer kaybı 0.117 · gradyan 0.80
+ 38.2 dk · geçiş 37,756,928 · bölüm 2943 · yaşam 342 · başarım 14.19 · su/besin 12800/8156 · ölüm/1000 2.92 · bellek 32+32 (yazma 878, silme 878, okuma %100) · kapı eski 0.307 yeni 0.428 · KL 0.0031 · entropi 1.29 · değer kaybı 0.107 · gradyan 0.88
+ 39.2 dk · geçiş 38,748,160 · bölüm 3004 · yaşam 330 · başarım 14.31 · su/besin 11778/7993 · ölüm/1000 3.03 · bellek 32+32 (yazma 841, silme 841, okuma %100) · kapı eski 0.310 yeni 0.433 · KL 0.0044 · entropi 1.13 · değer kaybı 0.137 · gradyan 1.00
+ 40.2 dk · geçiş 39,739,392 · bölüm 2826 · yaşam 351 · başarım 14.43 · su/besin 13170/8053 · ölüm/1000 2.85 · bellek 32+32 (yazma 843, silme 843, okuma %100) · kapı eski 0.313 yeni 0.438 · KL 0.0030 · entropi 1.16 · değer kaybı 0.108 · gradyan 0.68
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 4892 güncelleme
+ 41.2 dk · geçiş 40,730,624 · bölüm 2733 · yaşam 362 · başarım 14.41 · su/besin 13386/8230 · ölüm/1000 2.76 · bellek 32+32 (yazma 853, silme 853, okuma %100) · kapı eski 0.315 yeni 0.443 · KL 0.0048 · entropi 1.17 · değer kaybı 0.103 · gradyan 1.20
+ 42.2 dk · geçiş 41,721,856 · bölüm 2786 · yaşam 356 · başarım 14.54 · su/besin 13149/8050 · ölüm/1000 2.81 · bellek 32+32 (yazma 842, silme 842, okuma %100) · kapı eski 0.315 yeni 0.449 · KL 0.0037 · entropi 1.06 · değer kaybı 0.112 · gradyan 0.80
+ 43.2 dk · geçiş 42,713,088 · bölüm 2741 · yaşam 360 · başarım 14.55 · su/besin 12938/8102 · ölüm/1000 2.77 · bellek 32+32 (yazma 818, silme 818, okuma %100) · kapı eski 0.318 yeni 0.454 · KL 0.0051 · entropi 1.25 · değer kaybı 0.085 · gradyan 1.00
+ 44.2 dk · geçiş 43,696,128 · bölüm 2673 · yaşam 369 · başarım 14.62 · su/besin 13235/8076 · ölüm/1000 2.72 · bellek 32+32 (yazma 847, silme 847, okuma %100) · kapı eski 0.319 yeni 0.459 · KL 0.0043 · entropi 1.20 · değer kaybı 0.094 · gradyan 0.98
+ 45.2 dk · geçiş 44,695,552 · bölüm 2895 · yaşam 346 · başarım 14.50 · su/besin 11576/8109 · ölüm/1000 2.90 · bellek 32+32 (yazma 860, silme 860, okuma %100) · kapı eski 0.319 yeni 0.465 · KL 0.0052 · entropi 1.27 · değer kaybı 0.101 · gradyan 0.66
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 5495 güncelleme
+ 46.2 dk · geçiş 45,703,168 · bölüm 2782 · yaşam 362 · başarım 14.61 · su/besin 13356/8070 · ölüm/1000 2.76 · bellek 32+32 (yazma 849, silme 849, okuma %100) · kapı eski 0.322 yeni 0.472 · KL 0.0031 · entropi 1.19 · değer kaybı 0.117 · gradyan 0.90
+ 47.2 dk · geçiş 46,694,400 · bölüm 2794 · yaşam 354 · başarım 14.64 · su/besin 12036/7852 · ölüm/1000 2.82 · bellek 32+32 (yazma 843, silme 843, okuma %100) · kapı eski 0.323 yeni 0.477 · KL 0.0061 · entropi 1.28 · değer kaybı 0.112 · gradyan 1.16
+ 48.2 dk · geçiş 47,693,824 · bölüm 2725 · yaşam 366 · başarım 14.76 · su/besin 13124/7889 · ölüm/1000 2.73 · bellek 32+32 (yazma 852, silme 852, okuma %100) · kapı eski 0.323 yeni 0.482 · KL 0.0038 · entropi 1.15 · değer kaybı 0.141 · gradyan 0.82
+ 49.2 dk · geçiş 48,685,056 · bölüm 2642 · yaşam 376 · başarım 14.76 · su/besin 13781/8135 · ölüm/1000 2.67 · bellek 32+32 (yazma 800, silme 800, okuma %100) · kapı eski 0.326 yeni 0.488 · KL 0.0038 · entropi 1.12 · değer kaybı 0.132 · gradyan 0.67
+ 50.3 dk · geçiş 49,684,480 · bölüm 2715 · yaşam 364 · başarım 14.77 · su/besin 13534/7979 · ölüm/1000 2.72 · bellek 32+32 (yazma 836, silme 836, okuma %100) · kapı eski 0.326 yeni 0.493 · KL 0.0031 · entropi 1.25 · değer kaybı 0.085 · gradyan 0.67
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 6099 güncelleme
+ 51.3 dk · geçiş 50,667,520 · bölüm 2538 · yaşam 389 · başarım 14.78 · su/besin 14234/7744 · ölüm/1000 2.58 · bellek 32+32 (yazma 821, silme 821, okuma %100) · kapı eski 0.326 yeni 0.498 · KL 0.0039 · entropi 1.23 · değer kaybı 0.084 · gradyan 0.67
+ 52.3 dk · geçiş 51,675,136 · bölüm 2738 · yaşam 369 · başarım 14.82 · su/besin 13589/8254 · ölüm/1000 2.72 · bellek 32+32 (yazma 844, silme 844, okuma %100) · kapı eski 0.327 yeni 0.495 · KL 0.0033 · entropi 1.11 · değer kaybı 0.089 · gradyan 0.78
+ 53.3 dk · geçiş 52,666,368 · bölüm 2639 · yaşam 375 · başarım 14.92 · su/besin 14071/8017 · ölüm/1000 2.66 · bellek 32+32 (yazma 793, silme 793, okuma %100) · kapı eski 0.328 yeni 0.497 · KL 0.0045 · entropi 1.17 · değer kaybı 0.109 · gradyan 1.01
+ 54.3 dk · geçiş 53,657,600 · bölüm 2598 · yaşam 381 · başarım 14.97 · su/besin 13748/7952 · ölüm/1000 2.62 · bellek 32+32 (yazma 836, silme 836, okuma %100) · kapı eski 0.327 yeni 0.500 · KL 0.0083 · entropi 1.18 · değer kaybı 0.122 · gradyan 0.83
+ 55.3 dk · geçiş 54,632,448 · bölüm 2616 · yaşam 373 · başarım 14.95 · su/besin 13003/7586 · ölüm/1000 2.68 · bellek 32+32 (yazma 813, silme 813, okuma %100) · kapı eski 0.329 yeni 0.501 · KL 0.0044 · entropi 1.11 · değer kaybı 0.107 · gradyan 0.74
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ara kayıt · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 6701 güncelleme
+ 56.3 dk · geçiş 55,615,488 · bölüm 2555 · yaşam 385 · başarım 15.12 · su/besin 14201/7635 · ölüm/1000 2.60 · bellek 32+32 (yazma 814, silme 814, okuma %100) · kapı eski 0.331 yeni 0.501 · KL 0.0035 · entropi 1.26 · değer kaybı 0.090 · gradyan 0.94
+ 57.3 dk · geçiş 56,598,528 · bölüm 2515 · yaşam 390 · başarım 15.09 · su/besin 13911/7532 · ölüm/1000 2.56 · bellek 32+32 (yazma 831, silme 831, okuma %100) · kapı eski 0.333 yeni 0.507 · KL 0.0042 · entropi 1.32 · değer kaybı 0.096 · gradyan 0.79
+ 58.3 dk · geçiş 57,589,760 · bölüm 2636 · yaşam 377 · başarım 15.00 · su/besin 13205/7687 · ölüm/1000 2.66 · bellek 32+32 (yazma 853, silme 853, okuma %100) · kapı eski 0.333 yeni 0.509 · KL 0.0021 · entropi 1.18 · değer kaybı 0.116 · gradyan 0.96
+ 59.3 dk · geçiş 58,572,800 · bölüm 2529 · yaşam 389 · başarım 15.15 · su/besin 13912/7522 · ölüm/1000 2.57 · bellek 32+32 (yazma 827, silme 827, okuma %100) · kapı eski 0.334 yeni 0.511 · KL 0.0040 · entropi 1.16 · değer kaybı 0.103 · gradyan 0.82
+ 60.0 dk · geçiş 59,269,120 · bölüm 1791 · yaşam 388 · başarım 15.14 · su/besin 9179/5294 · ölüm/1000 2.57 · bellek 32+32 (yazma 575, silme 575, okuma %100) · kapı eski 0.335 yeni 0.511 · KL 0.0022 · entropi 1.22 · değer kaybı 0.095 · gradyan 0.91
+Ders sonu ağırlık kimliği b1f90f5e1e7eacfe · ağırlık değişti True
+  Drive geri okundu · ölçüm öncesi · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 7235 güncelleme
+
+── 1. ders raporu · 64 sabit test dünyası, sınır 2048 adım ──
+  ders başı                yaşam   160.7 · ölüm 64 (lav 0) · bitmeyen 0 · ölüm/1000 6.22 · ödül 2.08 · başarım 2.98 · su 27 · besin 1 · ilk su 15/64 (ortanca 160. adım) · ilk besin 1/64 (ortanca 118. adım)
+  ders sonu                yaşam   393.6 · ölüm 64 (lav 2) · bitmeyen 0 · ölüm/1000 2.54 · ödül 14.60 · başarım 15.50 · su 350 · besin 197 · ilk su 56/64 (ortanca 86. adım) · ilk besin 60/64 (ortanca 90. adım)
+  sonu, eski okuma kapalı  yaşam   316.6 · ölüm 64 (lav 0) · bitmeyen 0 · ölüm/1000 3.16 · ödül 11.10 · başarım 12.00 · su 285 · besin 99 · ilk su 45/64 (ortanca 102. adım) · ilk besin 40/64 (ortanca 92. adım)
+  sonu, eski alarm kapalı  yaşam   409.4 · ölüm 64 (lav 1) · bitmeyen 0 · ölüm/1000 2.44 · ödül 14.65 · başarım 15.55 · su 415 · besin 196 · ilk su 55/64 (ortanca 85. adım) · ilk besin 58/64 (ortanca 88. adım)
+  sonu, yeni bellek kapalı yaşam   422.8 · ölüm 64 (lav 2) · bitmeyen 0 · ölüm/1000 2.37 · ödül 14.24 · başarım 15.14 · su 405 · besin 210 · ilk su 50/64 (ortanca 87. adım) · ilk besin 61/64 (ortanca 84. adım)
+Eşli farklar (ortalama [%95 aralık], aynı dünyalar):
+  son_eksi_baslangic               yaşam +233.0 [+182.5, +289.3] · ödül +12.52 [+11.95, +13.05] · başarım +12.52 [+11.97, +13.05]
+  son_eksi_eski_kapali             yaşam +77.0 [+4.7, +151.0] · ödül +3.50 [+2.55, +4.50] · başarım +3.50 [+2.58, +4.49]
+  son_eksi_yalniz_alarm_kapali     yaşam -15.8 [-62.2, +29.4] · ödül -0.05 [-0.34, +0.25] · başarım -0.05 [-0.34, +0.27]
+  son_eksi_yeni_kapali             yaşam -29.2 [-117.9, +56.3] · ödül +0.36 [-0.33, +1.06] · başarım +0.36 [-0.30, +1.08]
+  Yaşam süresi: arttı.
+  Ham ödül: arttı.
+  Aynı gözlemde eski okuma kapatılınca: ortalama |Δ log-olasılık| 0.9525 · KL 0.47788 · en olası eylem değişimi %23.4
+  Aynı gözlemde yeni okuma kapatılınca: ortalama |Δ log-olasılık| 0.2278 · KL 0.01297 · en olası eylem değişimi %4.7
+Bellek · eski alarm ve 2 anı: salt okunur, her kararda okundu, yazma 0 · yeni: yazma 49511, tazeleme 19, silme 49447, etkin okuma 58,983,033/59,269,120 geçiş, dolu 64/64
+Ders içi ölümler · 203657 (lav 3828); ölüm anında besin 0: 18162, su 0: 86550, enerji 0: 20478. Bunlar eş zamanlılıktır, ölüm nedeni değildir. Süre dolumu 2.
+Yapı · tasarımcının eklediği 97,618 eğitilebilir parametre · kendiliğinden oluşan yapı 0
+Yorum sınırı · Okumayı kapatmanın anlık etkisi, eski bilginin öğrenmeye nedensel katkısını göstermez. Bunun için eski kaydı olmayan eş bir eğitim gerekir; bu derste yapılmadı.
+GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
+  Drive geri okundu · ders sonu · /content/drive/MyDrive/Dibekgoz/006B/son.npz · 7235 güncelleme
+1. ders tamamlandı · eğitim 3600.2 sn (taşma 0.176 sn) · toplam 7,235 güncelleme · 926,080 vektör adımı · 59,269,120 geçiş · 203,659 biten bölüm
+
+Drive eşitleme çağrısı tamamlandı. GitHub bekliyor. Colab gizli bilgilerine DIBEKGOZ_TOKEN ekle ve deftere erişim ver.
