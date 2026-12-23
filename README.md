@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004J · Kararların ayrıştığı gözlemlerle geri çağırma sınandı. |
-| Son deney | [004J](DIBEKGOZ_004J.py) · CPU, NumPy |
+| Aşama | 004K · Besin arama ve açlığa bağlı risk öğrenme sınandı. |
+| Son deney | [004K](DIBEKGOZ_004K.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004J Drive kullanmadan çalıştı. |
-| Sonuç | Arasız ters dönüşte çağrı 0 → 136/192, dönüş ölümü 959 → 869. |
-| Sıradaki iş | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
-| Açık karar | Keşif B sürerken kayıp verebiliyor. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004K Drive kullanmadan çalıştı. |
+| Sonuç | Açlık ve öğrenilmiş risk birlikte üç ortamda toplam ölümü düşürdü. Açlıktan ölüm maliyeti sürüyor. |
+| Sıradaki iş | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
+| Açık karar | Besin seçimi ayrı bir deney kolu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -678,6 +678,7 @@ python DIBEKGOZ_004J.py --grup 25 26 27
 | Erken 16 | Tüm açık sonuçlar | Yok |
 | 004I | Tüm açık sonuçlar | Seçici |
 | 004J | Geçici deney tamamlandı | Ayrışmayan kararlarda kanıtı korumak ters dönüşte çağrıyı artırdı. | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
+| 004K | Geçici deney tamamlandı | Besin işaretlerinin riski deneyimle öğrenildi. | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
 | Ayrık | Yalnız farklı alarm kararlarında açık sonuçlar | Yok |
 | Ayrık + keşif | Yalnız farklı alarm kararlarında açık sonuçlar | Seçici |
 
@@ -703,6 +704,42 @@ Arasız ters dönüşte çağıran sayısı kol sırasıyla 0, 0, 28, 136. Ayrı
 **Mekanizma ve sınır.** Aynı 004I karar dizisinde arasız ters dönüş için tam, yalnız sönüm ve dondurma ile eşik geçenler 0, 0 ve 136 oldu. Ortanca tepe 2,65, 2,37 ve 6,11. Dondurma ile eşik geçenler gerçek ayrık + keşif çağrılarıyla başlangıç bazında eşleşti. 22–24 tekrarında sayılar 0, 0 ve 147 idi. İki eski kol 004I kayıtlarıyla iki ara ve dört pencerede eşleşti. Grup 25 arasız komutu tekrarlandı. Her iki panelde de B devamı bölümünde çağrı olmadı. Ancak 22–24 uzun aralı bağımsız ilk B'de iki ayrık kolda da birer yanlış çağrı görüldü. Yöntem bütün dünyalarda üstün değil.
 
 **004K için.** Besin aramaya bağlı açlığı ayrı bir ihtiyaç olarak sına. Mevcut su ve risk düzenini koru. Gereksinimin davranışı değiştirmesini, deneyimden öğrenmenin katkısından ayır. Kişisel bireye aktarım yapılmadı.
+
+### 004K · Besin arama, açlık ve risk öğrenme
+
+[Deney kodu](DIBEKGOZ_004K.py) · CPU, Python 3.12, NumPy 2.3.5. İlk panel 004J ile ortak, ikinci panel yeni. Her biri aynı üç arka planı paylaşan 192 başlangıçtan oluşur.
+
+```bash
+python DIBEKGOZ_004K.py --grup 25 26 27
+python DIBEKGOZ_004K.py --grup 28 29 30
+```
+
+**Oyun.** 004J'nin arasız ayrık + keşif kolunda su ve korunma akışı önceden hesaplanır. 004J'ye isteğe bağlı akis=True çıktısı eklendi. 25–27'de önceki ölçümler eşleşti. Eski savunma enerjiye veya besine bakmadığından her kola aynı arka plan uygulanabilir. Yeni besin kararı ayrı işler. B boyunca 512 adım öğrenme, A dönüşünde 512 adım sınama vardır. Her bölüm 12 enerji ve 24 stokla başlar. Sınamada besin öğrenmesi durur. Ölümde enerji ve stok yenilenir. Öğrenilmiş sayılar korunur. Bu düzen kişisel bireyin kesintisiz gelişiminden ayrı bir aktarım sınamasıdır.
+
+Her adım stok bir azalır. 1/3 olasılıkla iki işaretten biri görünür. Saldırı olasılıkları %15 ve %75, hangi işaretin daha güvenli olduğu başlangıca göre rastgele ve iki bölümde sabittir. Yaklaşınca saldırı altı enerji götürür veya yemek 12 stok verir. Beklemek besin kazandırmaz. Enerji ve stok aynı adımda tükenirse yalnız enerji ölümü sayılır. Su, korunma ve arka plan hasarı enerji hesabında kalır.
+
+**Karar ve öğrenme.** Her işaret için risk tahmini (1 + yaşanan saldırı)/(2 + yaklaşma) olarak hesaplanır. Yalnız yaklaşılan fırsatlar gözlenir. Birlikte kolu stok 12 veya altındayken tahmini risk en çok 0,5 ise yaklaşır. Stok 4 veya altındayken riske bakmaz. Bekle ve her fırsat dışında 1/16 keşif vardır. Bu kurallar ve sayılar tasarımdır. Öğrenilen özellik iki işaretin riskidir. Yeni sinir ağı eğitilmedi.
+
+**Yeni panel.** Sayılar eşit başlangıç koşullarındaki 512 adımlık sınama ölümleridir. Sütunlar önceki B tehlikesini gösterir. Besin işaretleri üç koşulda aynıdır.
+
+| Yöntem | Aynı | Ters | Bağımsız |
+|---|---:|---:|---:|
+| Sürekli bekle | 4136 | 4209 | 4289 |
+| Her fırsatta yaklaş | 5951 | 6501 | 6415 |
+| Yalnız açlık | 2331 | 2643 | 2657 |
+| Yalnız öğrenilmiş risk | 1851 | 2226 | 2244 |
+| Açlık ve öğrenilmiş risk | 1733 | 2029 | 2067 |
+| Deneyimsiz, başlangıç riski 0,5 | 2331 | 2643 | 2657 |
+| Öğrenilen işaretler ters çevrildi | 3200 | 3445 | 3466 |
+| Öğrenirken dışarıdan beslenen | 1819 | 2119 | 2162 |
+
+Yalnız açlık ve deneyimsiz kol bu eşikte aynı kararı verir. İki bağımsız kanıt sayılmaz. İşaret ters kontrolü, birlikte kolunun iki sayım çiftini yer değiştirerek sınar. Tok kontrolde öğrenme sırasında stok her adım 24'e tamamlanır. Keşif sürer. Sınamada aynı açlık kuralı ve aynı stok geçerlidir.
+
+**Aynı arka planda.** Öğrenirken ihtiyacı olan kol 8.515, dışarıdan beslenen kol 2.131 kez yaklaştı. Düşük riskli kaynağı doğru sıralayanlar 192 ve 190 oldu. Sınamada birlikte kolu tok geçmişe göre 25 başlangıçta daha az, 166'sında eşit, birinde daha çok ölüm yaşadı. Üç arka planda toplam ölüm tok geçmişten %4,2–4,7 daha düşük. 25–27 panelinde de birlikte kolu 1722, 2040 ve 2075, tok geçmiş kolu 1823, 2131 ve 2169 ölüm verdi. Grup 28 komut satırı tekrarı eşleşti.
+
+**Bedel.** Yeni panelde aynı arka planda yalnız açlığa göre saldırılar 4682 → 2370, enerji ölümleri 2140 → 1167, açlık ölümleri ise 191 → 566 oldu. Toplam ölüm azaldı fakat düşük stokta beklemek hâlâ pahalı. Tok geçmiş karşılaştırmasında gözlem sayıları farklıdır. Açlığın doğrudan öğrenme yeteneğini geliştirdiği veya daha büyük bir sinir ağı gerektirdiği gösterilmedi.
+
+**004L için.** Eşit deneyim sayısında açlık ve besin riskini ayır. Yaklaşma kararında stok ve enerjiyi birlikte kullanmayı sına. Sabit stok eşikleriyle, seçim sonuçlarından öğrenen küçük bir karar mekanizmasını karşılaştır. Açlık ve enerji ölümleriyle toplamı ayrı izle. Drive kullanılmadı. Asıl bireye aktarım yapılmadı.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 

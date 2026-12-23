@@ -7,7 +7,7 @@ e, g, K = h.e, h.g, h.K
 AD = ("erken16", "004I", "ayrık", "ayrık+keşif")
 
 
-def dene(akim, aralar=(0, 1024)):
+def dene(akim, aralar=(0, 1024), *, akis=False):
     ev, kes, su, kur = akim
     n = len(ev)
     sat = np.arange(n)
@@ -66,6 +66,9 @@ def dene(akim, aralar=(0, 1024)):
         y, tan = zip(*(tur(a, e.c.N+j, g.BAS+ara+j, k) for j in range(bas, bas+512)))
         y = np.stack(y)
         assert (y[:, :, :, [1, 3]].sum((0, 3)) == 128).all()
+        if akis:
+            # 004K için yalnız sonuçları dışarı ver. Karar girdileri değişmez.
+            s[ad+"_akis"] = y[:, :, 3, :4].swapaxes(0, 1).copy()
         c = y[:, :, :, 5]
         s[ad+"_ilk"] = np.where(c.any(0), c.argmax(0)+1, 0)
         s[ad] = np.stack([y[0], y[:64].sum(0), y[-64:].sum(0), y.sum(0)], 2)
