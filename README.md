@@ -9,14 +9,14 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 002 · Geçici deney tamamlandı. Canlı bireye aktarım yapılmadı. |
-| Son tamamlanan deney | Sabit güvenilirlikte iki bildirimden hangisini saklayacağını öğrenme ve 001'e dönüş |
-| Çalışan sürüm | [001 canlı birey](DIBEKGOZ_001.py) · [002 geçici deney](DIBEKGOZ_002.py) · Python 3.12.16, CPU, standart kütüphane |
-| Canlı durum | Drive'da tek güncel kayıt, biçim `Dibekgoz-001/1`. 002 çalışmasında 4.096. adımda okundu, değiştirilmedi. Yeni oturumda adımı dosyadan doğrula. |
-| Etkin oyun | 001 tamamlandı. 002'de iki kanaldan birinin güvenilirliği sabit. |
-| Sıradaki iş | 002 devamı · Aynı yaşam içinde güvenilir kanal bir kez değişirse eski tercihten ne kadar hızlı vazgeçiyor? Sayaçları sıfırlamadan ölç. |
-| Açık karar | Eski başarıların etkisini azaltmak gerekiyor mu? Seçicinin durumunu ve ortamı hangi biçimde birlikte saklamalıyız? |
-| Bir sonraki ajanın ilk çıktısı | Değişimden sonraki ilk 16, 64 ve 256 tercih ile 001'e dönüş. Kişisel kayda geçmeden önce kaydetme, yeniden başlatma ve sürüm geçişini geçici dosyada doğrula. |
+| Aşama | 002B · Değişen kaynağa uyum denendi. Sabit dünyada ölüm riski açık. |
+| Son deney | [002B kodu](DIBEKGOZ_002B.py) · Python 3.12.16, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py) · [002 kaynak seçimi](DIBEKGOZ_002.py) ve 002B yalnız geçici |
+| Canlı durum | Drive’daki tek kayıt `Dibekgoz-001/1`. 4.096. adımda okundu, değiştirilmedi. Devam etmeden önce yeniden doğrula. |
+| Etkin soru | Yanlış kaynağa geçmenin en tehlikeli olduğu anda nasıl daha güvenli bir karar verilir? |
+| Sıradaki iş | 002C önerisi · Kalıcı kanal değişimi ile kısa süreli yanılmayı ayır. Sabit dünyada ölüm ve değişimde toparlanma süresini birlikte izle. |
+| Açık karar | 002B’deki kayıp sayacı tek başına kişisel bireye aktarılmayacak. Canlı biçim geçişi bekliyor. |
+| Sonraki ajanın ilk çıktısı | Yeni akışlarda sabit dünya güvenliğini ve değişime uyumu birlikte sınayan küçük bir karşılaştırma. Kişisel kayda yazma. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -162,6 +162,27 @@ python DIBEKGOZ_002.py
 
 İsteğe bağlı `--kayit Dibekgoz_guncel.json` seçeneği 001 biçimindeki bir yerel kaydı yalnız okur. İlk özel kayıtla ve sıfırdan çalıştırmada çıktı aynıydı. İlerleyen kayıtlarla farklı sonuç çıkabilir. 002 için canlı devam komutu henüz yok.
 
+### 002B · Bir zamanlar güvenilir olan kanal bozulursa
+
+Önceki üç dosyayı aynı klasöre indir. `python DIBEKGOZ_002B.py` komutu başlangıcı yeniden üretir. `--kayit` ile yerel 001 kaydı yalnız okunur. Ara durumlar geçicidir. 001'den alınan öğrenme tablosu korunur. Her bağımsız akışın başında 002'deki gibi iz ve ortam yeniden kurulur. Kaynak değişirken enerji, öğrenme veya zaman sıfırlanmaz. Birey değişim zamanını ve doğru kanalı görmez.
+
+64 akışta 1.024 bildirimden sonra güvenilir kanal bir kez tersine döner. Her sütun geçişten itibaren birikimli güvenilir kanal seçimidir. Su ve ölüm, ilgili tercihlerin sonraki turdaki sonuçlarıdır.
+
+| Yöntem | İlk 16 | İlk 64 | İlk 256 | İlk 1.024 | Su, 1.024 | Ortalama ölüm |
+|---|---:|---:|---:|---:|---:|---:|
+| 002 birikimli sayaçlar | %2,3 | %2,6 | %2,5 | %7,1 | %52,7 | 42,83 |
+| Kanal sayımı 32’ye ulaşınca yarılama | %3,4 | %25,1 | %67,8 | %89,9 | %84,0 | 3,25 |
+| Her kayıpta kanal değiştirme | %75,8 | %78,9 | %79,9 | %80,3 | %80,4 | 1,50 |
+| Biriken enerji kaybına göre değiştirme | %37,4 | %81,2 | %93,8 | %97,6 | %86,9 | 0,88 |
+
+Son kolun karar kuralını araştırmacı belirledi. Su yoksa yük 2 artar, su varsa 1 azalır, sıfırın altına inmez. Yük 7'ye ulaşınca diğer kanala geçip yükü sıfırlar. Eski yön öğrenmesi sürer. Bu kuralda kanalın ömür boyu başarı sayıları tercihi belirlemez. Kendiliğinden gelişen unutma gösterilmedi.
+
+Ayrı 64 akışta değişim anını farklılaştırınca ilk 256 tercihte doğru kanal %94,8, su %86,2 oldu. Bağımsız su yönünde başarı %49,8. Yeni ortamlarda 001'e dönüşte tüm yöntemler %87,95 su buldu. Dört yöntemde değişim öncesi geçici dosyadan açılışla 1.024 adım eşleşti. Eski seçici üç akışta 002 ile aynı durumu üretti.
+
+**Açık risk.** İlk ölçütler iki geçiş panelinde 256 seçimde en az %90 doğru kanal ve %80 su, sabit ortamda en az %85 su, bağımsız ortamda %47–53 su ve 001'e dönüşte en az %85,95 su idi. Yalnız kayıp sayacı geçti. Ölüm sayısı bu ölçütlere dahil edilmemişti.
+
+Sabit dünyada kayıp sayacı %87,4 su bulurken toplam 56 ölüm, eski seçici %86,8 su bulurken 3 ölüm görüldü. Kayıp sayacı güvenilir kanalı 64 defa terk etti. Bu anların tamamında enerji 5 veya daha düşüktü. 56 ölümün 54'ünde son karar güvenilmez kanalın izini kullandı. Bu gözlemden hareketle bir sonraki denemede yaşam kaybı ayrı bir geçiş koşulu olacak.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -200,6 +221,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 000 | Tamamlandı | Proje adı Dibekgoz. Tek birey, ihtiyaçtan doğan yapı, taşınabilir hesaplama ve tek güncel durum ilkeleri benimsendi. | 001 için ilk ihtiyacı ve oyunu seç. |
 | 001 | Tamamlandı | Yön ve sonuç iziyle %87,92 su bulma. Bağımsız dünyada %50,06. Durdurma ve devam eşit. | Tek adımlık izin gecikme sınırını incele. |
 | 002 | Geçici deney geçti | Boş bekleme iz kaybettirmedi. İki kanalda seçim öğrenildi, %87,02 su bulundu. 001'e dönüş korundu. | Güvenilir kanal değişince uyumu ölç. Canlı biçime henüz geçme. |
+| 002B | Geçici deney tamamlandı | Kayıp sayacı değişime uydu. Sabit ortamda daha çok ölüm görüldü. | 002C için güvenli yön değiştirmeyi araştır. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
