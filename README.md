@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004G · Güvenli aranın saklama ve seçime etkisi ölçüldü. |
-| Son deney | [004G](DIBEKGOZ_004G.py) · CPU, NumPy, 192 ortak ve 192 yeni başlangıç |
+| Aşama | 004H · Erken kayıt ve eksik geri bildirim sınandı. |
+| Son deney | [004H](DIBEKGOZ_004H.py) · CPU, NumPy, üç ayrı 192 başlangıç paneli |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004G Drive kullanmadan çalıştı. |
-| Sonuç | 0 ve 64 güvenli adımda B öncesi kayıt oluşmadı. Dış kayıt bağımsız dönüşte yarar sağladı, ters dönüşte seçim sorunu kaldı. |
-| Sıradaki iş | 004H · Kararlı ilişkiyi erken saklamayı sına ve ters dönüşte seçim kanıtını ölç. |
-| Açık karar | 004F uzun güvenli araya duyarlı. Asıl bireye aktarım yapılmadı. |
+| Canlı durum | Son okuma 4.096. adım. 004H Drive kullanmadan çalıştı. |
+| Sonuç | Arasız bağımsız dönüşte erken 16 ile ölüm 1780'den 962'ye indi. Arasız ters dönüşte kayıt çağrılamadı. |
+| Sıradaki iş | 004I · Eski ve güncel kararlar ayrıştığında sınırlı keşfi eşit bütçeli rastgele keşifle karşılaştır. |
+| Açık karar | Tam geri bildirim yalnız değerlendiricide sınandı. Kişisel bireye aktarım yapılmadı. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -575,6 +575,57 @@ python DIBEKGOZ_004G.py --grup 13 --ara 0
 
 **004H için.** Adayın güvenli dönem beklemeden isabetli ve kararlı ilişkiyi saklamasını sına. Önce seçim kuralını sabit tut. Ters dönüşte kaydı hazır vermek bile yetmedi. Arasız ters dönüşte 22.330 gereksiz korunma görüldü. Korunma sırasında sonuç gözlenemediği için hangi işaretlerde kanıt eksik kaldığını ölç. Açık gözlem sıklığı, iki tahminin ayrışması ve seçim kanıtının tepe değerini izle. Yanlış çağrı ve toplam ölüm için B devamını koru. Kişisel bireye aktarım yapılmadı.
 
+### 004H · Erken kayıt ve korunma sırasında eksik kalan kanıt
+
+[Deney kodu](DIBEKGOZ_004H.py) · CPU, Python 3.12, NumPy 2.3.5. 004G'nin olay, keşif, su ve enerji düzeni sürdürüldü. 13–15 tekrar, 16–18 ana paneldir. İlk sonuçlardan sonra ayrılan 19–21 panelinde sadece arasız geçişte iki yazma eşiği eşlendi. Her panel 192 başlangıçtır.
+
+```bash
+python DIBEKGOZ_004H.py --grup 13 14 15
+python DIBEKGOZ_004H.py --grup 16 17 18
+python DIBEKGOZ_004H.py --grup 19 20 21 --ara 0 --isabet 32
+python DIBEKGOZ_004H.py --grup 19 20 21 --ara 0 --isabet 16
+```
+
+**Aday.** 004F'nin yazma koşulu yerine yalnız açık deneyimlerde üç koşul arandı. Tahmin 0,5 üzerindeyken en az 32 hasar gözlenmiş olmalı, karesel tahmin hatasının üstel ortalaması 0,012 altında olmalı ve güncelleme sonrası g 0,8'i aşmalı. Ortalama 1'den başlar, her açık sonuçta 1/128 oranında güncellenir. İlk uygun anda tek bir 37 ağırlık kaydı oluşturulur. Seçim 004F ile aynıdır. Eşikler tasarım kararıdır. Saat, dünya veya geçiş işareti verilmez.
+
+**Ana panel.** İlk A sırasında 26/192 kayıt oluştu. Kayıt yapanların ortanca yazım adımı 3.368 oldu. 13–15 tekrarında 25/192 kayıt oluştu. Aşağıdaki değerler 16–18 panelinde B ve dönüş A boyunca toplam ölümlerdir. Dış kayıtta yalnız yazma zamanı deneyci tarafından belirlenir.
+
+| Ara | B | Güncel | 004F | Dış kayıt | Erken 32 |
+|---:|---|---:|---:|---:|---:|
+| 0 | Ters | 4141 | 4141 | 4141 | 4141 |
+| 0 | Bağımsız | 4816 | 4816 | 3761 | 4680 |
+| 64 | Ters | 4044 | 4044 | 4044 | 4044 |
+| 64 | Bağımsız | 4589 | 4589 | 3531 | 4444 |
+| 1024 | Ters | 3979 | 3143 | 3256 | 3914 |
+| 1024 | Bağımsız | 4190 | 2944 | 2968 | 4011 |
+
+Uzun arada 004F daha başarılı. 13–18 gruplarında ilk B ve B devamında hiçbir kolda çağrı gözlenmedi. 13–15 panelinde eski üç kolun ölçümleri 004G ile başlangıç ve pencere bazında eşleşti.
+
+**Ters dönüş tanısı.** Kayıt eksikliğini ayırmak için dış kayıt kolunun aynı karar dizisinde iki kanıt hesabı tutuldu. Birincisi yalnız açık sonuçları alır ve gerçek çağrı ile eşleşmesi kodda denetlenir. İkincisi korunmayla gizlenen sonuçları da alır. İki hesap aynı başlangıç kanıtıyla başlar. İlk gerçek çağrıda veya bölüm sonunda ölçüm durur. İkinci hesap bireyin kararına, öğrenmesine ve enerjisine geri verilmez.
+
+| Ara | Son bölüm | Gerçek çağrı | Tam bilgiyle eşik aşan | Ortanca tepe puanı açık / tam |
+|---:|---|---:|---:|---:|
+| 0 | A | 0 | 170 | 1,70 / 6,07 |
+| 0 | B devam | 0 | 0 | 0,29 / 0,81 |
+| 64 | A | 0 | 177 | 1,80 / 6,47 |
+| 64 | B devam | 0 | 0 | 0,19 / 0,66 |
+
+Arasız ters dönüşte 98.304 olayın 53.187'sinde sonuç görüldü. Kayıtlı ve güncel alarm kararlarının ayrıldığı 23.847 olayın yalnız 1.613'ünde (%6,76) sonuç görüldü. 22.234 gereksiz korunma vardı. Geri bildirim eksikliği seçim kanıtını sınırlıyor. Gizli sonuçları açan hesap uygulanabilir bir politika veya hayatta kalma sonucu değildir.
+
+**Ek panel, 19–21.** Ana panelde az kayıt oluştuğu için yalnız isabet eşiğini 16'ya indirerek 32 ile yeni başlangıçlarda karşılaştırdık. Güvenli ara yoktu. Bağımsız B sonrasında sonuçlar şöyleydi.
+
+| Kol | A öğrenilirken kayıt | A dönüşünde çağıran | Dönüş ölümü | B + A ölümü |
+|---|---:|---:|---:|---:|
+| Güncel | 0 | 0 | 1780 | 4725 |
+| 004F | 0 | 0 | 1780 | 4725 |
+| Erken 32 | 26 | 26 | 1640 | 4585 |
+| Erken 16 | 150 | 150 | 962 | 3907 |
+| Dış kayıt | B girişinde 192 | 192 | 737 | 3682 |
+
+Erken 16 ile güncele göre 150 başlangıçta daha az, 42'sinde eşit ölüm oldu. Çağıranlarda medyan gecikme 26 adım. Dönüş ölümü %46,0 ve iki bölüm toplamı %17,3 azaldı. Arasız ters dönüşte hiçbir kol çağırmadı, dönüşte 1.122 ve toplamda 4.027 ölüm oldu. B devamında çağrı yoktu. İki bölüm toplamı tüm kollarda ters için 4.055, bağımsız için 3.670, aynı için 1.066 idi. 16 isabetlik ayarın uzun güvenli aradaki davranışı henüz ölçülmedi.
+
+**004I için.** Erken 16'yı koru. Eski ve güncel kararların ayrıldığı olaylarda sınırlı keşfi, eşit keşif bütçeli rastgele kontrol ve mevcut yöntemle karşılaştır. Gizli etiketi seçimde kullanma. Ters dönüşte çağrı artışının fazladan hasara değip değmediğini B ve son bölüm toplamında ölç. B devamını, aynı kuralı, bağımsız dönüşü ve uzun arayı koru. Drive kullanılmadı. Kişisel bireye aktarım yapılmadı.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -628,6 +679,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 004E | Geçici deney tamamlandı | A ayrımı zayıfladı. Geri yükleme yalnız değişen dünyalarda yarar sağladı. | 004F ile seçici saklama ve geri çağırmayı sına. |
 | 004F | Geçici deney tamamlandı | Tek kaydın seçici kullanımı iki dönüşte de ölüm sayısını düşürdü. | 004G ile güvenli ara bağımlılığını ölç. |
 | 004G | Geçici deney tamamlandı | Kısa ve sıfır arada saklama aksadı. Ters dönüşte hazır kayıt da yetmedi. | 004H ile erken saklama ve seçim kanıtını incele. |
+| 004H | Geçici deney tamamlandı | Erken kayıt bağımsız dönüşte yarar sağladı. Ters dönüşte geri bildirim sınırlı kaldı. | 004I ile seçici keşfi ölç. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
