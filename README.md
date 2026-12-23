@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004X · Besinsiz doğrulama görevi ve eski göreve dönüş sınandı. |
-| Son deney | [004X](DIBEKGOZ_004X.py) · CPU, NumPy |
+| Aşama | 004Y · İki görevin ayrı çıkışları ve ortak katmanın korunması sınandı. |
+| Son deney | [004Y](DIBEKGOZ_004Y.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004X Drive kullanmadan çalıştı. |
-| Sonuç | Dört hakta sıfırdan %88,79, gizli aktarım %88,78, tam aktarım %87,55. |
-| Sıradaki iş | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
-| Açık karar | Aktarım üstünlüğü gösterilmedi. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004Y Drive kullanmadan çalıştı. |
+| Sonuç | Dönüşte ortak katman sabitken doğrulama %88,71 kaldı. Besin tekrarı ölüm sayısını 1.549’dan 1.592’ye çıkardı. |
+| Sıradaki iş | 004Z · Görev adı verilmeden çıkış seçimini sına. |
+| Açık karar | Çıkışı henüz deneyci seçiyor. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -899,6 +899,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004V | Geçici deney tamamlandı | İlk ölümden önce karar değişti. Bolluktaki kayıplar kıtlıktaki kazanımı götürdü. | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
 | 004W | Geçici deney tamamlandı | Sabit stokta dış keşif ek maliyet getirdi. Sıklık koşulu bolluktaki kaybı azalttı. | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
 | 004X | Geçici deney tamamlandı | Tam aktarım geride kaldı. Gizli aktarım ve eski çıkışla dönüş yeni panelde sınanacak. | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
+| 004Y | Geçici deney tamamlandı | İki çıkışlı 84 parametreli ağda dönüşte ortak katmanı sabitlemek doğrulama becerisini korudu. | 004Z · Görev adı verilmeden çıkış seçimini sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1210,6 +1211,29 @@ Ana testte yöntem başına 98.304 yanıt var. Sıfırdan öğrenme 24.576 doğr
 Gizli aktarımda eski çıkış geri takıldığında ilk ağa göre fark −27 ölüm (−55 ile +1). İyileşme veya eşdeğerlik kanıtlanmadı. Tam aktarımda aynı müdahaleyle +132 ölüm (+92 ile +171) kaldı. İki görevde çıkışların anlamı farklı. Yeni çıkışla dönüşteki kayıp tek başına gizli belleğin silindiğini göstermez.
 
 **004Y için.** Aynı gizli katmanla iki ayrı görev çıkışını baştan tanımla. Yeni başlangıçlarda besin → doğrulama → besin → doğrulama sırasını sına. Gizli katmanı koruma ve güncelleme seçeneklerini karşılaştır. Deneyci tarafından seçilen çıkış ile kendiliğinden görev tanımayı ayrı değerlendir.
+
+
+### 004Y · İki görev, ayrı çıkışlar ve geri dönüş
+
+[Deney kodu](DIBEKGOZ_004Y.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004Y.py --grup 76 77 78 --kaydet`. NPZ kaydı isteğe bağlı.
+
+**Düzen.** 192 yeni başlangıçta 004X'in normal besin sıklığı, orta riski ve aynı tehlike arka planı kullanıldı. A besin, B doğrulama görevi. Önce A'da 512 adım deneyimle eğitim yapıldı. B'de 32 tur öğrenildi, 32 ayrı turda ölçüm yapıldı. Tur başına 16 adayın dördü doğrulandı. A'ya dönüşte 512 adımlık test akışında önce doğrudan ölçüm alındı. Ardından yalnız ilk A eğitim deneyiminin dört adımlık hedefi tamamlanmış 508 örneği yeniden üretildi ve sekiz tam veri güncellemesi yapıldı. Aynı A testi yeniden çalıştırıldı. Son olarak B test soruları yeniden puanlandı. Test sonuçları eğitime verilmedi. Çıkışı deneyci seçti.
+
+Tek çıkışlı ağda 66, ayrı çıkışlı ağda 48 ortak ve görev başına 18 olmak üzere 84, iki bağımsız ağda 132 ağırlık ve yanlılık parametresi var. Bunlar kalıcı model boyutlarıdır. Geçici kopyalar ve optimizasyon durumu dahil değildir. Tek çıkış önceki A çıkışıyla B'ye başlar. Ayrı B çıkışları ve bağımsız B ağı aynı ilk çıkış değerleriyle başlar. Tek çıkış ile ayrı çıkış farkında bu başlangıç farkının da payı olabilir.
+
+| Yöntem | A dönüşü ölüm | A tekrar sonrası ölüm | B ilk doğru | B son doğru | B son doğruluk |
+|---|---:|---:|---:|---:|---:|
+| Tek çıkış | 1.713 | 1.713 | 85.773 | 84.283 | %85,74 |
+| Ayrı, ortak katman ilk A eğitiminden sonra sabit | 1.591 | 1.594 | 86.190 | 86.190 | %87,68 |
+| Ayrı, ortak katman iki görevde de güncel | 1.549 | 1.599 | 87.209 | 87.048 | %88,55 |
+| Ayrı, ortak katman B'de güncel, A tekrarında sabit | 1.549 | 1.592 | 87.209 | 87.209 | %88,71 |
+| İki bağımsız ağ | 1.591 | 1.605 | 87.264 | 87.264 | %88,77 |
+
+**Yorum.** B öğreniminden etkilenmeyen ilk A ağı 1.591 ölüm verdi. Dönüşte ortak katmanı sabitleyen kolda A tekrarı öncesinde 42 daha az ölüm görüldü (yaklaşık %95 aralık −75 ile −9). Tekrar sonrasında fark +1 oldu (−25 ile +26). A tekrarı bu kolda ölüm sayısını 43 artırdı. B'de iki bağımsız ağa göre 98.304 yanıtta 55 daha az doğru çıktı (−146 ile +33). Bu sonuç eşdeğerlik kanıtı değildir. B'nin bütün etkin parametreleri A tekrarında sabit olduğu için B'nin değişmemesi tasarım gereğidir. Aynı başlangıçtan ortak katmanı da güncellemek B'de 161 doğru kaybettirdi (−237 ile −87).
+
+**Denetim.** İlk sonuçlardan sonra aynı 192 başlangıçta farklı rastgele akıştan 98.304 yeni soru eklendi. Tek çıkış 1.303, iki görevde de güncellenen ortak katman 123 doğru kaybetti. Diğer üç kol değişmedi. Bu ek soru testi yeni bireylerden oluşmaz. İlk ölçümler yeniden çalıştırıldığında birebir eşleşti. 73. grupta 004X'in karşılık gelen ilk doğrulama sayıları ve besine dönüş sayaçları doğrulandı. Bu grup ana sonuçlara katılmadı. Aralıklar başlangıç bazında 10.000 eşlenmiş yeniden örneklemeden gelir. Çoklu karşılaştırma düzeltmesi yapılmadı. Drive kullanılmadı.
+
+**004Z için.** Görev adı verilmeden iki çıkış arasında seçim yapmayı sına. Deneycinin doğru çıkışı seçtiği koşulu, rastgele ve daima aynı çıkışı seçen kontrolleri koru. Görev değişimini ele veren sabit sıra ve veri biçimi ipuçlarını denetle. İki görevin başarısını ve geçişten sonraki hata sayısını ayrı raporla.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
