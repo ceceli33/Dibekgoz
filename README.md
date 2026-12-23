@@ -11,11 +11,27 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005K tamamlandı. Geçici araştırma bireyleri 28.224. adımda. |
-| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005K ayrı deney paketlerinde. |
+| Aşama | 005L tamamlandı. Geçici araştırma bireyleri 36.416. adımda. |
+| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005L ayrı deney paketlerinde. |
 | Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
-| Açık sorun | İşaretin değişen anlamı öğrenildi. Erken stok yapmayı yalnız bu tahmine bağlamak açlık kaybını artırdı. |
-| Sıradaki iş | 005L · Olağan stok davranışını koruyup kıtlık tahminiyle ek hazırlık yapmayı sına. |
+| Açık sorun | Kıtlık tahminiyle ek stok yapmak açlık ölümlerini azalttı. Enerji kaybı bu kazancı aştı. |
+| Sıradaki iş | 005M · Zaman baskısı altında son besin fırsatının değerini ve ek stok maliyetini ayrı ölç. |
+
+### Uzun vadeli hedef · Simülasyonun öğrencisi Dibekgoz
+
+Dibekgoz henüz emekleme döneminde. Mustafa Akbaş’ın uzun vadeli hedefi, aynı bireyin deneyimlerini koruyarak adım adım çok büyük bir modele dönüşmesi. Bugün bu kapasiteye ulaştığımızı veya büyümenin kendiliğinden gerçekleştiğini varsayma.
+
+Her yeni oyunu tasarlarken önce şu soruyu yanıtla. **Dibekgoz’un zihinsel gelişimi için sırada hangi beceriye ihtiyaç var ve bu ihtiyacı hangi deneyim ortaya çıkarabilir?** Dünyadaki kaynaklar, tehlikeler, zaman sınırları ve ileride eklenecek diğer varlıklar bu öğrenmeye hizmet eder. Bir sorunu çözdüğünde eski beceriyi yeni koşullarda tekrar sınayıp sonraki ihtiyacı belirle.
+
+Zaman baskısı altında karar verme, gecikmiş sonuçları kavrama, mücadele, rakiplerle rekabet, iş birliği, ortak işaretler ve dil gelişimi olası oyun konularıdır. Örneğin iki birey ancak birbirlerine gördüklerini aktararak bir tehlikeyi aşabiliyorsa iletişim öğrenmek için somut bir neden doğar. Bu konuların sırasını oyunda gözlenen ihtiyaçlar belirler.
+
+Altyapıyı da adım adım geliştir. Transformer kullanmak zorunlu değil. Mevcut yöntemler ölçülen bir ihtiyacı karşılayamazsa özgün ve daha gelişmiş bir mimari tasarlamayı araştır. Yeni yapıyı önceki becerileri koruma, yeni sorunlara uyum, bellek ve hesaplama maliyeti bakımından mevcut yöntemlerle karşılaştır.
+
+Her deneyde üç başlığı ayrı kaydet.
+
+- **Davranış.** Birey kendi eylemlerinin sonuçlarından ne öğrendi ve hangi kararını değiştirdi?
+- **Bellek.** Hangi deneyimleri sakladı, gerektiğinde geri çağırdı veya yanlış kullandı? Oyun değişince neyi korudu?
+- **Yapısal gelişim.** Yeni nöron, bağlantı veya modül oluştu mu? Tasarımcının eklediği yapı ile bireyin ihtiyaç üzerine kendi oluşturduğu yapıyı ayır. Sabit bir ağdaki ağırlık güncellemesini yapısal büyüme olarak sayma.
 
 ### Her yeni deneyden önce ve sonra
 
@@ -44,7 +60,15 @@ Stok 1–8 iken riskli kaynakta beklemek veya yaklaşmak için sonraki sekiz ad�
 
 Güncel tahminle 55.100, bir pencere gecikmeli tahminle 55.258, 005I kuralıyla 54.765 ölüm gerçekleşti. Güncel tahmin 005I’ye göre 174 daha az enerji ölümü ve 509 daha fazla açlık ölümü getirdi. Her bölümde 192/192 birey güvenli kaynağı doğru sıraladı. 27.845. adımdan devam 28.224. adımda kesintisiz koşuyla eşleşti.
 
-**005L için** DIBEKGOZ_005K.zip içindeki 005K_gecici_106–108 kayıtlarını koru. Aynı bireylerde 005I’nin olağan stok davranışını sürdür. Tahmini yalnız ek hazırlık için kullanmayı, yanlış alarmın enerji bedelini ve kıtlık kayıplarını birlikte sına. Kişisel bireye aktarım yapılmadı.
+### 005L · Olağan beslenmeyi koruyarak ek hazırlık
+
+005K’nin güncel tahmin kolundaki 192 geçici bireyle 28.224. adımdan devam edildi. Altı koşulda 8.192 adım oynandı. İşaret sırasında stok 19–23, enerji en az 8 ve kaynak riski en fazla %50 iken olağan kuralın pas geçtiği ilk fırsatta ek hazırlık sınandı.
+
+- **Davranış.** Olağan kararda 55.348, güncel kıtlık tahminiyle ek stokta 55.419 ölüm oldu. Açlık ölümleri 198 azaldı, enerji ölümleri 269 arttı. Tahmini kullanarak ve kullanmadan karar öğrenen iki tabloda sırasıyla 55.460 ve 55.461 ölüm görüldü. Öğrenen tabloya tahmin eklemenin yararı gösterilemedi.
+- **Bellek.** Her bölüm sonunda her kolda 192/192 birey daha güvenli besin kaynağını doğru sıraladı. İlk işaret anlamına dönüşte tahmin doğruluğu ilk 16 pencerede %52,18, son 16’da %88,87 oldu. Yeniden öğrenme ile eski kaydın geri çağrılması ayrıştırılmadı.
+- **Yapısal gelişim.** İki karar tablosunu tasarımcı ekledi. Bireyler kendi sonuçlarıyla tablo değerlerini güncelledi. Kendiliğinden yeni nöron veya bağlantı oluşmadı.
+
+36.037. adımdan devam 36.416. adımda kesintisiz koşuyla eşleşti. **005M için** DIBEKGOZ_005L.zip içindeki 005L_gecici_106–108 kayıtlarını koru. Olağan beslenme sürerken kıtlık öncesi kalan süreyi değiştir. Son fırsatı kaçırmanın bedelini, dolu stoğa ek besin alırken uğranan zarardan ayır. Kişisel bireye aktarım yapılmadı.
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce ana rotayı ve tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -1558,6 +1582,7 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 | 005I | Geçici deney tamamlandı | Birleşik yaşam ve kayıttan devam doğrulandı. Güvenli kaynağı öğrenenlerde kıtlıkta açlık maliyeti arttı. | 005J · Stok ile tehlike arasındaki kararı deneyimle değiştir. |
 | 005J | Geçici deney tamamlandı | Dört durumlu öğrenme 005I’ye göre 443 ek ölüm verdi. | 005K · Daha güvenli fırsatlarla erken stok yapmayı sına. |
 | 005K | Geçici deney tamamlandı | Güncel işaret gecikmiş tahmine göre 158 daha az, 005I’ye göre 335 daha fazla ölüm verdi. | 005L · Olağan stok davranışını koruyarak ek hazırlığı sına. |
+| 005L | Geçici deney tamamlandı | Güncel tahminle ek stok, olağan karara göre 71 ek ölüm verdi. | 005M · Zaman baskısında son fırsatı ve ek stok maliyetini sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
