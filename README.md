@@ -11,11 +11,11 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005M tamamlandı. Geçici araştırma bireyleri 44.608. adımda. |
-| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005M ayrı deney paketlerinde. |
+| Aşama | 005N tamamlandı. Geçici araştırma bireyleri 52.800. adımda. |
+| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005N ayrı deney paketlerinde. |
 | Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
-| Açık sorun | İlk ve son fırsat kararlarının sonuçları farklı süreler boyunca öğrenildi. Zaman bilgisinin yararı gösterilemedi. |
-| Sıradaki iş | 005N · Erken ve geç kararları eşit süre boyunca değerlendir. |
+| Açık sorun | 24 adımlık öğrenme süresi, başarılı beslenmeden sonra stokun tükenebildiği 25. adımdaki kayıpları kaçırıyor. |
+| Sıradaki iş | 005O · Kararın sonucunu sonraki beslenme veya ölüm gibi olaylara kadar izlemeyi sına. |
 
 ### Uzun vadeli hedef · Simülasyonun öğrencisi Dibekgoz
 
@@ -78,7 +78,19 @@ Güncel tahminle 55.100, bir pencere gecikmeli tahminle 55.258, 005I kuralıyla 
 - **Bellek.** Her bölüm sonunda her kolda 192/192 birey güvenli kaynağı doğru sıraladı. Tehlike belleği ve su öğrenmesi sürdü.
 - **Yapısal gelişim.** İlk ve son adımı ayıran tabloyu tasarımcı ekledi. Bireyler kendi deneyimleriyle değerleri güncelledi. Kendiliğinden yeni nöron veya bağlantı oluşmadı.
 
-44.229. adımda kaydedilen durumdan devam, 44.608. adımda kesintisiz koşuyla eşleşti. **005N için** DIBEKGOZ_005M.zip içindeki 005M_gecici_106–108 durumlarını koru. İlk ve son kararlar 32 ve 25 adım boyunca değerlendirildi. Her iki karar için eşit 24 adım kullanmayı önceki yöntem ve olağan kuralla karşılaştır. Kişisel kayıt ayrı kalır.
+44.229. adımda kaydedilen durumdan devam, 44.608. adımda kesintisiz koşuyla eşleşti. Kişisel kayıt ayrı kalır.
+
+### 005N · Eşit öğrenme süresi ve gecikmiş açlık
+
+005M’nin zamanla öğrenen kolundaki 192 geçici bireyden altı eşlenmiş kopya alındı. 44.608. adımdan 8.192 adım devam edildi. Erken ve geç kararların sonuçları önceki 32 ve 25 adım yerine karar dahil 24 adım boyunca izlendi. Ana ölçüt oyunun tamamındaki ölüm sayısıydı.
+
+- **Davranış.** Olağan oyunda 54.392, önceki sürelerle 54.437, eşit süreyle 54.435 ölüm gerçekleşti. Eşitlemenin farkı −2 ölüm, %95 aralık [−25, +22]. Hayatta kalma kazancı gösterilemedi.
+- **Bellek.** Her bölüm sonunda her kolda 192/192 birey daha güvenli kaynağı doğru sıraladı. Eski karar tablolarını saklayıp yalnız yeni sonuçlardan öğrenen kontrollerde de eşit süre avantaj göstermedi.
+- **Yapısal gelişim.** Süreyi ve kontrol tablolarını tasarımcı belirledi. Bireyler sayaçlarını güncelledi. Kendiliğinden nöron veya bağlantı oluşmadı.
+
+Rastgele kontrolde son fırsatta yaklaşmak ilk 24 adımda 100 karar başına 22,72 daha az ölüme karşılık geldi. Aynı kararlar 25 adım izlenince bu avantaj kayboldu. Yaklaşma sonrası yalnız 25. adımda 846 açlık ölümü vardı. Başarılı beslenme sonrası stok 24’e ulaştığında yeniden yemek veya beden yenilenmesi olmazsa stok tam bu adımda tükenir.
+
+52.421. adımda kaydedilen kopyalar 52.800. adımda kesintisiz koşuyla eşleşti. **005O için** DIBEKGOZ_005N.zip içindeki 005N_gecici_106–108 kayıtlarını koru. Kararın sonucunu bir sonraki başarılı beslenme veya ölüm gibi olaylara kadar takip etmeyi sına. Tüm oyun için eşit sürede hayatta kalmayı karşılaştır. Kişisel kayıt ayrı kalır.
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce ana rotayı ve tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -1594,6 +1606,7 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 | 005K | Geçici deney tamamlandı | Güncel işaret gecikmiş tahmine göre 158 daha az, 005I’ye göre 335 daha fazla ölüm verdi. | 005L · Olağan stok davranışını koruyarak ek hazırlığı sına. |
 | 005L | Geçici deney tamamlandı | Güncel tahminle ek stok, olağan karara göre 71 ek ölüm verdi. | 005M · Zaman baskısında son fırsatı ve ek stok maliyetini sına. |
 | 005M | Geçici deney tamamlandı | Yalnız son adımda yaklaşma, ilk adıma göre 108 daha az ölüm verdi. Olağanı geçemedi. | 005N · Karar sonrası öğrenme sürelerini eşitle. |
+| 005N | Geçici deney tamamlandı | Süreyi eşitlemek üstünlük getirmedi. 25. adımdaki açlık kaybı öğrenme dışında kaldı. | 005O · Olaylara göre sonuç takibini sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
