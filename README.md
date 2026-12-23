@@ -9,14 +9,14 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 001 · İki su kaynağı, ilk CPU denemesi tamamlandı |
-| Son tamamlanan deney | Yön ve sonuç izinin faydası. Ölçüt geçti. |
-| Çalışan sürüm | [DIBEKGOZ_001.py](DIBEKGOZ_001.py) · Python 3.12.16, CPU, standart kütüphane |
-| Canlı durum | Kişisel Drive’da tek güncel kayıt oluşturuldu ve geri okunarak doğrulandı. Biçim `Dibekgoz-001/1`. Güncel adımı her zaman dosyadan oku. Yeniden doğum yapma. |
-| Etkin oyun | 001 tamamlandı. 002 henüz tasarım önerisi. |
-| Sıradaki iş | 002 · Suya ulaşmadan önce bir nötr adım ekle. Önce aynı bireyin tek adımlık izinin nerede yetmediğini geçici ortamda ölç. |
-| Açık karar | Yeni gözlemin ve gecikmenin tanımı, geçiş ölçütü ve gerekirse izin nasıl korunacağı |
-| Bir sonraki ajanın ilk çıktısı | Kaydı değiştirmeyen gecikme denemesi. 001 kazanımını koru. Kişisel duruma geçmeden önce biçim uyumunu sına. |
+| Aşama | 002 · Geçici deney tamamlandı. Canlı bireye aktarım yapılmadı. |
+| Son tamamlanan deney | Sabit güvenilirlikte iki bildirimden hangisini saklayacağını öğrenme ve 001'e dönüş |
+| Çalışan sürüm | [001 canlı birey](DIBEKGOZ_001.py) · [002 geçici deney](DIBEKGOZ_002.py) · Python 3.12.16, CPU, standart kütüphane |
+| Canlı durum | Drive'da tek güncel kayıt, biçim `Dibekgoz-001/1`. 002 çalışmasında 4.096. adımda okundu, değiştirilmedi. Yeni oturumda adımı dosyadan doğrula. |
+| Etkin oyun | 001 tamamlandı. 002'de iki kanaldan birinin güvenilirliği sabit. |
+| Sıradaki iş | 002 devamı · Aynı yaşam içinde güvenilir kanal bir kez değişirse eski tercihten ne kadar hızlı vazgeçiyor? Sayaçları sıfırlamadan ölç. |
+| Açık karar | Eski başarıların etkisini azaltmak gerekiyor mu? Seçicinin durumunu ve ortamı hangi biçimde birlikte saklamalıyız? |
+| Bir sonraki ajanın ilk çıktısı | Değişimden sonraki ilk 16, 64 ve 256 tercih ile 001'e dönüş. Kişisel kayda geçmeden önce kaydetme, yeniden başlatma ve sürüm geçişini geçici dosyada doğrula. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -128,6 +128,40 @@ Kayıt adı `Dibekgoz_guncel.json`. Drive kipinde ana dizinde, yerelde çalışm
 
 CPU’da 2.048 + 2.048 adım iki ayrı süreçte kesintisiz 4.096 adımla bayt düzeyinde eşleşti. Bozuk kayıt ve ikinci doğum reddedildi. İlk durum Drive’a aktarıldı ve geri okundu. Colab üzerinden bağlanma, Drive üzerinde dosya değişimi, hizmetin geçmiş sürüm saklama davranışı ve başka işlemciler henüz sınanmadı.
 
+### 002 · Hangi bildirimi saklamalı?
+
+[Deney kodu](DIBEKGOZ_002.py) · İlk deneme 23 Aralık 2026 · Kişisel kayda yazmaz.
+
+001'de arada yeni bir su kararı yoksa son iz olduğu gibi kalıyor. Boş bir bekleme bu yüzden kontrol olarak kullanıldı. Bu beklemede dünya zamanı ve enerji ilerlemez. Gerçek bir zaman gecikmesi modellenmedi. İkinci koşulda sonucun üzerine bağımsız bir bildirim yazıldı. Bu, deney için eklenmiş bir müdahaledir.
+
+**Yeni ihtiyaç.** Her seçimden sonra aynı yönü bildiren iki kanal var. Bir kanal gerçek sonucu, diğeri yazı tura sonucunu bildiriyor. Sıraları her tur değişiyor. Güvenilir kanal 64 akışın yarısında birinci kimliğe, yarısında ikinci kimliğe ait. Tek akış içinde sabit. Bu kimliğin hangisi olduğu seçiciye verilmiyor.
+
+001'in yön tablosu gerçek su sonucuyla güncellenmeye devam ediyor. Yeni seçici yalnızca sonraki kararda hangi bildirimin iz olarak kalacağını belirliyor. Her kanalı önce sekiz kez dener. Sonraki turda su bulunup bulunmadığını önceki kanal tercihine yazar. İki başarı sayısı ve iki deneme sayısıyla düzeltilmiş oranları karşılaştırır, %5 keşif yapar. Bildirim içeriğini değerlendirmez. Tasarladığımız bu işlem, sabit koşullarda hangi kaynağın daha yararlı olduğunu öğrenir.
+
+Her kolda aynı başlangıç tablosundan 64 geçici koşu yapıldı. Oyun, enerji, son iz ve rastgele sayı akışları ölçüm düzenine göre yeniden başlatıldı. 512 alışma ve 1.024 ölçüm turu boyunca öğrenme sürdü. Ölçüm başında enerji ve ölüm sayısı yenilendi. Kişisel bireyin yaşamı bu sayılarla ilerlemedi.
+
+| Sonraki kararda kullanılan iz | Su bulma | 1.024 turda ortalama ölüm |
+|---|---:|---:|
+| 001 olağan akış | %88,02 | 0,03 |
+| Boş bekleme | %88,02 | 0,03 |
+| Rastgele bildirim üzerine yazılıyor | %49,70 | 47,80 |
+| İlk gelen | %68,98 | 8,59 |
+| Son gelen | %69,00 | 8,84 |
+| Hep aynı kanal | %68,71 | 24,11 |
+| Deneyimle seçilen kanal | **%87,02** | **0,05** |
+
+Güvenilir kaynağı seçme oranı ilk 16 zorunlu denemede %50, ölçümde %97,49. Su yönü her tur bağımsızken başarı %49,80. Yeni 64 ortamda seçici kapatılıp 001'e dönüldüğünde su bulma oranı hem 001 kontrolünde hem 002 sonrasında %87,95 oldu.
+
+Ölçütler geçti. Su bulma en az %80, güvenilir kanal seçimi en az %90, sıraya veya sabit kimliğe göre en iyi seçimin en az 10 yüzde puanı üzerinde, bağımsız dünyada %47–53. Ek geri dönüş denetiminde izin verilen düşüş 2 yüzde puanıydı. Sonuç, bu oyunda güvenilir kaynağı öğrenmenin faydasını gösterir. Genel bir önem değerlendirmesi veya zamanla değişen güvenilirliğe uyum henüz sınanmadı.
+
+**Yeniden çalıştırma.** İki Python dosyasını aynı klasöre koy. Aşağıdaki komut ilk 4.096 adımı bellekte yeniden üretip karşılaştırmayı çalıştırır. Özel hesap gerekmez.
+
+```bash
+python DIBEKGOZ_002.py
+```
+
+İsteğe bağlı `--kayit Dibekgoz_guncel.json` seçeneği 001 biçimindeki bir yerel kaydı yalnız okur. İlk özel kayıtla ve sıfırdan çalıştırmada çıktı aynıydı. İlerleyen kayıtlarla farklı sonuç çıkabilir. 002 için canlı devam komutu henüz yok.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -165,7 +199,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 |---|---|---|---|
 | 000 | Tamamlandı | Proje adı Dibekgoz. Tek birey, ihtiyaçtan doğan yapı, taşınabilir hesaplama ve tek güncel durum ilkeleri benimsendi. | 001 için ilk ihtiyacı ve oyunu seç. |
 | 001 | Tamamlandı | Yön ve sonuç iziyle %87,92 su bulma. Bağımsız dünyada %50,06. Durdurma ve devam eşit. | Tek adımlık izin gecikme sınırını incele. |
-| 002 | Öneri | Araya ilgisiz gözlem girdiğinde yararlı deneyim korunabiliyor mu? | Önce küçük bir geçici dünya kur. |
+| 002 | Geçici deney geçti | Boş bekleme iz kaybettirmedi. İki kanalda seçim öğrenildi, %87,02 su bulundu. 001'e dönüş korundu. | Güvenilir kanal değişince uyumu ölç. Canlı biçime henüz geçme. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
