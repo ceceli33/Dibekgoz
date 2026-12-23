@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005A · Kısa gözlem belleği ve görev değişimi sınandı. |
-| Son deney | [005A](DIBEKGOZ_005A.py) · CPU, NumPy |
+| Aşama | 005B · Çelişki anında geçmişin etkisini azaltma sınandı. |
+| Son deney | [005B](DIBEKGOZ_005B.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 005A Drive kullanmadan çalıştı. |
-| Sonuç | Uzun düzende seçim %72,09’dan %88,35’e çıktı. Geçişin ilk adımında %17,82’ye düştü. |
-| Sıradaki iş | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
-| Açık karar | Kısa iz yararlı, sonuç geri bildirimi ek kazanım sağlamadı. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 005B Drive kullanmadan çalıştı. |
+| Sonuç | Geçiş hızlandı, genel doğrulama başarısı düştü. |
+| Sıradaki iş | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
+| Açık karar | Sabit %80 referans olarak korunuyor. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -902,6 +902,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004Y | Geçici deney tamamlandı | İki çıkışlı 84 parametreli ağda dönüşte ortak katmanı sabitlemek doğrulama becerisini korudu. | 004Z · Görev adı verilmeden çıkış seçimini sına. |
 | 004Z | Geçici deney tamamlandı | Görev geçişinde yuvarlanmış seçici %90,93 doğruluk verdi. | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
 | 005A | Geçici deney tamamlandı | Geçmiş gözlemler görev sürerken yardımcı oldu, geçişte gecikme doğurdu. | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
+| 005B | Geçici deney tamamlandı | Tek çelişki geçişte ilk dört adımı iyileştirdi, genel başarıyı düşürdü. | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1296,6 +1297,32 @@ Anlık kola göre gözlem belleği 31.973 ek doğru çıkış ve 3.116 ek doğru
 **Denetim ve karar.** 79. grubun doğru kontrolü 004Z ile besin sayaçları ve doğrulama sayılarında birebir eşleşti. Bu grup ana panele dahil edilmedi. Sıra kontrolünün eklenmesi ana sonuçları değiştirmedi. Drive kullanılmadı. Kısa gözlem izi görev devamlılığında yararlı, geçişte eski görevi sürdürmek maliyetli. Ayrı bir hipokampüs gereksinimi gösterilmedi.
 
 **005B için.** Yeni gözlem birikmiş kanıta ters düştüğünde geçmiş ağırlığını azaltmayı sına. Görev geçiş işaretini verme. Sabit %80, daha kısa sabit iz ve belleksiz kontrollerle ilk dört adım, genel doğruluk ve iki görevdeki maliyeti karşılaştır.
+
+
+### 005B · Çelişen gözlemde geçmişin etkisini azaltma
+
+[Deney kodu](DIBEKGOZ_005B.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_005B.py --grup 85 86 87 --kaydet`. NPZ kaydı isteğe bağlı.
+
+**Düzen.** 005A'nın gürültülü seçici girdileri ve iki zaman düzeni korundu. 192 yeni başlangıçta her panel için 196.608 seçim, 98.304 besin adımı ve 98.304 doğrulama yanıtı var. Aynı başlangıçlarda uzun düzende 3.648, karışık tur düzeninde 6.102 geçiş ölçüldü. Geçiş bilgisi yalnız puanlama ve doğru çıkış kontrolü için kullanıldı. Testte ağ ağırlıkları sabit.
+
+**Kurallar.** Anlık kanıt ile geçmişin işareti zıtsa çelişki var. Tek çelişki kolu o kararda eski izin dörtte birini kullanır. Çift çelişki kolunda önceki adımda da o anki izle çelişki olması gerekir. Her iki kolda yeni puanın %80'i sonraki adıma taşınır. Sabit kontroller puanın %80'ini veya %50'sini taşır. Sınırlı kol %80'i taşıdıktan sonra izi −2 ile +2 arasına sıkıştırır. Bunlar araştırmacının seçtiği kurallardır.
+
+| Uzun düzen | İlk dört adım | Genel seçim | Üç doğru için medyan adım | Besin ölümü | Doğrulamada doğru |
+|---|---:|---:|---:|---:|---:|
+| Anlık | %72,46 | %72,14 | 4 | 1.593 | 82.914 |
+| Sabit %80 | %41,85 | %88,36 | 6 | 1.589 | 86.115 |
+| Sabit %50 | %69,72 | %82,23 | 4 | 1.589 | 84.739 |
+| Tek çelişki | %70,95 | %79,10 | 4 | 1.585 | 84.026 |
+| Çift çelişki | %56,46 | %85,85 | 5 | 1.584 | 85.391 |
+| Sınırlı %80 | %59,67 | %86,74 | 4 | 1.585 | 85.580 |
+
+İlk dört adım yüzdesi geçişleri izleyen dört seçimin ortalamasıdır. İlk 16 adımda art arda üç doğru seçimi sabit %80 kolu 3.566, tek çelişki 3.588, çift çelişki 3.593 ve sınırlı kol 3.602 geçişte tamamladı. Medyan yalnız tamamlayanlar içindir. Tek çelişki kolunda 69.860 zayıflatmanın 46.936'sı önceki turla aynı görevin sürdüğü turlarda gerçekleşti. Bu sayı tek başına her zayıflatmanın zararlı olduğunu göstermez.
+
+**Karışık turlar.** Sabit %80 ile sınırlı %80 karşılaştırıldığında ilk dört adımda doğruluk %40,82'den %59,15'e, genel seçim %84,64'ten %84,95'e çıktı. Buna rağmen doğrulamada doğru yanıt sayısı 85.703'ten 85.358'e indi. Sınırlı kolda besin çıkışı seçim hatası 1.828 azaldı, doğrulama çıkışı seçim hatası 1.224 arttı. Besin ölümü farkı +1 (yaklaşık %95 aralık −9 ile +11).
+
+**Karar.** Sabit %80'e göre tek çelişki uzun düzende ilk dört adımda 4.246 ek doğru seçim sağladı, tüm akışta 18.196 doğru seçim ve doğrulamada 2.089 doğru yanıt kaybetti. Sınırlı kolda doğrulama kaybı uzun düzende 535 (fark aralığı −614 ile −453), karışıkta 345 (−423 ile −264). 10.000 eşlenmiş yeniden örneklemede birim başlangıçtır. Çoklu karşılaştırma düzeltmesi yapılmadı. 82. grupta 005A'nın ilk dört kontrolünün sayaçları ve geçiş ölçümleri eşleşti. Bu grup yeni panele dahil edilmedi. Sonradan eklenen görev ayrımı ve zayıflatma sayaçları önceki sonuçları değiştirmedi. Drive kullanılmadı.
+
+**005C için.** Uzun izi silmeden hızlı bir ikinci iz tut. İki iz ayrıştığında son gözlemlerin gücüne göre hangisini kullanacağını sına. İlk dört adım, genel seçim, besin ölümü ve doğrulama doğruluğunu ayrı değerlendir. Sabit %80 karşılaştırma için korunsun.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
