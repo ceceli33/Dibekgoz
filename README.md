@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004D · Öğrenilen tepki ve ağırlık zayıflatma karşılaştırıldı. |
-| Son deney | [004D](DIBEKGOZ_004D.py) · CPU, NumPy, önceki 192 ve yeni 192 başlangıç |
+| Aşama | 004E · A → B → A tamamlandı. |
+| Son deney | [004E](DIBEKGOZ_004E.py) · CPU, NumPy, iki eski panel ve 192 yeni başlangıç |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004D Drive kullanmadan çalıştı. |
-| Sonuç | Öğrenen bağlantı ilk tepkiyi farklılaştırdı. Zayıflatmayla birlikte iki değişen dünyada ölüm azaldı. Eski kural geri geldiğinde küçük bir bedeli var. |
-| Sıradaki iş | 004E · A → B → A dizisinde ilk öğrenilen ilişkinin geri çağrılabilirliğini ölç. |
-| Açık karar | Zayıflatma elle tasarlandı. Eski ilişkinin ne kadarının kaybolduğu bilinmiyor. Asıl bireye aktarım yapılmadı. |
+| Canlı durum | Son okuma 4.096. adım. 004E Drive kullanmadan çalıştı. |
+| Sonuç | Değişen iki kuraldan sonra A ayrımı zayıfladı. Eski durumun dışarıdan geri verilmesi ölümleri azalttı. |
+| Sıradaki iş | 004F · Eski ilişkiyi ne zaman saklayıp kullanacağını yalnız deneyimle seçen küçük bir aday dene. |
+| Açık karar | Kendiliğinden geri çağırma gösterilmedi. Kişisel bireye aktarım yapılmadı. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -458,6 +458,53 @@ Birleşik yöntemde sabit kola göre eski ve artık güvenli işaretlere tepkile
 
 **004E için** A kuralından B’ye geçtikten sonra A’yı yeniden getir. B’ye uyumun önceki bilgiyi ne kadar zayıflattığını, A geri geldiğinde ilk 64 adımda yeniden öğrenme maliyetini ve toplam ölümü izle. Öğrenen bağlantı, sabit artış, zayıflatma ve sıfır kontrollerini koru. A’nın geri döndüğü bilgisi bireye verilmesin.
 
+### 004E · Değişen tehlikeden sonra ilk kurala dönüş
+
+[Deney kodu](DIBEKGOZ_004E.py) · Python 3.12, NumPy 2.3.5, CPU. Depo kökünde her paneli ayrı çalıştır.
+
+```bash
+python DIBEKGOZ_004E.py --grup 1 2 3
+python DIBEKGOZ_004E.py --grup 4 5 6
+python DIBEKGOZ_004E.py --grup 7 8 9
+```
+
+Her grupta 64 başlangıç var. İlk iki panel 004D ile ortak. 4–6 gruplarında B için altı kolun üç dünyadaki 18 ölüm toplamı da 004D tablosuyla eşleşti. Aşağıdaki ana panel 7–9 gruplarındaki **192 yeni başlangıç**. 001 yeniden 4.096 adıma getirildi. Drive kullanılmadı.
+
+3.648 adım A ve 1.024 güvenli adımdan sonra 512 adım B, ardından 512 adım A oynandı. Su, olay ve keşif akışları devam etti. Ana kolda dönüşte enerjiye veya risk durumuna müdahale edilmedi. 004D karar ve öğrenme kodu aynen kullanıldı. Kural ve geçiş zamanı karar girdisi değil. Ölümde enerji yenilenir, öğrenme sürer.
+
+**Ölüm olayları** her hücrede B / dönüş A / toplam sırasındadır. Son satırdaki sıfırlama yalnız B başındadır ve sabit artış kullanır.
+
+| Kol | Aynı | Ters | Bağımsız |
+|---|---:|---:|---:|
+| Çift | 689 / 546 / 1235 | 3253 / 1185 / 4438 | 3088 / 2028 / 5116 |
+| Sabit | 583 / 545 / 1128 | 3125 / 1115 / 4240 | 3188 / 1916 / 5104 |
+| Öğrenen | 592 / 544 / 1136 | 3113 / 1117 / 4230 | 3186 / 1894 / 5080 |
+| Zayıflat | 605 / 548 / 1153 | 2608 / 1271 / 3879 | 2479 / 1974 / 4453 |
+| Birlikte | 611 / 544 / 1155 | 2104 / 1876 / 3980 | 2225 / 2032 / 4257 |
+| B başında sıfır | 1531 / 580 / 2111 | 1532 / 2195 / 3727 | 1571 / 2227 / 3798 |
+
+**Öğrenen bağlantı ve zayıflatma birlikte.** Değerlendirici 256 işaretin tamamını taradı. AUC, rastgele bir tehlikelinin güvenliden yüksek puan alma olasılığıdır. Eşitlik yarım sayılır. B öncesinde A için ortalama AUC 1,000 iken güvenli dönem sonunda g ile çarpılmış doğru alarm oranı yalnız %0,99 idi. B sonundaki taramada keşif kapalı. Gerçek ilk kararda keşif açık ve 192 olayın 59'u tehlikeli.
+
+| B | A için AUC | B için AUC | A doğru / yanlış alarm | İlk kararda önlenen / gereksiz korunma |
+|---|---:|---:|---:|---:|
+| Aynı | 1,000 | 1,000 | %99,98 / %0,00 | 53 / 0 |
+| Ters | 0,655 | 0,986 | %29,88 / %32,95 | 11 / 37 |
+| Bağımsız | 0,605 | 0,996 | %33,81 / %25,55 | 23 / 32 |
+
+**Dönüşte eşlenmiş kontroller.** Her yöntemin kendi B sonu enerjisi ve aynı dış akış korundu. Sıfır kopyasında yalnız risk sistemi doğum değerlerine döndü. Geri yükleme kopyasında değerlendirici B öncesi u, g ve w değerlerini verdi. Bu kopya geçiş anını dışarıdan kullanır ve kendiliğinden hatırlama göstermez.
+
+| B | İlk 64 hasar / gereksiz | Son 64 hasar / gereksiz | A ölümü | A başında sıfır | Geri yükleme |
+|---|---:|---:|---:|---:|---:|
+| Aynı | 181 / 0 | 184 / 0 | 544 | 1646 | 676 |
+| Ters | 1516 / 2762 | 217 / 2766 | 1876 | 1651 | 676 |
+| Bağımsız | 1807 / 2198 | 225 / 1096 | 2032 | 1643 | 672 |
+
+Ters ve bağımsız koşullarda sıfır kopyasına göre sırasıyla 126 ve 150 başlangıçta daha çok, 36 ve 10 başlangıçta daha az ölüm oldu. Ters koşulda 512 adımda hasar 4.986'dan 3.780'e inerken gereksiz korunma 3.210'dan 22.649'a çıktı. Her korunma bir enerji harcıyor. Eski iki panelde de birleşik kolun dönüş ölümü ters ve bağımsız koşullarda sıfır kopyasından yüksekti (1–3 için 1918/1688 ve 2074/1687, 4–6 için 1862/1631 ve 2020/1634).
+
+**Karar.** A sıralaması zayıfladı, bir miktar ayrım kaldı. Tek bir pozitif g çarpanı sıralamayı düzeltemez. B öncesi durumun geri verilmesi değişen iki dünyada yararlı, aynı dünyada maliyetli. Bellek eklemenin zorunlu olduğu veya hangi bileşenin geri verilmesi gerektiği henüz gösterilmedi.
+
+**004F için** yalnız yaşanan sonuçlarla bir eski ağırlık kümesini saklayan ve güncel kümeyle karşılaştıran küçük bir aday dene. Saklama ve seçim için evre saati veya etiket kullanma. Yalnız saklama, seçim olmadan güncel kol ve dışarıdan geri yükleme kontrollerini ayır. A → B → B ile yanlış geri çağırmayı, A → B → A ile kazancı ve iki bölümün toplam ölümünü ölç. Kişisel bireye aktarma.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -508,6 +555,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 004B | Geçici deney tamamlandı | Karmaşık oyunda işaret çiftleri ve hızlı iç durum birlikte en az ölüm verdi. | 004C ile kural değişimini sına. |
 | 004C | Geçici deney tamamlandı | İlk hasar eski tehlikelerin çoğunu yeniden etkinleştirdi. | 004D ile seçici etkinleşmeyi dene. |
 | 004D | Geçici deney tamamlandı | İlk tepki farklılaştı. Zayıflatmayla birlikte değişen dünyalarda ölüm azaldı. | 004E ile A → B → A dönüşünü ölç. |
+| 004E | Geçici deney tamamlandı | A ayrımı zayıfladı. Geri yükleme yalnız değişen dünyalarda yarar sağladı. | 004F ile seçici saklama ve geri çağırmayı sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
