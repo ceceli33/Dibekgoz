@@ -11,11 +11,11 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005H geçici deneyleri tamamlandı. 005I birleşik yaşam simülasyonu planlandı. |
-| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G ve 005H ayrı deney paketlerinde. |
+| Aşama | 005I birleşik yaşam simülasyonu geçici bireylerde tamamlandı. |
+| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G, 005H ve 005I ayrı deney paketlerinde. |
 | Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
-| Açık sorun | Eski tehlikeyi hatırlamak yararlı olabiliyor. Yeni bir tehlikede eski kayda güvenmek ek kayıp getirebiliyor. |
-| Sıradaki iş | 005I · Önce geçici bireylerle su, besin, enerji, savunma ve belleği aynı yaşamda birlikte sına. |
+| Açık sorun | Besin riskini öğrenmek toplam ölümü azalttı, kıtlıkta açlık kayıpları arttı. Yeni tehlikede eski kaydın etkisi hâlâ maliyetli. |
+| Sıradaki iş | 005J · Aynı geçici bireylerle kıtlıkta ne zaman risk alınacağını öğrenmeyi sına. |
 
 ### Her yeni deneyden önce ve sonra
 
@@ -24,11 +24,15 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 3. **Öğrenmeyi göster.** Birey kendi eylemlerinin hangi sonucundan ne öğrendi? Davranışı nasıl değişti? Önceki oyuna dönünce hangi beceriyi korudu, hangisini kaybetti? Elle koyduğumuz kuralları ayrıca yaz.
 4. **Sonraki adımı bulguya bağla.** MLP, GRU, amigdala benzeri alarm ve Silikon Hipokampüs gibi mekanizmaları gerektiğinde ayrı karşılaştır. Geçici deney sonuçlarını kişisel bireyin ilerlemesinden ayrı kaydet. Bir sonraki oyunu gözlenen eksikliğe göre seç.
 
-### 005I · Birleşik yaşam simülasyonu için plan
+### 005I · Birleşik yaşamda gözlenen ihtiyaç
 
-Aynı geçici birey su ve besin ararken enerji harcasın, kıtlık ve bolluk yaşasın, tehlikelerden korunsun. Eski tehlikeler geri dönebilsin ve yeni tehlikeler ortaya çıkabilsin. Açlık ve enerji kaybından ölümleri, hasarı, doğru ve yanlış hatırlamayı, eski becerilerin korunmasını birlikte ölç. Ek keşfin bedeliyle yanlış geri çağırmanın bedelini ayrı sınamaya çalış.
+192 geçici başlangıçta su, besin, tehlike ve iki kayıtlı bellek aynı enerji hesabıyla 11.840 adım sürdü. Oyun sırası A → B → C → A → B → D → C. Ölümde enerji ve stok yenilendi. Öğrenme sürdü. 10.351. adımda kayıttan devam eden kopyalar son adımda kesintisiz koşuyla eşleşti.
 
-Önce geçici bireylerde oyunlar arası aktarımı ve durdurup devam etmeyi doğrula. Ardından kişisel bireyin mevcut öğrenilmiş durumunu koruyarak geçişi değerlendir. Bu plan kişisel kaydı değiştirmez.
+Ek keşif kapalıyken geri çağırma eski tehlikelerin dönüşünde ölümleri 10.478’den 8.188’e indirdi. Yeni D’ye girişte aynı durumdan ayrılan kopyalarda geri çağırma açıkken 3.692, kapalıyken 3.617 ölüm oldu. Önceki deneyimin her yeni durumda yararlı olacağı varsayılmasın.
+
+Geri çağırma ve ek keşif açıkken besin riskini öğrenmek toplam ölümü 72.288’den 55.671’e düşürdü. Açlık ölümleri 8.314’ten 14.912’ye çıktı. Öğrenenlerin 192’si de her bölüm sonunda güvenli kaynağı doğru sıraladı. Stok ve enerji eşikleri elle belirlendi. Ölümde stok yenilendiğinden açlık ve enerji sonuçlarını birlikte izle.
+
+**005J için** DIBEKGOZ_005I.zip içindeki 005I_gecici_106–108 kayıtlarını koru. Oyun takvimini genişleterek kıtlıkta aralıklı besin fırsatları sun. Aynı birey stok ve hasar geçmişinden ne zaman bekleyeceğini öğrenebiliyor mu? Mevcut kararla karşılaştır. Su, tehlike ve bellek öğrenmesini sürdür. Kişisel kayıt ayrı kalır.
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce ana rotayı ve tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -1539,6 +1543,7 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 | 005F | Geçici deney tamamlandı | Yalnız doğrulama örnekleriyle eğitimde ayrışmaların %99’undan fazlasında doğrulama çıkışı seçildi. | 005G · Aynı eğitim hedefiyle MLP ve GRU karşılaştırması. |
 | 005G | Geçici deney tamamlandı | GRU, görev geçişlerinde eş eğitimli MLP’nin gerisinde kaldı. | 005H · Tehlike belleğinde kayıt seçimini sına. |
 | 005H | Geçici deney tamamlandı | Risk tahminiyle kayıt seçimi bazı dönüşlerde yararlı oldu. Öğrenme dönemi dahil edildiğinde tek kayda karşı genel üstünlük belirsiz kaldı. | 005I · Birleşik yaşamda eski becerilerin korunmasını ve yeni tehlikeye uyumu sına. |
+| 005I | Geçici deney tamamlandı | Birleşik yaşam ve kayıttan devam doğrulandı. Güvenli kaynağı öğrenenlerde kıtlıkta açlık maliyeti arttı. | 005J · Stok ile tehlike arasındaki kararı deneyimle değiştir. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
