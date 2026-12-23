@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004K · Besin arama ve açlığa bağlı risk öğrenme sınandı. |
-| Son deney | [004K](DIBEKGOZ_004K.py) · CPU, NumPy |
+| Aşama | 004L · Eşit deneyim ve bireysel sinir ağları sınandı. |
+| Son deney | [004L](DIBEKGOZ_004L.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004K Drive kullanmadan çalıştı. |
-| Sonuç | Açlık ve öğrenilmiş risk birlikte üç ortamda toplam ölümü düşürdü. Açlıktan ölüm maliyeti sürüyor. |
-| Sıradaki iş | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
-| Açık karar | Besin seçimi ayrı bir deney kolu. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004L Drive kullanmadan çalıştı. |
+| Sonuç | Deneyim sayısı eşitlenince aç geçmişin avantajı kalmadı. Yeni panelde sabit kural daha az ölüm verdi. |
+| Sıradaki iş | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
+| Açık karar | Öğrenilen yaklaşma kararı henüz sabit kuralı geçmedi. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -679,6 +679,7 @@ python DIBEKGOZ_004J.py --grup 25 26 27
 | 004I | Tüm açık sonuçlar | Seçici |
 | 004J | Geçici deney tamamlandı | Ayrışmayan kararlarda kanıtı korumak ters dönüşte çağrıyı artırdı. | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
 | 004K | Geçici deney tamamlandı | Besin işaretlerinin riski deneyimle öğrenildi. | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
+| 004L | Geçici deney tamamlandı | Öğrenen ağ açlıktan ölümü azalttı, enerji kaybı yükseldi. | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
 | Ayrık | Yalnız farklı alarm kararlarında açık sonuçlar | Yok |
 | Ayrık + keşif | Yalnız farklı alarm kararlarında açık sonuçlar | Seçici |
 
@@ -740,6 +741,46 @@ Yalnız açlık ve deneyimsiz kol bu eşikte aynı kararı verir. İki bağıms�
 **Bedel.** Yeni panelde aynı arka planda yalnız açlığa göre saldırılar 4682 → 2370, enerji ölümleri 2140 → 1167, açlık ölümleri ise 191 → 566 oldu. Toplam ölüm azaldı fakat düşük stokta beklemek hâlâ pahalı. Tok geçmiş karşılaştırmasında gözlem sayıları farklıdır. Açlığın doğrudan öğrenme yeteneğini geliştirdiği veya daha büyük bir sinir ağı gerektirdiği gösterilmedi.
 
 **004L için.** Eşit deneyim sayısında açlık ve besin riskini ayır. Yaklaşma kararında stok ve enerjiyi birlikte kullanmayı sına. Sabit stok eşikleriyle, seçim sonuçlarından öğrenen küçük bir karar mekanizmasını karşılaştır. Açlık ve enerji ölümleriyle toplamı ayrı izle. Drive kullanılmadı. Asıl bireye aktarım yapılmadı.
+
+### 004L · Açlık, eşit sayıda deneyim ve öğrenilen yaklaşma kararı
+
+[Deney kodu](DIBEKGOZ_004L.py) · Python 3.12, NumPy 2.3.5, CPU. 28–30 grupları 004K ile ortak, 31–33 yeni. Her panel 192 başlangıçtır. Üç arka plan aynı başlangıçları ve besin fırsatlarını kullanır.
+
+```bash
+python DIBEKGOZ_004L.py --grup 28 29 30
+python DIBEKGOZ_004L.py --grup 31 32 33
+```
+
+**Deneyim sayısı.** 004K'daki aç ve dışarıdan beslenen kolların 512 adımlık B geçmişlerini yeniden üret. Her başlangıcın iki kolundan daha az yaklaşma sayısını bul. İki kolda da yalnız ilk bu kadar yaklaşmanın işaret ve saldırı sayılarını A sınamasına aktar. Beklemeler gözlem sayılmaz. A'da herkes 24 stok, 12 enerji ve aynı sabit kuralla başlar. İstatistikler güncellenmez. Sayı eşittir, işaret dağılımı ve zamanlama değişebilir. Kıyas, deneyim başına doğrudan bir öğrenme etkisini kanıtlamaz.
+
+| Yeni panelde B arka planı | Aç geçmiş, tam | Tok geçmiş, tam | Aç geçmiş, eşit | Tok geçmiş, eşit |
+|---|---:|---:|---:|---:|
+| Aynı | 1716 | 1824 | 1860 | 1824 |
+| Ters | 2006 | 2103 | 2129 | 2103 |
+| Bağımsız | 2025 | 2104 | 2111 | 2104 |
+
+Sayılar 512 adımlık A sınamasında biriken ölüm olaylarıdır. Aynı koşulda tam geçmişte 8526 ve 2095 yaklaşma vardı. Eşitlemede her iki kola toplam 2095 gözlem aktarıldı. Eski panelde eşitlemeden sonra aç/tok ölüm sayıları 1801/1819, 2119/2119 ve 2170/2162 oldu. Aç geçmişin tutarlı üstünlüğü kalmadı. 28–30'un tam geçmişleri ve sınama sayıları 004K ile başlangıç bazında eşleşti.
+
+**Sinir ağları.** Her başlangıçta bireye ait 3 giriş, 8 tanh birimi, 2 doğrusal çıkış ve toplam 50 öğrenilen parametre var. Ağ stok, enerji ve o ana dek gözlenen saldırılardan hesaplanan risk tahminini alır. İki çıktı bekleme ve yaklaşma puanlarıdır. Fırsatta yüksek puan seçilir ve 004K'nın 1/16 keşfi korunur. Ağlar arasında veri paylaşımı yoktur.
+
+Ağlar ve ortak sabit kontrol aynı rastgele B geçmişini kullanır. Fırsatların %35'inde rastgele yaklaşılır. Sadece seçilen eylemin puanı, yalnız fırsat anları üzerinden 48 Adam güncellemesiyle eğitilir. Son 11 adımda tam izlem penceresi olmadığından bunlar karar eğitimi dışında kalır. B sonunda risk tahmini ve ağırlıklar dondurulur. A sonuçları eğitime girmez.
+
+- **Ölüm hedefi** kararla başlayan 12 adımda ölüm varsa −1, yoksa 0 verir. Sonraki rastgele kararlar da bu sonucu etkiler.
+- **Karışık hedef** aynı bireyin ölüm hedeflerini fırsatlar arasında karıştırır.
+- **Kaynak hedefi** kazanılabilir besin miktarının 12'ye oranından o adımdaki saldırı ve ölüm için birer puan düşer. Bu değer biçme kuralı elle tasarlandı.
+- **Ters işaret** kaynak ağını aynı ağırlıklarla diğer besin işaretine ait risk tahminiyle sınar.
+
+| Yeni panelde B arka planı | Ortak sabit | Ölüm hedefi | Karışık hedef | Kaynak hedefi | Ters işaret |
+|---|---:|---:|---:|---:|---:|
+| Aynı | 1713 | 1985 | 3861 | 1739 | 4989 |
+| Ters | 1984 | 2535 | 4235 | 2100 | 5367 |
+| Bağımsız | 2004 | 2711 | 4342 | 2061 | 5313 |
+
+**Bedel.** Aynı koşulda sabit → kaynak ağı için yaklaşma 8190 → 15463, saldırı 2225 → 3008, açlık ölümü 553 → 313, enerji ölümü 1160 → 1426. Toplamda 26 ek ölüm oluştu. Eşlenmiş 72 başlangıçta ölüm azaldı, 39'unda eşit kaldı, 81'inde arttı. Eski panelde sabit/kaynak 1727/1685, 2021/2085, 2055/2095 çıktı. Rastgele deneyim toplamanın kendisi de maliyetliydi. Yeni aynı koşulda B'de 3169 ölüm vardı, 004K'nın aç kolunda 1748 idi. Sınama tablosu bu öğrenme maliyetini içermez.
+
+**Karar taraması.** Stok 3/18, enerji 3/11, risk 0,2/0,8 değerlerinden kurulan sekiz durumda tek girdiyi değiştir. Yeni aynı koşulda kaynak ağında en az bir kararı değişenler stok için 86, enerji için 93, risk için 192 idi. Bu tarama duyarlılığı gösterir. Etkinin yararını ölçmez. Gerçek ölüm hedefi karışık hedeften iyi, sabit kuraldan kötü çıktı.
+
+**004M için.** Sabit kuralı koru. Ağın tüm kararları üstlenmesi yerine yalnız stok ve enerjinin çeliştiği fırsatlarda karar düzeltmesini sına. Eylemin gecikmeli enerji ve açlık bedelini, ek veri toplamanın maliyetini ve toplam ölümü birlikte izle. Drive'a erişilmedi, kişisel bireye aktarım yapılmadı.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
