@@ -9,14 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 002B · Değişen kaynağa uyum denendi. Sabit dünyada ölüm riski açık. |
-| Son deney | [002B kodu](DIBEKGOZ_002B.py) · Python 3.12.16, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py) · [002 kaynak seçimi](DIBEKGOZ_002.py) ve 002B yalnız geçici |
-| Canlı durum | Drive’daki tek kayıt `Dibekgoz-001/1`. 4.096. adımda okundu, değiştirilmedi. Devam etmeden önce yeniden doğrula. |
-| Etkin soru | Yanlış kaynağa geçmenin en tehlikeli olduğu anda nasıl daha güvenli bir karar verilir? |
-| Sıradaki iş | 002C önerisi · Kalıcı kanal değişimi ile kısa süreli yanılmayı ayır. Sabit dünyada ölüm ve değişimde toparlanma süresini birlikte izle. |
-| Açık karar | 002B’deki kayıp sayacı tek başına kişisel bireye aktarılmayacak. Canlı biçim geçişi bekliyor. |
-| Sonraki ajanın ilk çıktısı | Yeni akışlarda sabit dünya güvenliğini ve değişime uyumu birlikte sınayan küçük bir karşılaştırma. Kişisel kayda yazma. |
+| Aşama | 002C ve ek deney tamamlandı. Bu oyunda kendi izini korumak yeterli. |
+| Son deney | [002C](DIBEKGOZ_002C.py) ve [ek karşılaştırma](DIBEKGOZ_002C_EK.py) · Python 3.12.16, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). 002 serisi geçici deneylerde kaldı. |
+| Canlı durum | Drive'da tek kayıt, `Dibekgoz-001/1`. 4.096. adımda doğrulandı. Yeni oturumda dosyadan oku. |
+| Açık soru | Kendi deneyimi tek başına yetmediğinde dış gözlem yararlı oluyor mu? |
+| Sıradaki iş | 003 önerisi · Son su sonucuyla tahmin edilemeyen, seçimden önce dışarıdan görülebilen bir değişiklik tasarla. |
+| İlk karşılaştırma | Kendi izi, dış işaret, ikisi birlikte ve karıştırılmış işaret. Ek yapıyı ancak yeni bir ihtiyaç varsa dene. Kişisel kaydı değiştirme. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -183,6 +182,33 @@ Ayrı 64 akışta değişim anını farklılaştırınca ilk 256 tercihte doğru
 
 Sabit dünyada kayıp sayacı %87,4 su bulurken toplam 56 ölüm, eski seçici %86,8 su bulurken 3 ölüm görüldü. Kayıp sayacı güvenilir kanalı 64 defa terk etti. Bu anların tamamında enerji 5 veya daha düşüktü. 56 ölümün 54'ünde son karar güvenilmez kanalın izini kullandı. Bu gözlemden hareketle bir sonraki denemede yaşam kaybı ayrı bir geçiş koşulu olacak.
 
+### 002C · Risk ve yanlış kaynağa geçiş
+
+Her iki deneme için 001, 002, 002B, 002C ve 002C_EK dosyalarını aynı klasöre koy. `python DIBEKGOZ_002C.py` ve `python DIBEKGOZ_002C_EK.py` komutlarını çalıştır. İsteğe bağlı `--kayit` yalnız 001 biçimini okur. Her panelde 64 ayrı akışta 1.024 ölçüm kararı vardır. Ölüm sayıları toplamdır ve aynı akışta birden fazla ölüm olabilir.
+
+**İlk deney.** İlk 256 tercihte en az %90 doğru kanal ve %80 su, sabit ortamda en az %85 su, bağımsız ortamda %47–53 su, 001'e dönüşte en az %85,95 su istedik. Akış başına ortalama ölüm sınırı sabit ortamda 0,10 ve iki değişim ortamında ayrı ayrı 0,25 idi. Hiçbir kol hepsini geçmedi.
+
+| Yöntem | Sabit ölüm | Tek geçişte ölüm | Farklı zamanda geçişte ölüm |
+|---|---:|---:|---:|
+| 002 birikim | 3 | 2727 | 2646 |
+| 002B yük | 48 | 58 | 56 |
+| Düşük enerjide geçiş eşiğini 7'den 9'a çıkar | 13 | 17 | 22 |
+| Yalnız bildirimler ayrışınca kanıt biriktir | 30 | 17 | 24 |
+| Ayrışmada düşük enerjide daha erken geç | 24 | 28 | 23 |
+
+002B yükü enerjiyle ters yönde değişiyor. Bu yüzden düşük enerjide geçiş görmek kuralın beklenen bir sonucu. Yükle enerji arasında ilişki görmek, enerjiye dayalı ek bir birimin gerekliliğini göstermez.
+
+**Ek deney.** Ayrı akışlar kullandık. 001 gerçek su sonucunu zaten alıyor. 002 bu izi seçilen dış bildirimle değiştiriyor. Bu müdahaleyi kaldıran iç iz kontrolü ile gerçek sonucu ayrıca seçiciye veren bir tutarlılık kuralını karşılaştırdık. Kural kanalını önceden seçer. Bildirim bireyin aynı turda yaşadığı sonuçla çelişirse yalnızca gelecek tercih değişir. Bu tasarımda bir kanal daima doğrudur. Kuralı biz yazdık. İlk deneyle bilgi erişimi farklıdır.
+
+| Yöntem | Sabit ölüm | Tek geçişte ölüm | Farklı zamanda geçişte ölüm | Tek geçişte su |
+|---|---:|---:|---:|---:|
+| 002B yük | 47 | 63 | 52 | %87,0 |
+| 001 iç iz korunuyor | 1 | 2 | 3 | %88,0 |
+| Aynı turla tutarlılık | 1 | 2 | 3 | %87,9 |
+| Bir önceki turla hatalı eşleşme | 518 | 495 | 478 | %75,4 |
+
+Tek geçişte tutarlılık kuralı ilk 256 tercihte %99,2 güvenilir kanal seçti. Bağımsız dünyada 1.024 tercihte %99,8 güvenilir kanal seçmesine rağmen su bulma %49,6 idi. Doğru bilgi ancak gelecekle ilgiliyse işe yarıyor. Ek deneyin 001'e dönüşü tüm kollarda %87,92. Geçici dosyadan 1.024 adım devam eşleşti. Mevcut oyunda dışarıdan gelen bilgi iç deneyime ek yarar sağlamadı. Kişisel bireyde 001 korundu.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -222,6 +248,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 001 | Tamamlandı | Yön ve sonuç iziyle %87,92 su bulma. Bağımsız dünyada %50,06. Durdurma ve devam eşit. | Tek adımlık izin gecikme sınırını incele. |
 | 002 | Geçici deney geçti | Boş bekleme iz kaybettirmedi. İki kanalda seçim öğrenildi, %87,02 su bulundu. 001'e dönüş korundu. | Güvenilir kanal değişince uyumu ölç. Canlı biçime henüz geçme. |
 | 002B | Geçici deney tamamlandı | Kayıp sayacı değişime uydu. Sabit ortamda daha çok ölüm görüldü. | 002C için güvenli yön değiştirmeyi araştır. |
+| 002C | Tamamlandı | Enerji kuralları bütün koşulları geçmedi. 001 iç izi ek deneyde yeterliydi. | 003 için dış bilginin işe yaradığı dünyayı tasarla. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
