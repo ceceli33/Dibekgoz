@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004S · Dört dünyada erken yaklaşma izni ölçüldü. |
-| Son deney | [004S](DIBEKGOZ_004S.py) · CPU, NumPy |
+| Aşama | 004T · Dört karar eşiği bağımsız bedenlerde sınandı. |
+| Son deney | [004T](DIBEKGOZ_004T.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004S Drive kullanmadan çalıştı. |
-| Sonuç | Ağ her uygun anda izin verdi. Yerel eğitimde 004N’ye göre 779 fazla ölüm oldu. |
-| Sıradaki iş | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
+| Canlı durum | Son okuma 4.096. adım. 004T Drive kullanmadan çalıştı. |
+| Sonuç | 0,75 eşiğinde 0,10’a göre yerelde 317 daha az, ortak eğitimde 340 daha fazla ölüm oldu. |
+| Sıradaki iş | 004U · Deneyimle değişen karar eşiğini sına. |
 | Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -894,6 +894,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004Q | Geçici deney tamamlandı | Süre eklenince 0,10 eşiğinde açlık ölümü 45, toplam ölüm 24 arttı. | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
 | 004R | Geçici deney tamamlandı | Yemek hedefiyle 841 daha az açlık ölümü, 115 daha fazla enerji ölümü. | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
 | 004S | Geçici deney tamamlandı | İki panelde de ağ sürekli açık kontrolle adım adım eşleşti. | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
+| 004T | Geçici deney tamamlandı | Sabit eşik değişikliği yeni dünyalara aktarım sorununu çözmedi. | 004U · Deneyimle değişen karar eşiğini sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1030,6 +1031,36 @@ Her iki panelde uygun adımların tamamında izin verildi. Sürekli açık kolla
 
 **004T için.** 004S kayıtlarıyla belirlenen aday eşikleri ayrı başlangıçlarda gerçek eylemlerle karşılaştır. Ortak eğitimde aktarımı, sürekli açık ve kapalı kontrolleri ve 004N'yi koru. 004S ağ kapasitesinin yetersizliğini göstermiyor. Drive kullanılmadı.
 
+
+### 004T · Karar eşiklerini gerçek eylemlerle karşılaştırma
+
+[Deney kodu](DIBEKGOZ_004T.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004T.py --grup 61 62 63 --kaydet`. Kayıt isteğe bağlı. log dizisinin son boyutu 0,10, 0,50, 0,75 ve 0,90 eşiklerini sırasıyla gösterir. Uygun olmayan anlarda değer −1.
+
+004S düzeninde 192 yeni başlangıç × üç tehlike arka planı × dört dünya. Her panel ve yöntem için 2.304 koşu var. Paneller aynı başlangıçları kullanır. Eğitim ve test 512'şer adım. Yerel eğitimde dünya dağılımı değişmez. Ortak eğitimde aynı geçmişten dört dünyaya geçilir. Ağın ağırlıkları ve kaynak riskleri testte sabittir. Beslenememe tahmini eşiği aşarsa uygun fırsatta erken yaklaşılır. Her yöntemde stok, enerji ve ölüm sonrası yenilenme kendi eylemlerine bağlıdır.
+
+| Yöntem | Yerel toplam ölüm | Yerel açlık | Ortak toplam ölüm | Ortak açlık |
+|---|---:|---:|---:|---:|
+| Erken kapalı | 29.408 | 10.423 | 28.604 | 10.633 |
+| Erken açık | 29.364 | 8.788 | 27.977 | 8.777 |
+| 004N | 28.419 | 8.875 | 27.373 | 8.897 |
+| Ağ 0,10 | 29.364 | 8.788 | 27.977 | 8.777 |
+| Ağ 0,50 | 29.141 | 8.799 | 27.988 | 8.808 |
+| Ağ 0,75 | 29.047 | 9.045 | 28.317 | 9.436 |
+| Ağ 0,90 | 29.181 | 9.947 | 28.620 | 10.625 |
+
+| Dünya | 0,75 izin oranı yerel | 0,75 izin oranı ortak | Yerelde 0,75 eksi 0,10 ölüm | Ortakta 0,75 eksi 0,10 ölüm |
+|---|---:|---:|---:|---:|
+| Kıt, düşük risk | %75,04 | %64,46 | +187 | +272 |
+| Kıt, yüksek risk | %99,52 | %63,57 | +2 | +177 |
+| Bol, düşük risk | %0,20 | %62,42 | −447 | +11 |
+| Bol, yüksek risk | %65,43 | %63,06 | −59 | −120 |
+
+İzin oranının paydası ilgili kolun uygun erken yaklaşma anlarıdır. Yerelde 0,75 eşiği eski 0,10'a göre enerji ölümlerini 574 azalttı, açlık ölümlerini 257 artırdı. Ortak eğitimde enerji ölümleri 319 azaldı, açlık ölümleri 659 arttı. Başlangıç başına 12 koşulu birlikte tutan 10.000 eşlenmiş yeniden örneklemede toplam farkın yaklaşık %95 aralığı yerelde −477 ile −157, ortak eğitimde +215 ile +461. Çoklu karşılaştırma düzeltmesi yapılmadı. 0,75 yerel sonuçlara göre öne çıkan adaydır. Yeni bir standart seçilmedi.
+
+**Denetim ve karar.** 58. grup ayrıca çalıştırıldı. 004S'nin dört kolundaki dokuz sayaç birebir, uygun adım kayıtları 1e−12 mutlak toleransla eşleşti. 58. grup yeni sonuçlara katılmadı. 004N iki panelde de en az toplam ölümü verdi. Ağın hiç reddetmemesi 0,10 eşiğine bağlıydı. Eşiği değiştirmek aktarım sorununu çözmedi. Drive kullanılmadı.
+
+**004U için.** Test sırasında yalnız gerçekleşmiş deneyimlerden güncellenen bir eşik dene. Ağırlıkları ve kaynak riski tahminini ilk karşılaştırmada sabit tut. Değişen eşik ile sabit eşikleri aynı akışlarda karşılaştır. Ölüm ve açlık yanında ilk uyum süresini de ölç.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -1060,6 +1091,14 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 ## Kaba yön ve devir kuralı
 
 İlk hedef basit bir dünyada deneyimin davranışı değiştirmesi. Ardından kazanımların yeni dünyalara taşınması, sınırlı bellekte seçim, dinlenme sırasında kalıcı öğrenme ve giderek daha bağımsız gelişim araştırılacak. Bunlar araştırma yönleridir. Hangi işlevin ne zaman gerektiğini oyun belirler. Bir sonraki oyun yıllar öncesinden tasarlanmaz.
+
+### İleride sınanabilecek bir fikir · Grup ve ilk işaretler
+
+Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında aynı altyapıyla çalışan ve ayrı deneyimler biriktiren başka bireylerin bulunduğu bir dünya düşünülebilir. Asıl bireyin sürekliliği korunur. 004T’de başka birey eklenmedi.
+
+İlk sorumuz, sınırlı besin için rekabet eden bireylerin bazı durumlarda tekrar aynı ortakları seçip seçmediği olabilir. Örneğin biri besini, diğeri tehlikeyi görür. Grup üyeliğini önceden belirlemeden, karşılaşma sıklığını hesaba katarak kalıcı ortaklık ve karşılıklı fayda ölçülebilir.
+
+İletişim ihtiyacı doğarsa sessizlik ve birkaç anlamsız işaret denenebilir. İşaretlerin anlamı öğretilmez. Gönderenin gördüğü durum, alıcının seçimi ve ikisinin hayatta kalması birlikte izlenir. İşaretler susturulduğunda veya karıştırıldığında kazanım kayboluyor mu? Yeni durumlarda aynı işaret benzer anlamda kullanılıyor mu? Bu kontroller geçilmeden eşzamanlı davranışa sembolik iletişim denmez.
 
 ### Aşama kaydı
 
