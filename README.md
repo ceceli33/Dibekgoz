@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004E · A → B → A tamamlandı. |
-| Son deney | [004E](DIBEKGOZ_004E.py) · CPU, NumPy, iki eski panel ve 192 yeni başlangıç |
+| Aşama | 004F · Tek kayıtla seçici geri çağırma sınandı. |
+| Son deney | [004F](DIBEKGOZ_004F.py) · CPU, NumPy, 192 ortak ve 192 yeni başlangıç |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004E Drive kullanmadan çalıştı. |
-| Sonuç | Değişen iki kuraldan sonra A ayrımı zayıfladı. Eski durumun dışarıdan geri verilmesi ölümleri azalttı. |
-| Sıradaki iş | 004F · Eski ilişkiyi ne zaman saklayıp kullanacağını yalnız deneyimle seçen küçük bir aday dene. |
-| Açık karar | Kendiliğinden geri çağırma gösterilmedi. Kişisel bireye aktarım yapılmadı. |
+| Canlı durum | Son okuma 4.096. adım. 004F Drive kullanmadan çalıştı. |
+| Sonuç | Yeni panelde A dönüşünde ölüm ters kuraldan sonra %43,8, bağımsız kuraldan sonra %60,7 azaldı. B devamında yanlış çağrı gözlenmedi. |
+| Sıradaki iş | 004G · Güvenli ara kısalır veya kalkarsa kayıt ve seçim çalışıyor mu? |
+| Açık karar | Tek kayıt ve elle tasarlanmış eşikler kullanıldı. Asıl bireye aktarım yapılmadı. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -505,6 +505,37 @@ Ters ve bağımsız koşullarda sıfır kopyasına göre sırasıyla 126 ve 150 
 
 **004F için** yalnız yaşanan sonuçlarla bir eski ağırlık kümesini saklayan ve güncel kümeyle karşılaştıran küçük bir aday dene. Saklama ve seçim için evre saati veya etiket kullanma. Yalnız saklama, seçim olmadan güncel kol ve dışarıdan geri yükleme kontrollerini ayır. A → B → B ile yanlış geri çağırmayı, A → B → A ile kazancı ve iki bölümün toplam ölümünü ölç. Kişisel bireye aktarma.
 
+### 004F · Tek kayıtla seçici geri çağırma
+
+[Deney kodu](DIBEKGOZ_004F.py) · CPU, Python 3.12, NumPy 2.3.5. Depo kökünde önce 004E ile ortak paneli, ardından yeni paneli ayrı çalıştır.
+
+```bash
+python DIBEKGOZ_004F.py --grup 7 8 9
+python DIBEKGOZ_004F.py --grup 10 11 12
+```
+
+004E'nin ortamı ve 004D'nin birleşik kolu kullanıldı. A ve güvenli dönemden sonra 512 adımlık B oynandı. Aynı B sonu durumundan iki ayrı 512 adımlık gelecek sınandı. Birinde A geri geldi, diğerinde B devam etti. Akışlar eşlendi. Ana aday saat, geçiş işareti veya gizli kural almadı. Dış kontrol ikinci bölüm başında B öncesi u, g ve w değerlerini geri aldı. Enerji korundu. Drive kullanılmadı.
+
+**Mekanizma.** Korunmadan yaşanmış, tahmini 0,5'i aşan en az sekiz hasardan sonra açık bir deneyimde g 0,45'in altındaysa 37 ilişki ağırlığı tek seferlik saklanır. Kayıt değişmez. Yalnız açık deneyimlerde kayıtlı ham tahmin ve güncel g ile çarpılmış tahmin, gözlenen sonuca verdikleri olasılıkla karşılaştırılır. Olasılıklar 0,02–0,98 arasına kırpılır. Önceki kanıtın %95'ine eski ve güncel log olasılık farkı eklenir, alt sınır sıfırdır. Kanıt 5'e ulaşınca kayıt güncel ağırlıkların üzerine yazılır, g bir olur ve kanıt sıfırlanır. Etki sonraki kararda başlar. w korunur. Bu eşikler ve seçim kuralı elle tasarlandı. Ağırlıklar deneyimden öğrenildi.
+
+**Yeni 192 başlangıç, gruplar 10–12.** Sayılar 512 adımlık son bölümde biriken ölüm olaylarıdır. Yalnız saklayan kol güncel kolla her adımda aynı sonucu verdi. Yalnız g kolu aynı seçim kuralını kullanıp ağırlık aktarmadan g'yi bir yapar.
+
+| B ve son bölüm | Güncel | Yalnız g | Seçici | Dış geri | Seçici çağrı yapan | İlk çağrı medyan adımı |
+|---|---:|---:|---:|---:|---:|---:|
+| Aynı → aynı | 532 | 532 | 532 | 640 | 0 | — |
+| Ters → A | 1836 | 1832 | 1031 | 649 | 150 | 21 |
+| Ters → ters | 699 | 699 | 699 | 2157 | 0 | — |
+| Bağımsız → A | 2024 | 2046 | 796 | 652 | 185 | 16 |
+| Bağımsız → bağımsız | 608 | 608 | 608 | 2315 | 0 | — |
+
+Medyan yalnız çağıranlar içindir. İlk B bölümünde seçici çağrı yoktu. Aynı, ters ve bağımsız B ölümleri sırasıyla 617, 2068 ve 2191 oldu. B ve dönüş A toplamında güncel → seçici sonuçları 1149 → 1149, 3904 → 3099 ve 4215 → 2987. B devamında toplamlar aynı kaldı (1149, 2767 ve 2799). Yanlış çağrı bu koşullarda gözlenmedi. B devam ederken zorunlu geri yükleme ciddi kayıp getirdi.
+
+**Zamanlama.** Dönüşün ilk kararında güncel ve seçici aynıydı. İlk 64 adımda ölüm ters dönüşte 659 → 442, bağımsız dönüşte 725 → 356 oldu. 512 adımda gereksiz korunma sırasıyla 22674 → 5927 ve 12942 → 1029 oldu. Ters dönüşte 150 başlangıçta ölüm azaldı, 42'sinde eşit kaldı. Bağımsız dönüşte 185 azaldı, 7 eşit kaldı. İkisinde de artan yoktu.
+
+**Denetimler.** 185 başlangıçta kayıt oluştu, hepsi güvenli dönemde (3730–4583). Ters dönüşte kayıtlı 35 başlangıç eşiği aşmadı. Bağımsız dönüşte kaydı olanların tamamı çağırdı. 7–9 panelinde 004E güncel ve dış kontrol sonuçları başlangıç ve pencere bazında eşleşti. Bu panelde B+A ölümleri ters için 3980 → 3141, bağımsız için 4257 → 3028 oldu. B devamında yine çağrı yoktu. Grup 10 komut satırından tekrar çalıştırıldı ve çıktısı birebir eşleşti.
+
+**Sınır ve 004G.** Tek kaydın faydası bu düzende gösterildi. Güvenli dönem saklamayı kolaylaştırmış olabilir. A → B → A ve A → B → B dizilerini güvenli ara olmadan ve kısa arayla sına. İlk olarak aynı eşikleri koru. Kayıt oluşmadığında ve kayıt oluşup seçilemediğinde kaybı ayrı ölç. Sadece tanı amacıyla geçiş öncesi ağırlıkları saklayan, çağrıyı yine adayın yaptığı bir kontrol ekle. Kişisel bireye aktarım yapılmadı.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -556,6 +587,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 004C | Geçici deney tamamlandı | İlk hasar eski tehlikelerin çoğunu yeniden etkinleştirdi. | 004D ile seçici etkinleşmeyi dene. |
 | 004D | Geçici deney tamamlandı | İlk tepki farklılaştı. Zayıflatmayla birlikte değişen dünyalarda ölüm azaldı. | 004E ile A → B → A dönüşünü ölç. |
 | 004E | Geçici deney tamamlandı | A ayrımı zayıfladı. Geri yükleme yalnız değişen dünyalarda yarar sağladı. | 004F ile seçici saklama ve geri çağırmayı sına. |
+| 004F | Geçici deney tamamlandı | Tek kaydın seçici kullanımı iki dönüşte de ölüm sayısını düşürdü. | 004G ile güvenli ara bağımlılığını ölç. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
