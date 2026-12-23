@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 003 · Değişim işareti deneyi iki grupta geçti. |
-| Son deney | [003 kodu](DIBEKGOZ_003.py) · Python 3.12.16, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). 002 ve 003 geçici deneylerdir. |
-| Canlı durum | Drive'da tek kayıt, `Dibekgoz-001/1`. 003'te 4.096. adımda doğrulandı, değiştirilmedi. |
-| Kazanım | Önceki deneyim ve zamanında gelen dış işaret birlikte kullanıldığında su bulma yaklaşık %88. |
-| Sıradaki iş | 003 devamı · Aynı yaşam içinde işaretin anlamı değiştiğinde, sayaçları sıfırlamadan toparlanmayı ölç. |
-| Açık karar | 003 için eklenen sekiz satır kalıcı bireye henüz aktarılmadı. Önce geçici kopyada biçim geçişini ve 001'e dönüşü sına. |
+| Aşama | 003B · Kısmi kazanım. Yaşam kaybı dahil bütün ölçütleri geçen kol yok. |
+| Son deney | [003B](DIBEKGOZ_003B.py) ve [003B ek](DIBEKGOZ_003B_EK.py) · Python 3.12.16, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Sonraki deneyler geçici. |
+| Canlı durum | Drive'daki tek kayıt `Dibekgoz-001/1`. 4.096. adımda okundu, değiştirilmedi. |
+| Kazanım | İki yönlü oyunda işaret anlamını sınırlı kanıtla güncellemek hızlı uyum sağladı. Sabit ortamda kayıp riski sürüyor. |
+| Sıradaki iş | 003C önerisi · Sabit ortamda ölümlerin kaçında yorumu yanlış değiştirme, kaçında işaret gürültüsü etkili? Aynı olayları gerçek anlamı sabit tutan bir tanı koluyla eşleştir. |
+| Açık karar | Yeni eşik aramadan önce kayıp nedenlerini ayır. Kişisel kayda aktarım yapma. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -229,6 +229,26 @@ Birleşik yöntem ilk 16 adımda %67,48 ve %67,19 su buldu. Alışma sırasında
 
 İki grup da şu eşikleri geçti. Her işaret anlamında en az %80 su, en iyi kontrolün en az 20 yüzde puanı üzerinde başarı, akış başına en fazla 0,25 ölçüm ölümü, kontrollerde %47–53 ve 001'e dönüşte en az %85,95 su. Sonuç bu oyunda iki bilgi kaynağını birlikte kullanmanın yararını gösteriyor. Yeni bellek yapısının kendiliğinden geliştiği veya öğrenilen ilişkinin kişisel kayda geçtiği anlamına gelmiyor.
 
+### 003B · İşaretin anlamı değişip geri dönerse
+
+001, 003, 003B ve 003B_EK dosyalarını aynı dizine al. `python DIBEKGOZ_003B.py` ve `python DIBEKGOZ_003B_EK.py` komutlarıyla çalıştır. İsteğe bağlı `--kayit` yalnız 001 biçimini okur. Geçici dosyadan devam ve ana deneyde 003 eşliği geçti. Ana deney özel kayıtla ve sıfırdan aynı çıktıyı üretti.
+
+Her panel 64 akıştır. Sabit ortamda anlam korunur. Dönüş panelinde 1.024 alışma adımından sonra işaretin anlamı tersine döner. 1.024 adım sonra ilk anlam geri gelir. Üçüncü panelde değişim anları farklıdır. Değişim anı bireye bildirilmez. Geçiş sırasında dünya ve enerji sıfırlanmaz. Boş tablo kontrolü kendi kuralıyla üç ardışık hatada işaret satırlarını temizler. Diğer kolların da dünya takvimine erişimi yoktur.
+
+| Ana deney, dönüş paneli | Ters anlamda su | Eski anlama dönüşte su | İki ölçüm döneminde toplam ölüm ayrı ayrı |
+|---|---:|---:|---:|
+| Birikimli 003 | %42,05 | %59,47 | 4162 / 3039 |
+| 16 kullanıma ulaşan sayımları yarıla | %73,30 | %74,77 | 1158 / 1107 |
+| Üç hatada boş tablo | %86,36 | %86,03 | 107 / 113 |
+| Üç hatada diğer tabloyu aç | %63,52 | %84,90 | 2059 / 339 |
+| Üç hatada işaret satırlarını değiştir | %86,13 | %86,76 | 193 / 153 |
+
+**Ek deney ayrı akışlar ve oyuna özgü bir önbilgi kullanır.** Yalnız iki taraf ve tek su olduğu için yapılan seçim ile sonucundan gerçek taraf çıkarılabilir. Önceki ve şimdiki tarafın ilişkisi, işaretin anlamı için bir oy verir. Bu dönüşümü araştırmacı tanımladı. Seçim 003 tablosu yerine bu yorumdan üretilir. Bu nedenle yöntemlerin farkı tek başına unutma etkisi sayılmaz.
+
+−3 ile +3 arasında tutulan sayaçta eşitlik önceki yorumu korudu. Dönüş panelinde ilk 16 kararda %66,21, ilk 64’te %84,11, ilk 256’da %88,57 ve 1.024 kararda %89,71 su bulundu. Eski anlam geri geldiğinde 1.024 kararda %89,57. İki dönemde 13’er ölüm oldu. Aynı çıkarımın sınırsız sayacı ters anlamda %11,09’da kaldı. Rastgele işaret kontrolü %49,80 aldı. 001'e ayrı dönüşte %88,25 elde edildi. Önceki anlama yeniden uyum, doğrudan eski bir kaydın çağrıldığını göstermez.
+
+Ölçüt her dönem için 1.024 adımda en az %85 su, değişimde ilk 256 adımda en az %80 su, 001’e dönüşte en az %85,95 su idi. Dönem başına 64 akışta toplam ölüm sınırı sabit dünyada 6, değişimde 16 idi. ±3 kolunda sabit dünyadaki iki dönemde 10 ve 1 ölüm oldu. Sonradan ayrı akışlarda denenen, eşitlikte son oyu kullanan kolda 9 ve 3 ölüm görüldü. Alışma ölümleri ayrıca yazılır. Hiçbir kol tüm ölçütleri geçmedi.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -270,6 +290,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 002B | Geçici deney tamamlandı | Kayıp sayacı değişime uydu. Sabit ortamda daha çok ölüm görüldü. | 002C için güvenli yön değiştirmeyi araştır. |
 | 002C | Tamamlandı | Enerji kuralları bütün koşulları geçmedi. 001 iç izi ek deneyde yeterliydi. | 003 için dış bilginin işe yaradığı dünyayı tasarla. |
 | 003 | Geçici deney geçti | Zamanında gelen işaret ve geçmiş deneyim birlikte %88 su buldu. | Aynı yaşam içinde işaretin anlamını değiştir. |
+| 003B | Kısmi kazanım | Sınırlı kanıt değişime uydu. Sabit dünyada ölüm sınırı aşıldı. | 003C için hatalı yorum ile doğal gürültüyü ayır. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
