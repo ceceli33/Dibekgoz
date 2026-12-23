@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004U · Ölüm nedenine göre eşik güncellemesi sınandı. |
-| Son deney | [004U](DIBEKGOZ_004U.py) · CPU, NumPy |
+| Aşama | 004V · Ölümden önce stok ve darbe sinyalleri sınandı. |
+| Son deney | [004V](DIBEKGOZ_004V.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004U Drive kullanmadan çalıştı. |
-| Sonuç | 0,75’e göre yerelde 197, ortak eğitimde 531 daha az ölüm. 004N hâlâ önde. |
-| Sıradaki iş | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
+| Canlı durum | Son okuma 4.096. adım. 004V Drive kullanmadan çalıştı. |
+| Sonuç | Stok ve darbe kıtlıkta açlık ölümlerini azalttı. İlk yaşam uzamadı. |
+| Sıradaki iş | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
 | Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -896,6 +896,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004S | Geçici deney tamamlandı | İki panelde de ağ sürekli açık kontrolle adım adım eşleşti. | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
 | 004T | Geçici deney tamamlandı | Sabit eşik değişikliği yeni dünyalara aktarım sorununu çözmedi. | 004U · Deneyimle değişen karar eşiğini sına. |
 | 004U | Geçici deney tamamlandı | Ölümden sonra güncelleme bollukta erken yaklaşmayı azalttı. Kıtlıkta uyum daha yavaş. | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
+| 004V | Geçici deney tamamlandı | İlk ölümden önce karar değişti. Bolluktaki kayıplar kıtlıktaki kazanımı götürdü. | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1099,6 +1100,40 @@ Sabit 0,75'e göre yerelde 564 daha az enerji ölümü ve 367 daha çok açlık 
 **Denetim ve karar.** 61. grup ayrıca tekrarlandı. 004T'nin yedi kolundaki sayaçlar birebir, tahmin kayıtları 1e−12 mutlak toleransla eşleşti. İki panelde de 004N en az toplam ölümü verdi. İlk ölüm öncesinde eşik değişemediği için ilk yaşam süresi sabit 0,75 ile aynı. Drive kullanılmadı.
 
 **004V için.** Ölümden önce gözlenebilen stok kaybı ve doğrudan yaklaşma kaynaklı darbeyle güncellemeyi ayrı ayrı sına. Çevresel enerji kaybını saldırıdan ayır. İlk yaşam süresini ve kıtlıkta açlık ölümlerini 004U ve 004N ile karşılaştır.
+
+
+### 004V · İlk ölümden önce stok ve darbe geri bildirimi
+
+[Deney kodu](DIBEKGOZ_004V.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004V.py --grup 67 68 69 --kaydet`. Kayıt isteğe bağlı. 004U'nun 11 koluna dört yöntem eklendi. Her panelde 192 yeni başlangıç × üç arka plan × dört dünya, yöntem başına 2.304 koşu. Kıtlık alt kümesi 1.152 koşu. Aynı başlangıçlar yerel ve ortak eğitimde tekrar kullanıldı. 512 adım eğitimden sonra 512 adım test yapıldı. Her ölümden sonra beden yenilendi, eşik korundu.
+
+Yeni kollar %75 ile başlar. Stok aşağı yönde 14 veya 6'ya geldiğinde eşik 10 puan düşer. Besine yaklaşırken alınan doğrudan darbede 10 puan yükselir. İki olay aynı anda gerçekleşirse etkileri birbirini götürür. Sinyaller yalnız hayatta kalınan adımlardan sonra uygulanır. Çevresel enerji kaybı doğrudan darbe sayılmaz. Dördüncü kol ölüm adımında ayrıca 004U kuralını kullanır. Eşik sınırları %10–95. Kuralları ve uyarı seviyelerini araştırmacı seçti. Testte 66 parametre ve kaynak riskleri sabittir.
+
+İlk yaşam ölçümü ilk ölüm adımıdır, ölüm yoksa 512 yazılır. Karar değişikliği için yeni yöntem ile sabit %75'in eylemlerinin iki bedenin de ilk ölümünden kesin önce ayrılması aranır. Ölüm anındaki eylem ayrışması bu sayıya girmez. 004U ilk ölümden önce sabit %75 ile aynı davranır.
+
+| Yöntem | Yerel ilk yaşam | Yerel kıtlıkta açlık ölümü | Yerel toplam ölüm | Ortak ilk yaşam | Ortak kıtlıkta açlık ölümü | Ortak toplam ölüm |
+|---|---:|---:|---:|---:|---:|---:|
+| 004N | 37,03 | 8.367 | 28.475 | 38,26 | 8.669 | 27.276 |
+| 004U | 36,29 | 8.947 | 28.925 | 37,77 | 9.282 | 27.713 |
+| Stok | 36,02 | 8.372 | 29.201 | 37,63 | 8.683 | 27.768 |
+| Darbe | 35,86 | 9.599 | 29.358 | 37,77 | 10.233 | 28.388 |
+| Stok ve darbe | 36,01 | 8.373 | 29.160 | 37,72 | 8.688 | 27.730 |
+| Stok, darbe ve 004U | 36,01 | 8.395 | 28.940 | 37,72 | 8.709 | 27.543 |
+
+Stok ve darbe birlikte yerelde 317/2.304, ortak geçmişte 369/2.304 koşuda ilk ölümden önce eylemi değiştirdi. 004U'ya göre ilk yaşam farkı yerelde −0,29 adım (yaklaşık %95 aralık −1,21 ile +0,57), ortak eğitimde −0,05 (−0,75 ile +0,63). Kıtlıkta açlık ölümleri sırasıyla 574 ve 594 azaldı. Tek başına stok uyarısıyla da benzer azalma görüldü.
+
+| Stok ve darbe eksi 004U | Yerel ölüm farkı | Ortak ölüm farkı |
+|---|---:|---:|
+| Kıt, düşük risk | −359 | −266 |
+| Kıt, yüksek risk | −26 | −191 |
+| Bol, düşük risk | +326 | +45 |
+| Bol, yüksek risk | +294 | +429 |
+| Tümü | +235 | +17 |
+
+Ölüm sonrası güncelleme de eklenince 004U'ya göre yerel fark +15 (−129 ile +162), ortak fark −170 (−329 ile −10). Aralıklar başlangıç başına 12 koşulu bir arada tutan 10.000 eşlenmiş yeniden örneklemeden geldi. Çoklu karşılaştırma düzeltmesi yapılmadı. Ortak eğitimdeki kazanım yerelde doğrulanmadı.
+
+**Denetim ve karar.** 64. grup ayrıca tekrarlandı. Önceki 11 kolun sonuçları ve kayıtları 004U ile 1e−12 mutlak toleransla eşleşti. 64. grup yeni panele katılmadı. 004N her iki panelde en az toplam ölümü verdi. Drive kullanılmadı.
+
+**004W için.** Stok 14 ve 6 uyarılarını ayır. Aynı stok düzeyinde son besin fırsatlarının seyrek veya sık olmasına göre uyarının etkisini karşılaştır. Bollukta gereksiz erken yaklaşma artmadan kıtlıktaki kazanım korunuyor mu? Ortam etiketini ağa verme.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
