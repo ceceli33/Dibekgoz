@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004M · Gecikmeli kayıplardan öğrenme ve ilk açlık ölümünde genişleme sınandı. |
-| Son deney | [004M](DIBEKGOZ_004M.py) · CPU, NumPy |
+| Aşama | 004N · Besin sıklığı ve saldırı riski ayrı değiştirildi. |
+| Son deney | [004N](DIBEKGOZ_004N.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004M Drive kullanmadan çalıştı. |
-| Sonuç | Açlık ve enerji öğrenmesini ayırmak tek 16 birimlik ağdan iyi sonuç verdi. En düşük toplam ölüm iki sabit düzeltmede görüldü. |
-| Sıradaki iş | 004N · İki düzeltmenin etkilerini ve farklı besin koşullarını ayrı sına. |
-| Açık karar | Koşullu genişlemenin belirgin avantajı gösterilmedi. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004N Drive kullanmadan çalıştı. |
+| Sonuç | Erken yaklaşma kıt ve normal sıklıkta yararlı, bollukta zararlı oldu. Sıklık takibi bolluktaki kaybı azalttı. |
+| Sıradaki iş | 004O · Sıklık bilgisinden erken yaklaşmayı öğrenmeyi ve ani değişimi sına. |
+| Açık karar | Sıklık eşiğini deneyci seçti. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -828,6 +828,43 @@ Ayrı ağlar tek 16'ya göre aynı arka planda 80 başlangıçta daha az, 77'sin
 
 **004N için.** Aynı iki düzeltmeyi tek tek ve birlikte sına. Özellikle güvenli besine erken yaklaşmanın katkısını düşük enerjide vazgeçmenin katkısından ayır. İki kaynağın risklerini ve besin sıklığını değiştirerek sabit kuralların hangi koşullarda zorlandığını ölç. En güçlü basit kontrolü koru. Yeni büyüme kararı için bu bulguları bekle.
 
+### 004N · Besin kıtlığı, bolluk ve saldırı olasılığı
+
+[Deney kodu](DIBEKGOZ_004N.py) · CPU, NumPy. Her panel 192 başlangıcı aynı 27 koşulda sınar. Başlangıç sayısını 27 ile çarpmayın. 37–39 paneli 004M tekrarı, 40–42 ana panel, 43–45 sıklık kuralı için ayrılan ek paneldir.
+
+```bash
+python DIBEKGOZ_004N.py --grup 37 38 39
+python DIBEKGOZ_004N.py --grup 40 41 42
+python DIBEKGOZ_004N.py --grup 43 44 45
+```
+
+**Düzen.** İlk 512 adımda 004M geçmişi kullanıldı. Sonraki 512 adımda besin fırsatı olasılığı 1/6, 1/3 veya 2/3 olarak değiştirildi. İki besin işaretinin saldırı olasılıkları düşük koşulda %5 ve %35, orta koşulda %15 ve %75, yüksek koşulda %40 ve %90 oldu. Bunlar deney için seçilmiş değerlerdir. Aynı, ters ve bağımsız arka planlar 004J'deki önceki tehlike geçmişini gösterir. Her geçmişte su ve savunma akışı eşlendi. Aynı rastgele sayılardan iç içe fırsat ve saldırı kümeleri üretildi. Birey gerçek olasılıkları görmez.
+
+**Karşılaştırmalar.** 004K temel kararına 004M'nin erken yaklaşma ve düşük enerjide vazgeçme düzeltmeleri tek tek ve birlikte eklendi. Uzman kolu aynı iki düzeltmeyi 004M'nin ayrı 8+8 ağıyla seçer. Güncel kollarda yalnızca yaklaşılan işaretin saldırı sayımı güncellenir. Diğer kollarda B sonunda öğrenilen saldırı tahmini sabit kalır. Ağ ağırlıkları bütün sınama kollarında sabittir. Kod her koşul için toplam, enerji ve açlık ölümlerini, yaklaşma, yemek, saldırı ve iki düzeltme sayılarını verir.
+
+**Ana sonuç.** 37–39 ve 40–42 panellerinin her birinde tek başına erken yaklaşma 004K'ya göre kıt ve normal düzeyde 18/18 koşulda daha az, bollukta 9/9 koşulda daha fazla ölüm verdi. Tek başına vazgeçme ana panelde 12 koşulda yararlı, 15'inde zararlıydı. İki sabit düzeltmeye karşı uzmanlar 7 koşulda daha az, 20'sinde daha fazla ölüm verdi. Uzmanların saldırı tahminini güncellemek 20 koşulda yararlı, 7'sinde zararlıydı.
+
+**Ek sınama.** İlk iki panelden sonra iki yeni kol tanımlandı. Her adımda görülen fırsat için 1, yoksa 0 alınır. Tahmin 0,5 ile başlar, gözlemle arasındaki farkın 1/32'si eklenir. Önceki adımın tahmini 0,5'in altındaysa erken yaklaşma düzeltmesine izin verilir. Diğer davranışlar sürer. Bu koşul hem iki sabit düzeltmeye hem uzmanlara uygulandı. Sıklık tahmini B'den A'ya kesintisiz taşınır. Eşik ve güncelleme hızı elle seçildi. 43–45 paneli bu seçimden sonra ölçüldü.
+
+| 43–45, aynı arka plan | Risk | 004K | Erken | Vazgeç | İkisi | Uzman | Sıklık + kural | Sıklık + uzman |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Kıt | Düşük | 2077 | 1787 | 2100 | 1801 | 1834 | 1801 | 1834 |
+| Kıt | Orta | 2571 | 2270 | 2581 | 2268 | 2304 | 2268 | 2304 |
+| Kıt | Yüksek | 3171 | 3014 | 3162 | 3008 | 3036 | 3008 | 3036 |
+| Normal | Düşük | 1102 | 948 | 1118 | 958 | 974 | 960 | 975 |
+| Normal | Orta | 1746 | 1473 | 1730 | 1478 | 1506 | 1480 | 1508 |
+| Normal | Yüksek | 2681 | 2561 | 2664 | 2539 | 2563 | 2540 | 2563 |
+| Bol | Düşük | 847 | 856 | 848 | 856 | 854 | 844 | 844 |
+| Bol | Orta | 1465 | 1488 | 1456 | 1480 | 1486 | 1463 | 1463 |
+| Bol | Yüksek | 2590 | 2741 | 2578 | 2733 | 2712 | 2585 | 2573 |
+
+Tablo 512 adımlık A bölümünde biriken ölüm olaylarını verir. Kıt ve orta riskte 004K → yalnız erken geçişinde açlık ölümü 1708 → 1420, enerji ölümü 863 → 850 oldu. Bol ve yüksek riskte aynı karşılaştırmada açlık 31 → 13 düşerken enerji 2559 → 2728 yükseldi. Daha az açlık ölümü her zaman daha iyi hayatta kalma sağlamadı.
+
+**Üç arka plan birlikte.** Ek panelde erken yaklaşma etkisinin yönü yine 18/18 kıt ve normal koşulda yararlı, 9/9 bol koşulda zararlıydı. Sıklık + kural, iki sabit düzeltmeye kıyasla bollukta 9/9 kazandı, kıtlıkta 9/9 eşit kaldı, normal sıklıkta 9/9 koşulda 1–3 ek ölüme yol açtı. Bollukta dokuz koşulun toplamı 17544 → 16906 oldu. Tüm koşullara eşit ağırlık verilirse 57277 → 56656. Gerçek ortamların dağılımı bilinmiyor. Uzmanlara da sıklık eklenince toplam 58186 → 57723 oldu. Sıklık + uzman, sıklık + kurala göre 4 koşulda iyi, 3'ünde eşit, 20'sinde kötüydü. 004K'ya karşı sıklık + kural 26 koşulda daha az, birinde dört fazla ölüm verdi.
+
+**Doğrulama.** 37–39 panelinde standart besin ve riskte 004K, iki düzeltme ve uzman kolları 004M ile başlangıç bazında eşleşti. İki yeni kol eklenince 37–42'de ilk sekiz kolun sonuçları değişmedi. Grup 43 komutu ayrıca tekrarlandı. Kişisel birey kullanılmadı.
+
+**004O için.** Sabit sıklık eşiğini güçlü kontrol olarak koru. Besin sıklığını giriş olarak alan bir karar bağlantısının erken yaklaşmayı hangi koşulda durduracağını kendi deneyiminden öğrenmesini sına. Kıt → bol ve bol → kıt geçişlerinde ilk 64 adımı, uyum gecikmesini, açlık ile enerji kaybını ve toplam ölümü ölç. Sıklık bilgisi olan ve olmayan eş büyüklükteki ağları karşılaştır.
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -887,6 +924,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 004K | Geçici deney tamamlandı | Besin işaretlerinin riski deneyimle öğrenildi. | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
 | 004L | Geçici deney tamamlandı | Öğrenen ağ açlıktan ölümü azalttı, enerji kaybı yükseldi. | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
 | 004M | Geçici deney tamamlandı | Açlık sinyali yararlı. İki ayrı ağ tek geniş ağdan daha az ölüm verdi. | 004N · İki düzeltmenin etkilerini ve farklı besin koşullarını ayrı sına. |
+| 004N | Geçici deney tamamlandı | Besin bolluğunda erken yaklaşmanın maliyeti yükseldi. | 004O · Sıklık bilgisinden erken yaklaşmayı öğrenmeyi ve ani değişimi sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
