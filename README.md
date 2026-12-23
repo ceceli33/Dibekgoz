@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004V · Ölümden önce stok ve darbe sinyalleri sınandı. |
-| Son deney | [004V](DIBEKGOZ_004V.py) · CPU, NumPy |
+| Aşama | 004W · Stok uyarıları gözlenen fırsat sıklığıyla birlikte sınandı. |
+| Son deney | [004W](DIBEKGOZ_004W.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004V Drive kullanmadan çalıştı. |
-| Sonuç | Stok ve darbe kıtlıkta açlık ölümlerini azalttı. İlk yaşam uzamadı. |
-| Sıradaki iş | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
+| Canlı durum | Son okuma 4.096. adım. 004W Drive kullanmadan çalıştı. |
+| Sonuç | Kıtlıktaki açlık sonucu korundu. Bollukta yerelde 855, ortak eğitimde 500 daha az ölüm. |
+| Sıradaki iş | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
 | Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -897,6 +897,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004T | Geçici deney tamamlandı | Sabit eşik değişikliği yeni dünyalara aktarım sorununu çözmedi. | 004U · Deneyimle değişen karar eşiğini sına. |
 | 004U | Geçici deney tamamlandı | Ölümden sonra güncelleme bollukta erken yaklaşmayı azalttı. Kıtlıkta uyum daha yavaş. | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
 | 004V | Geçici deney tamamlandı | İlk ölümden önce karar değişti. Bolluktaki kayıplar kıtlıktaki kazanımı götürdü. | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
+| 004W | Geçici deney tamamlandı | Sabit stokta dış keşif ek maliyet getirdi. Sıklık koşulu bolluktaki kaybı azalttı. | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1134,6 +1135,41 @@ Stok ve darbe birlikte yerelde 317/2.304, ortak geçmişte 369/2.304 koşuda ilk
 **Denetim ve karar.** 64. grup ayrıca tekrarlandı. Önceki 11 kolun sonuçları ve kayıtları 004U ile 1e−12 mutlak toleransla eşleşti. 64. grup yeni panele katılmadı. 004N her iki panelde en az toplam ölümü verdi. Drive kullanılmadı.
 
 **004W için.** Stok 14 ve 6 uyarılarını ayır. Aynı stok düzeyinde son besin fırsatlarının seyrek veya sık olmasına göre uyarının etkisini karşılaştır. Bollukta gereksiz erken yaklaşma artmadan kıtlıktaki kazanım korunuyor mu? Ortam etiketini ağa verme.
+
+
+### 004W · Stok uyarısı hangi koşullarda işe yarıyor?
+
+[Deney kodu](DIBEKGOZ_004W.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004W.py --grup 70 71 72 --kaydet`. NPZ kaydı isteğe bağlıdır.
+
+192 yeni başlangıç × üç arka plan × dört dünya, yöntem ve panel başına 2.304 koşu. Yerel eğitimde her ağ kendi dünyasına benzer koşullarda, ortak eğitimde aynı geçmişten gelen ağ dört farklı dünyada sınandı. Paneller aynı başlangıçları kullanır. 512 eğitim adımından sonra 512 test adımı yürütüldü. Beden ölümden sonra yenilenir. Ağın 66 parametresi testte sabittir.
+
+004V'nin stok ve darbe kolu temel alındı. Eşik %75'ten başlar. Yaşanan doğrudan darbede 10 puan artar, stok seçilen düzeye düştüğünde 10 puan azalır. Eşzamanlı etkiler birbirini götürür. Ölüm adımlarında güncelleme yapılmaz. 14 ve 6 ayrı ayrı ve birlikte sınandı. Koşullu sürümde stok uyarısı yalnız önceki adımların üstel fırsat sıklığı 0,5'in altındaysa etkilidir. Her adım sonunda sıklık gözleme doğru farkın 1/32'si kadar güncellenir. Bu koşulu araştırmacı tanımladı. Dünya etiketi karara verilmez.
+
+| Stok uyarısı | Yerel toplam ölüm | Yerel kıtlıkta açlık | Ortak toplam ölüm | Ortak kıtlıkta açlık |
+|---|---:|---:|---:|---:|
+| 004N | 28.325 | 8.405 | 27.162 | 8.598 |
+| 14 | 29.166 | 8.417 | 27.760 | 8.633 |
+| 6 | 28.478 | 8.596 | 27.394 | 8.831 |
+| 14 ve 6 (004V stok ve darbe) | 29.208 | 8.414 | 27.771 | 8.610 |
+| Seyrekse 14 | 28.352 | 8.417 | 27.285 | 8.633 |
+| Seyrekse 6 | 28.479 | 8.596 | 27.360 | 8.831 |
+| Seyrekse 14 ve 6 | 28.353 | 8.414 | 27.271 | 8.610 |
+
+İki seviyeyi sıklığa bağlamak bollukta erken yaklaşma izinlerini yerelde 32.015'ten 589'a, ortak eğitimde 33.619'dan 7.849'a düşürdü. Toplam ölümlerdeki farkın tamamı bollukta oluştu. Yerelde −855 (yaklaşık %95 aralık −991 ile −721), ortak eğitimde −500 (−624 ile −380). Kıtlıktaki açlık ölümleri aynı kaldı. Kazancın çoğu 14 uyarısını koşula bağlayınca da görüldü. İlk yaşam ortalaması yerelde 34,24'ten 34,03'e, ortak eğitimde 37,36'dan 36,81'e indi. 004N'ye göre toplam fark +28 (−5 ile +61) ve +109 (+47 ile +171). 004N karşılaştırma için korunuyor.
+
+**Sabit stok kontrolü.** Aynı 2.304 çevre akışında stok her adım 24'e tamamlandı. Bu düzeyde temel ve erken yaklaşma kapalı olduğundan ağın kararı etkisizdir. Fırsat anındaki 1/16 olasılıklı dış keşif açıkken 30.330 yaklaşma, 13.443 darbe ve 12.943 enerji ölümü görüldü. Keşif kapalıyken 9.032 enerji ölümü vardı. İki durumda da açlık ölümü sıfır. Fark +3.911 (yaklaşık %95 aralık +3.672 ile +4.155). Beden her ölümde yenilenir. Bu kontrol, bilgi edinmenin yarar sağlamadığı sabit stok ortamında dış kuralın maliyetini gösterir. Öğrenilmiş bir bağımlılık veya genel keşif maliyeti ölçülmedi.
+
+**Denetim.** 67. gruptaki 15 eski kolun sayaçları ve kayıtları 004V ile 1e−12 mutlak toleransla eşleşti. Bu grup yeni sonuçlara katılmadı. Aralıklar başlangıç başına 12 koşulu bir arada tutan 10.000 eşlenmiş yeniden örneklemeden geldi. Çoklu karşılaştırma düzeltmesi yok. Drive kullanılmadı.
+
+**004X için.** Besinsiz bir görevde sınırlı hesaplama bütçesini sınamaya başla. Aşağıdaki araştırma yönü, bu deneyin sonucundan ayrı bir öneridir.
+
+### İleride besinden bağımsız kaynak yönetimi
+
+Besin oyunu karşılaştırma için korunacak. Amaç, bir kaynağın ne zaman harcanacağına ve hangi fırsat için risk alınacağına ilişkin deneyimin başka görevlere aktarılıp aktarılamadığını ölçmek. Stok değişkeninin adını değiştirmek aktarım kanıtı sayılmaz.
+
+İlk aday, besin ve açlık bulunmayan bir karar görevi. Her turda sabit bir hesaplama bütçesi olsun. Birey hemen yanıt verebilir veya birim maliyet ödeyerek ek bir gözlem isteyebilir. Bazı durumlarda ek bilgi hatayı azaltırken bazılarında gereksizdir. Başarıyı aynı bütçedeki doğru kararlar, gereksiz harcama ve zamanında tamamlanan görevlerle ölç. Bu bütçe simülasyondur. Donanımın gerçek elektrik tüketimini temsil ettiği iddia edilmez.
+
+Aynı gözlemler ve bütçeyle önceki deneyimi taşıyan, baştan öğrenen ve sabit kural kullanan kolları karşılaştır. Eski becerinin korunup korunmadığını ayrıca besin oyununa dönerek ölç. Daha sonra sınırlı bellekle hangi deneyimi saklayacağını seçme ve bilgi paylaşma gibi ayrı ihtiyaçlar denenebilir. Bu aşamalar henüz uygulanmadı.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
