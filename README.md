@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004N · Besin sıklığı ve saldırı riski ayrı değiştirildi. |
-| Son deney | [004N](DIBEKGOZ_004N.py) · CPU, NumPy |
+| Aşama | 004O · Besin sıklığı girişi iki öğrenme hedefiyle sınandı. |
+| Son deney | [004O](DIBEKGOZ_004O.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004N Drive kullanmadan çalıştı. |
-| Sonuç | Erken yaklaşma kıt ve normal sıklıkta yararlı, bollukta zararlı oldu. Sıklık takibi bolluktaki kaybı azalttı. |
-| Sıradaki iş | 004O · Sıklık bilgisinden erken yaklaşmayı öğrenmeyi ve ani değişimi sına. |
-| Açık karar | Sıklık eşiğini deneyci seçti. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004O Drive kullanmadan çalıştı. |
+| Sonuç | Fırsat ağı geçişli koşullarda az farkla önde. Sabit koşullarla birlikte 004N karşısında tutarlı üstünlük yok. |
+| Sıradaki iş | 004P · Fırsat tahmini ile karar eşiğinin etkisini ayır. |
+| Açık karar | Bollukta erken yaklaşma geç kapanıyor. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -865,6 +865,43 @@ Tablo 512 adımlık A bölümünde biriken ölüm olaylarını verir. Kıt ve or
 **Doğrulama.** 37–39 panelinde standart besin ve riskte 004K, iki düzeltme ve uzman kolları 004M ile başlangıç bazında eşleşti. İki yeni kol eklenince 37–42'de ilk sekiz kolun sonuçları değişmedi. Grup 43 komutu ayrıca tekrarlandı. Kişisel birey kullanılmadı.
 
 **004O için.** Sabit sıklık eşiğini güçlü kontrol olarak koru. Besin sıklığını giriş olarak alan bir karar bağlantısının erken yaklaşmayı hangi koşulda durduracağını kendi deneyiminden öğrenmesini sına. Kıt → bol ve bol → kıt geçişlerinde ilk 64 adımı, uyum gecikmesini, açlık ile enerji kaybını ve toplam ölümü ölç. Sıklık bilgisi olan ve olmayan eş büyüklükteki ağları karşılaştır.
+### 004O · Besin sıklığına göre erken yaklaşmayı öğrenme
+
+[Deney kodu](DIBEKGOZ_004O.py) · CPU, Python 3.12, NumPy. 43–45 önceki başlangıçlar, 46–48 yeni başlangıçlar. Her panel 192 başlangıcı aynı üç arka planda ve dört besin dizisinde kullanır.
+
+```bash
+python DIBEKGOZ_004O.py --grup 43 44 45
+python DIBEKGOZ_004O.py --grup 46 47 48
+```
+
+**Düzen.** B'nin 512 adımında kıtlık (1/6) ve bolluk (2/3) 128 adımda bir dönüşür. İlk yön dengelidir. Erken yaklaşmaya uygun ve olağan keşif olmayan fırsatlarda rastgele yarı yarıya beklenir veya yaklaşılır. Her birey kendi geçmişiyle öğrenir. A sınaması 24 stok ve 12 enerjiyle başlar. Ağırlıklar ve besin saldırı tahminleri sabittir. Görülen sıklığın 1/32 ağırlıklı ortalaması güncellenir. İlk 256 adımdan sonra ortam aynı kalır veya değişir. Bu noktada hiçbir durum sıfırlanmaz. Birey geçiş zamanını ve gerçek olasılığı görmez. Saldırı riskleri %15 ve %75'tir. Tüm kollarda 004N'nin düşük enerjide vazgeçme kuralı ve olağan keşif korunur.
+
+**Ağlar.** Her aday 4 giriş, 8 gizli birim, 2 çıkış ve 58 parametre kullanır. Stok, enerji, tahmini risk ortaktır. Dördüncü giriş sıklık tahminidir. Eş kontrolünde bu giriş sıfırlanır. Her çift aynı başlangıç ağırlıklarını ve aynı deneyimleri kullanır.
+
+- Fırsat ağı sonraki dört adımda hiç fırsat çıkmamasını tahmin eder. İki çıkışın ortalaması 1/16'yı aşarsa erken yaklaşmaya izin verir. Bu kararı tahmine bağlayan eşik elle seçildi.
+- Ölüm ağı, ilgili eylemle başlayan 12 adımda ölüm riskini tahmin eder. Erken gitmenin tahmini riski beklemekten düşükse erken gider. Sadece rastgele seçilmiş ve uygulanmış eylemlerden öğrenir. Yeni panelde arka plana göre birey başına ortalama 19–26 etiketli karar vardır. Fırsat ağında 508 pencere vardır. Hedefler farklı miktarda veri sağladığından karşılaştırma öncelikle her ağın kendi sıklıksız eşiyledir.
+- 004N kontrolünde sıklık 0,5 altında ise erken yaklaşmaya izin verilir. Diğer iki kontrol erken yaklaşma iznini sürekli açık veya kapalı tutar.
+
+**Yeni panel.** Tabloda üç arka planın toplam ölüm olayları var. İlk 64 adım, geçiş sonrası 256 adımın içindedir. Son iki sütun 512 adımın tamamını kapsar. Tekrarlanan başlangıçlar bağımsız yeni bireyler sayılmamalı.
+
+| Yöntem | İki yönde ilk 64 | Kıt → bol 256 | Bol → kıt 256 | İki geçiş dizisi 512 | İki sabit dizi 512 |
+|---|---:|---:|---:|---:|---:|
+| Erken kapalı | 1426 | 2190 | 3838 | 12932 | 12981 |
+| Erken açık | 1292 | 2187 | 3344 | 12177 | 12250 |
+| 004N | 1390 | 2171 | 3443 | 12168 | 12169 |
+| 004O | Geçici deney tamamlandı | Sıklık girdisi yararlı, geçiş başarısı yönlere göre değişiyor. | 004P · Fırsat tahmini ile karar eşiğinin etkisini ayır. |
+| Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
+| Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
+| Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
+| Ölüm, sıklıklı | 1359 | 2185 | 3622 | 12641 | 12703 |
+
+**Uyum.** Değerlendirici stok 15, enerji 10 ve risk 0,2 ile erken yaklaşma iznini tarar. Değişimden hemen önce eski koşula uygun davrananlar arasından yeni koşula uygun 16 ardışık karar verenler sayılır. Gecikme bu dizinin ilk adımıdır. Ölçüm gerçek besin toplama zamanı değildir.
+
+Yeni panelin aynı tehlike arka planında 004N iki yönde de 192/192 geçiş yaptı. Ortanca başlangıç kıt → bol için 38, bol → kıt için 14 adımdı. Fırsat ağı kıt → bol yönünde 92/192 geçiş yaptı, medyan 114 adımdı. Ters yönde değişimden önce yalnız 56/192 bolluğa uygun biçimde erken yaklaşmayı kapatmıştı. Bu 56 başlangıç da geçiş yaptı, medyan 4,5 adımdı. Öteki 136 başlangıç zaten erken yaklaşmaya izin veriyordu. Bu yüzden kısa medyan tek başına hızlı uyum kanıtı değildir.
+
+**Karar.** Sıklık girdisiyle fırsat ağının toplam ölümleri yeni panelde 24427’den 24348’e, önceki panelde 25049’dan 24921’e indi. Aynı toplamlar 004N'de 24337 ve 24957 idi. İki panelde üstünlük yön değiştirdi. Erken yaklaşmayı sürekli açık tutmak yeni panelde geçiş sonrası ilk 64 adımda en düşük toplamı sıklıksız fırsat ağıyla paylaştı. Ölüm ağı veri kısıtıyla birlikte değerlendirilmelidir. İlk 256 adımda eşlenmiş gelecekler, geçişin ilk kararında sabit taramalar ve sınama sonu ağırlıkları doğrulandı. Grup 46 komutu tekrarlandı. Drive kullanılmadı, kişisel bireye aktarım yapılmadı.
+
+**004P için.** Fırsat tahmininin doğruluğunu ve bu tahminden erken yaklaşma kararına geçişi ayrı ölç. Bollukta gereksiz izinleri, kıtlıkta kaçırılan fırsatları ve geçişsiz kontrolleri izle. Eşik seçimini ön panelle sınırla, yeni başlangıçlarda değiştirme. 004N ve sürekli erken yaklaşma kontrollerini koru.
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
