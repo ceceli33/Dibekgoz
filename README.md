@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 003D · Karma dünyalarda seçici üstün. Eski panelde bir ölüm eşiği aşıldı. |
-| Son deney | [003D](DIBEKGOZ_003D.py) ve [003C'ye dönüş kontrolü](DIBEKGOZ_003D_GERI.py) · Python 3.12.16, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Diğer deneyler geçici kopyalarda. |
-| Canlı durum | Drive'daki tek kayıt `Dibekgoz-001/1`. 4.096. adımda okundu, değiştirilmedi. |
-| Kazanım | On hazır ayarı aynı sonuçlarla karşılaştırıp tercih değiştirmek, iki karma grupta en iyi sabit ayardan daha az ölüm ve daha çok su sağladı. |
-| Sıradaki iş | 003E önerisi · Seçicinin sabit dünyadaki kaybının nedenini ölç. Yöntem değiştirme anındaki gerçek enerji ile adayın sanal enerjisini karşılaştır. |
-| Açık karar | Ölüm eşiğini değiştirme. Yeni akışlarda önceki kazanımları koruyana kadar canlı aktarım yapma. |
+| Aşama | 003E · Enerjiye göre seçim denendi. Her iki ölçütü karşılayan yöntem çıkmadı. |
+| Son deney | [003E](DIBEKGOZ_003E.py) · Python 3.12.16, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Sonraki deneyler geçici kopyalarda. |
+| Canlı durum | Drive'daki kayıt `Dibekgoz-001/1`. 4.096. adımda okundu, değiştirilmedi. |
+| Sonuç | Düşük enerjide hızlanmak hızlı değişimde ölüm sayısını azalttı. Sabit dünyada artırdı. |
+| Sıradaki iş | 003F önerisi · Sonuçlardan kısa süreli gürültü ile kalıcı değişimi ayırmayı sına. Gerçek dünya kimliğini vermeden, hızlı ve sabırlı yöntemlerin ne zaman yararlı olduğunu öğren. |
+| Aktarım | Karma gruplarda ve geçmiş dünyalarda birlikte başarı sağlanmadan kişisel kayda yazma. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -286,6 +286,30 @@ Hızlı dünyada (1,1) tercihi her iki grupta %88,9. Aynı kararları veren (1,2
 
 001 kopyasının aktarım anındaki tam durumu korundu. Geçici dosyadan açılınca sonraki 2.048 adım eşleşti. 003D sırasında eski sayım tablosu güncellenmedi. 001'e aynı iz ve rastgelelik başlangıcıyla dönünce 1.024 adım eşleşti. Bu, ayrı saklanan eski tablonun korunmasıdır. Kişisel bireyin 003D'yi öğrendiği anlamına gelmez.
 
+### 003E · Enerji farkı yöntemi değiştirmek için yeterli mi?
+
+[003E](DIBEKGOZ_003E.py), 001 ve 003D dosyalarını aynı klasöre koy. `python DIBEKGOZ_003E.py` dört karma grup ve 003C dünyalarını, `python DIBEKGOZ_003E.py --ek` iki ek karma grubu çalıştırır. `--kayit` yalnız okunan 001 dosyasını seçer.
+
+Her karma grupta 64 akış, her akışta 1.024'er adımlık dört dünya var. Dokuz yöntemin her biri aynı 1.572.864 karar anında değerlendirildi. Tek doğru taraf varsayımıyla 003D'nin aday puanları ortak yürütüldü. Her müdahale kendi enerjisini ve ölümünü ayrı izledi. Karar öncesi enerji 5 veya altındaysa müdahale edildi. Hızlı yöntem (1,1), sabırlı yöntem (3,1). Sanal kollarda tetikleyici 003D'nin o an seçtiği adayın enerjisi.
+
+003D'de 9.944 yöntem değişiminin 9.841'inde gerçek ve sanal enerji farklıydı. 1.073 ölümün 568'inde seçilen adayın sanal enerjisi karar öncesinde 2'den büyüktü. Bu gözlem tek başına neden göstermiyor.
+
+| Müdahale | Sabit | Hızlı | Seyrek | Orta | Toplam ölüm |
+|---|---:|---:|---:|---:|---:|
+| 003D | 196 | 293 | 201 | 383 | 1073 |
+| Enerjisi en yakın aday | 208 | 366 | 242 | 508 | 1324 |
+| Gerçek enerjiyle hızlı | 470 | 144 | 281 | 240 | 1135 |
+| Gerçek enerjiyle sabırlı | 158 | 918 | 210 | 1084 | 2370 |
+| Sanal enerjiyle hızlı | 378 | 174 | 220 | 278 | 1050 |
+| Sanal enerjiyle sabırlı | 180 | 720 | 178 | 790 | 1868 |
+| Gerçek enerji düşük ve seçilen hata eşiği en fazla 2 ise hızlı | 257 | 229 | 282 | 304 | 1072 |
+| Gerçek enerji düşükken hızlı ve sabırlıdan maliyeti düşük olan | 250 | 276 | 240 | 379 | 1145 |
+| Sabit 003C | 156 | 4493 | 195 | 1994 | 6838 |
+
+İlk dört karma grubun her birinde ölüm sayısını azaltıp su kaybını en fazla 0,25 yüzde puanında tutma ölçütünü geçen olmadı. En düşük toplamı veren sanal hızlı kol son iki ek grupta 003D'nin 193 ve 159 ölümüne karşı 179 ve 178 ölüm gördü. Koşullu ve maliyet temelli kollar ilk sonuçlardan sonra eklendi.
+
+003C tekrarında önce yanlış başlangıç dizisi yakalandı. Düzeltme sonrası 003D'nin dönem sayıları 3, 4, 13, 8, 17, 15 olarak yeniden üretildi. Gerçek enerjiyle sabırlı kol 4, 4, 10, 7, 12, 10 ile eski sınırları geçti, karma gruplarda geriledi. 003E kişisel kayıt biçimine geçiş içermez.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -330,6 +354,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 003B | Kısmi kazanım | Sınırlı kanıt değişime uydu. Sabit dünyada ölüm sınırı aşıldı. | 003C için hatalı yorum ile doğal gürültüyü ayır. |
 | 003C | Geçici pilot geçti | Tek kararlık deneme sabit dünyada kaybı azalttı. Gerçek değişimde her zaman üstün değildi. | 003D için değişken gürültü ve deneyimle yöntem seçimi. |
 | 003D | Kısmi kazanım | Karma gruplarda en iyi sabit ayar aşıldı. 003C panelinde 17 ölüm sınırı aştı. | Gerçek ve sanal enerji farkını araştır. |
+| 003E | Geçici deney tamamlandı | Enerji farkı yaygın. Müdahalenin etkisi dünyaya bağlı. | Değişim ile gürültüyü ayıran davranışları sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
