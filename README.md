@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004 · İlk küçük sinir ağı ve tehlike öğrenme deneyi tamamlandı. |
-| Son deney | [004](DIBEKGOZ_004.py) ve [tehlikenin geri dönüşü](DIBEKGOZ_004_EK.py) · Python 3.12.16, NumPy 2.3.5, CPU |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). 004 geçici kopyalarda 003D su kararını kullanır. |
+| Aşama | 004B · Tehlike ilişkisi ve hızlı iç durum deneyi tamamlandı. |
+| Son deney | [004B](DIBEKGOZ_004B.py) · Python 3.12.16, NumPy 2.3.5, CPU |
+| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Geçici deneyler 003D su kararını kullanıyor. |
 | Canlı durum | Drive'daki 001 kaydı 4.096. adımda okundu, değiştirilmedi. |
-| Sonuç | İşaret çiftleri karmaşık tehlikeyi yeni birleşimlerde daha az enerji maliyetiyle karşıladı. Ağ güvenli ortamda korunmayı çabuk bıraktı ama tehlike döndüğünde çok hasar aldı. |
-| Sıradaki iş | 004B önerisi · Tehlike ilişkisinin belleği ile o an korunma kararını ayır. Güvenli dönemin bedeli ve tehlike geri geldiğinde ilk 64 adımın hasarı birlikte azalsın. |
-| Açık karar | Sinir ağının kalıcı eklenmesi için üstünlük görülmedi. Karşılaştırma kollarını ve kişisel bireyi koru. |
+| Sonuç | Karmaşık oyunda 37 ağırlık ve bir hızlı iç durum en az ölümle sonuçlandı. Basit oyunda gizli katmanlı birleşim önde. |
+| Sıradaki iş | 004C · Güvenli dönemden sonra eski tehlike ile farklı bir tehlikenin dönüşünü ayrı ayrı dene. |
+| Açık karar | İç durumun güncelleme katsayıları elle seçildi. Kişisel bireye aktarım ve kalıcı mimari kararı açık. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -379,6 +379,31 @@ Karmaşık kuralda çift modeli 136 hasar, 5 gereksiz korunma ve 111 ölüm gör
 
 Ağın korunmayı bırakması tek başına kalıcı uyum sayılmadı. İlişkinin silinmesi ile korunma eşiğinin altına düşmesi ayrıştırılmadı. Geçici dosyadan yalnız risk durumunun 1.024 adımlık devamı aynı olay dizisinde eşleşti. Canlı durum biçimine aktarım yapılmadı.
 
+### 004B · Tehlikeyi hatırlamak ve şimdi korunmak
+
+[Deney kodu](DIBEKGOZ_004B.py) · Depo kökünde NumPy ile `python DIBEKGOZ_004B.py --grup 1` çalıştır. Diğer gruplar için 2 ve 3 kullan. Kayıt verilmezse 001 sıfırdan 4.096 adıma gelir. Bu başlangıç kişisel kayıtla aynı çıktı. İsteğe bağlı `--kayit` yalnız okur.
+
+Ağırlıklar işaretlerle zarar arasındaki ilişkiyi öğrenir. İç durumlu kollarda bu puan, bir önceki adımdan taşınan geçerlilik değeriyle çarpılır. Korunmadan hasar almak değeri hızla yükseltir. Tehlikeli sanılan bir karşılaşmayı korunmadan sağ salim atlatmak düşürür. Korununca sonuç bilinmediği için öğrenme yoktur. Oyun evresi ve eski tehlike etiketleri karar sistemine verilmez. Hız katsayılarını (0,8 ve 0,3) biz seçtik. Tüm kolların ağırlıkları deneyimle güncellenir.
+
+İlk iki grubun toplamı, karmaşık oyun, 128 başlangıç. Her koşu 5.184 adım. Ölümde enerji yenilenir ve öğrenme sürer. Güvenli dönem 1.024 adım, aynı kuralın geri dönüşü 512 adım sürer.
+
+| Yöntem | Son 128 güvenli adımda gereksiz korunma | Dönüşte ilk 64 adımda hasar sayısı | Aynı aralıkta ölüm | Tüm koşuda ölüm |
+|---|---:|---:|---:|---:|
+| 004 ağı | 0 | 1.326 | 388 | 6.379 |
+| İşaret çiftleri | 3.225 | 363 | 80 | 3.974 |
+| Ağ + iç durum | 0 | 895 | 265 | 6.227 |
+| Ağ + çiftler | 184 | 1.142 | 322 | 4.469 |
+| Ağ + çiftler + iç durum | 22 | 547 | 138 | 4.252 |
+| Çiftler + iç durum | 34 | 300 | 66 | 3.796 |
+
+004 ağında eski tehlikeli ve güvenli girdilerin ikili sıralama başarısı güvenli dönem boyunca %92,87’den %83,81’e indi. Dönem sonunda eski tehlikelerin hiçbiri korunma eşiğini geçmedi. Çiftler + iç durum kolunda sıralama yaklaşık %100 kaldı. Ortalama geçerlilik 0,994’ten 0,016’ya indi. Böylece korunma azaldığında öğrenilen ayrım hâlâ ölçülebiliyordu.
+
+Yeni 64 başlangıçta (43000–43063) aynı oyunda çiftler + iç durum, yalnız çiftlere göre gereksiz korunmayı 1.697’den 10’a, ilk dönüş hasarını 176’dan 149’a, toplam ölümü 2.033’ten 1.942’ye indirdi. Bu sonuç her oyuna taşınmadı. Basit oyunda ağ + çiftler + iç durum 1.660, çiftler + iç durum 1.748 ölüm verdi. Rastgele eşlemede ikisi de 7.848 ölüm verdi.
+
+Her grubun ilk koşusunda geçici risk kaydı yeniden açıldı. Aynı olay dizisinde sonraki 1.024 adımın sonuçları ve son ağırlıklar birebir eşleşti. Tam dünya kaydı bu deneyin kapsamı dışında kaldı.
+
+**004C için** aynı öğrenilmiş durumdan iki oyun başlat. Birinde eski kuralı geri getir, diğerinde tehlikeli işaretleri değiştir. İlk 64 adımdaki hasarı, eski işaretlere gereksiz tepkiyi ve toplam ölümü karşılaştır. Tek bir hızlı değer eski ilişkiyi yanlış zamanda canlandırıyor mu?
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -426,6 +451,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 003E | Geçici deney tamamlandı | Enerji farkı yaygın. Müdahalenin etkisi dünyaya bağlı. | Değişim ile gürültüyü ayıran davranışları sına. |
 | 003F | Kısmi kazanım | Çevre ayrımı tek tabloya göre faydalı, 003D karşısında her grupta üstün değil. | Değişimden sonraki kararları zamanına göre incele. |
 | 004 | Geçici deney tamamlandı | Küçük sinir ağı denendi. Tehlikenin geri dönüşünde ilk hasar yüksek. | 004B için ilişki belleği ve güncel korunma ihtiyacını ayır. |
+| 004B | Geçici deney tamamlandı | Karmaşık oyunda işaret çiftleri ve hızlı iç durum birlikte en az ölüm verdi. | 004C ile kural değişimini sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
