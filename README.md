@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004P · Dört adımlık besin tahmini ile karar eşiği ayrı sınandı. |
-| Son deney | [004P](DIBEKGOZ_004P.py) · CPU, NumPy |
+| Aşama | 004Q · Aynı sayıda fırsatla farklı zaman düzenleri sınandı. |
+| Son deney | [004Q](DIBEKGOZ_004Q.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004P Drive kullanmadan çalıştı. |
-| Sonuç | Bollukta risk yüksek tahmin edildi. Eşik değişimi uyumu artırdı, toplam ölümde 004N üstünlüğü aşılamadı. |
-| Sıradaki iş | 004Q · Eşit sıklıkta farklı zaman örüntülerini sına. |
-| Açık karar | Basit formülün tahmin hatası daha düşük. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004Q Drive kullanmadan çalıştı. |
+| Sonuç | Süre bilgisi genel tahmini iyileştirdi, karar anındaki hata arttı. |
+| Sıradaki iş | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
+| Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -891,6 +891,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004N | 1390 | 2171 | 3443 | 12168 | 12169 |
 | 004O | Geçici deney tamamlandı | Sıklık girdisi yararlı, geçiş başarısı yönlere göre değişiyor. | 004P · Fırsat tahmini ile karar eşiğinin etkisini ayır. |
 | 004P | Geçici deney tamamlandı | Yeni eşik bolluktaki erken izinleri azalttı. | 004Q · Eşit sıklıkta farklı zaman örüntülerini sına. |
+| 004Q | Geçici deney tamamlandı | Süre eklenince 0,10 eşiğinde açlık ölümü 45, toplam ölüm 24 arttı. | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -941,6 +942,43 @@ python DIBEKGOZ_004P.py --grup 49 50 51
 **Denetim ve karar.** 46–48 panelinde 004O'dan korunan beş kolun dört penceresi ve 004N ile eski eşiğin geçiş zamanları eşleşti. Tahminler sonuç görülmeden üretilir. Ölçüm etiketleri karara verilmez. Sıklık bilgisi yararlı, bollukta tahmin yüksek kalıyor. Yeni eşik tek başına güvenilir üstünlük göstermedi. Drive kullanılmadı, kişisel bireye aktarım yapılmadı.
 
 **004Q için.** Basit formülü karar veren kol olarak ekle. 004N ve iki ağ eşiğini koru. Aynı ortalama sıklıkta düzenli, bağımsız ve kümelenmiş besin dizilerini karşılaştır. Son fırsattan beri geçen süreyi gören eş büyüklükte bir ağı sına. Böylece sıklığın tek başına açıklayamadığı zaman örüntülerinde öğrenmenin değerini ölç.
+
+### 004Q · Besin fırsatlarının zamanlaması
+
+[Deney kodu](DIBEKGOZ_004Q.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004Q.py --grup 52 53 54`.
+
+192 yeni başlangıcın her birinde üç tehlike arka planı, iki fırsat sayısı ve üç zaman düzeni var. Her 512 adımda tam 64 veya 128 fırsat sunuldu. Düzenli dizide her 8 veya 4 adımda bir, kümeli dizide her 32 veya 16 adımda art arda dört fırsat var. Başlangıç fazı rastgele. Rastgele dizide zamanlar yerine koymadan seçildi. Fırsat sayısı eşit, elde edilen besin değişebilir.
+
+Her koşulda kendi B geçmişinde 512 adım eğitim, aynı düzende 512 adım sabit ağırlıklarla A testi yapıldı. A başında beden yenilendi, risk, sıklık ve süre bilgisi korundu. Düzen değişimine aktarım ölçülmedi. İki ağ da 5–8–2 ve 66 parametreli. Başlangıç ağırlıkları ve eğitim deneyimleri aynı. Stok, enerji, risk ve sıklığa ek beşinci girdi birinde sıfır, diğerinde önceki fırsattan sonra tamamlanmış boş adım sayısı (16'da sınırlı ve ölçekli). Sayaç dışarıdan verildi. Ağ kendi saatini geliştirmedi. 004N kuralı ve son sıklık p ile (1−p)⁴ > 0,10 kararı ayrıca çalıştı.
+
+**Tahmin.** Sonraki dört adımda hiç fırsat çıkmaması için Brier hatası. Düşük değer daha iyi. 004N'nin ortak durumlarında ilk 508 adım ve bu adımlardaki 39.779 uygun erken karar anı ayrı puanlandı.
+
+| Zamanlama | Sıklık | Süre ekli | Karar anında sıklık | Karar anında süre ekli |
+|---|---:|---:|---:|---:|
+| Düzenli | 0,12472 | 0,08933 | 0,08467 | 0,20322 |
+| Rastgele | 0,23355 | 0,23566 | 0,22948 | 0,23123 |
+| Kümeli | 0,18108 | 0,15539 | 0,39969 | 0,46855 |
+| Birlikte | 0,17978 | 0,16013 | 0,20616 | 0,27525 |
+
+Formülün genel hatası 0,24160 ve karar anındaki hatası 0,20594.
+
+**Hayatta kalma.** Her kol kendi bedeniyle ilerledi. Ölüm sonrası beden yenilenir. Enerji tükenmesi saldırı ve çevresel maliyetleri kapsar, stok da aynı anda biterse enerjiye yazılır.
+
+| Kol | Enerji | Açlık | Toplam ölüm |
+|---|---:|---:|---:|
+| 004N | 19.876 | 22.626 | 42.502 |
+| Formül | 19.876 | 22.626 | 42.502 |
+| Sıklık 0,0625 | 19.676 | 23.494 | 43.170 |
+| Sıklık 0,10 | 19.676 | 23.494 | 43.170 |
+| Süre ekli 0,0625 | 19.673 | 23.504 | 43.177 |
+| Süre ekli 0,10 | 19.655 | 23.539 | 43.194 |
+
+0,10 eşiğinde süre eklemek 45 ek açlık ölümü ve 21 daha az enerji ölümüyle sonuçlandı. Net +24 ölüm için başlangıç düzeyinde 18 koşulu birlikte tutan 10.000 eşlenmiş yeniden örneklemenin yaklaşık %95 aralığı +4 ile +45. 0,0625 eşiğinde net +7 için aralık −3 ile +20. Çoklu karşılaştırma düzeltmesi yapılmadı.
+
+**Sınır.** Düzenli 128 fırsatta sonraki dört adımda mutlaka fırsat var. Hedef her zaman sıfır. Buna rağmen her iki ağda 0,10 eşiğinde 1.875, 004N'de 1.007 açlık ölümü görüldü. Yeni fırsatın çıkması güvenle yemek alınacağını garanti etmiyor. Bu gözlem tek başına ölüm farkının nedenini kanıtlamaz. 004N karşılaştırma için korunuyor. Drive kullanılmadı.
+
+**004R için.** Aynı B geçmişiyle yalnız fırsat anlarında öğrenmeyi ve sonraki dört adımda başarılı beslenme olmamasını ayrı ayrı sına. Başarılı beslenme davranışa bağlı olduğu için yalnız gözlenen eylemlerin sonuçlarını kullan ve her kolu kendi hayatta kalma sonuçlarıyla değerlendir.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
