@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 003E · Enerjiye göre seçim denendi. Her iki ölçütü karşılayan yöntem çıkmadı. |
-| Son deney | [003E](DIBEKGOZ_003E.py) · Python 3.12.16, CPU |
+| Aşama | 003F · İki zaman aralığı, seçilen iki dünyayı ayırdı. Karma gruplarda üstünlük tutarlı değil. |
+| Son deney | [003F](DIBEKGOZ_003F.py) ve [ek deney](DIBEKGOZ_003F_EK.py) · Python 3.12.16, CPU |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Sonraki deneyler geçici kopyalarda. |
-| Canlı durum | Drive'daki kayıt `Dibekgoz-001/1`. 4.096. adımda okundu, değiştirilmedi. |
-| Sonuç | Düşük enerjide hızlanmak hızlı değişimde ölüm sayısını azalttı. Sabit dünyada artırdı. |
-| Sıradaki iş | 003F önerisi · Sonuçlardan kısa süreli gürültü ile kalıcı değişimi ayırmayı sına. Gerçek dünya kimliğini vermeden, hızlı ve sabırlı yöntemlerin ne zaman yararlı olduğunu öğren. |
-| Aktarım | Karma gruplarda ve geçmiş dünyalarda birlikte başarı sağlanmadan kişisel kayda yazma. |
+| Canlı durum | Drive'daki 001 kaydı 4.096. adımda okundu, değiştirilmedi. |
+| Kazanım | Aynı kısa vadeli değişim oranına yakın iki dünyayı beş adımlık karşılaştırma ayırdı. Üç seçeneğe çevreye göre puan vermek tek tablodan daha az kayıp üretti. |
+| Sıradaki iş | 003G önerisi · Yeni bir eşik eklemeden önce çevre değiştiğinde yanlış tercihlerin ilk kaç kararda yoğunlaştığını ölç. Algılama gecikmesi ile yanlış yöntem seçimini ayır. |
+| Aktarım | Ek deney geçmiş panelde 16 sınırına karşı 17 ölüm gördü. Kişisel aktarım bekliyor. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -310,6 +310,31 @@ Her karma grupta 64 akış, her akışta 1.024'er adımlık dört dünya var. Do
 
 003C tekrarında önce yanlış başlangıç dizisi yakalandı. Düzeltme sonrası 003D'nin dönem sayıları 3, 4, 13, 8, 17, 15 olarak yeniden üretildi. Gerçek enerjiyle sabırlı kol 4, 4, 10, 7, 12, 10 ile eski sınırları geçti, karma gruplarda geriledi. 003E kişisel kayıt biçimine geçiş içermez.
 
+### 003F · Geçici gürültü ve işaret anlamının değişmesi
+
+001, 003D, [003F](DIBEKGOZ_003F.py) ve [003F ek](DIBEKGOZ_003F_EK.py) dosyalarını aynı klasöre koy. `python DIBEKGOZ_003F.py` ve `python DIBEKGOZ_003F_EK.py` komutlarını çalıştır. Kısa karşılaştırma için ilkine `--grup es` ekle. İsteğe bağlı `--kayit` yalnızca 001 kaydını okur.
+
+**Mekanizma.** İki yön ve tek su varsayımıyla her sonuç işaretin olası anlamına bir oy verir. Son 69 oy bir tam sayıda saklanır. Son 64 oy bir ve beş adım önceki karşılıklarıyla karşılaştırılır. En az 32 karşılaştırmada uzun aralıktaki uyuşmazlık oranı kısa aralığı en az 10 yüzde puanı aşarsa ikinci sınıf kullanılır. Aralıklar ve eşik tasarım kararıdır. Öğrenen kol her sınıfta sabırlı (3,1) ve hızlı (1,1) yöntemin son hatalarına göre tercih yapar. Dünya kimliği ve gizli değişim olasılıkları seçiciye verilmez.
+
+| 64 akış × 1.024 ölçüm | Bir adımlık fark | Beş adımlık fark | Öğrenen kolun hızlı tercihi |
+|---|---:|---:|---:|
+| Sabit anlam, %10 işaret hatası | %18,02 | %18,17 | %0,04 |
+| Her tur %15,3 anlam değişimi, %2 işaret hatası | %18,18 | %42,76 | %99,96 |
+
+İlk 512 alışma turu bu tablonun dışındadır. İki dünya kısa aralıkta özellikle birbirine yakın olacak şekilde kuruldu. Yöntem her değişimi tek olayda kesin olarak teşhis etmez.
+
+**Ana deney.** 21.000–24.000, 31.000 ve 33.000 başlangıçlı altı karma grupta toplam 1.572.864 karar. 003D 1.077, tek aralık 5.236, sabit iki aralık kuralı 1.546, iki sınıfta öğrenen kol 1.327 ölüm gördü. Öğrenen kol eski dünya sınırlarını geçti ama 003D'nin karma gruplardaki kaybını azaltamadı. Ana deneyde geçici dosyadan 2.048 adım devam ve eski 001 tablosuna dönüş eşleşti.
+
+**Ek deney.** İki seçeneğe 003D eklendi. Aynı üç yöntemin maliyeti tek tabloda veya çevre sınıfına göre iki tabloda izlendi. Her hata bir, her ölüm ilave 12 birim maliyet getirir. Güncel kararın sonucu yalnız sonraki tercihleri etkiler. Dört ayrı karma grupta 1.048.576 karar ölçüldü.
+
+| Yöntem | 34000 | 35000 | 36000 | 37000 | Toplam ölüm | Su |
+|---|---:|---:|---:|---:|---:|---:|
+| 003D | 161 | 175 | 149 | 155 | 640 | %85,68 |
+| Tek tablo | 193 | 194 | 166 | 172 | 725 | %85,62 |
+| İki tablo | 144 | 161 | 163 | 155 | 623 | %85,76 |
+
+İki tablo, aynı seçeneklerle tek tabloyu dört grupta da geçti. 003D'ye göre iki galibiyet, bir eşitlik, bir kayıp var. İki tabloda eski altı dönemin ölüm sayıları 4, 6, 13, 10, 17, 11 oldu. Beşinci dönemde sınır 16. Ek karar tabloları için kalıcı kayıt biçimi henüz yok.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -355,6 +380,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 003C | Geçici pilot geçti | Tek kararlık deneme sabit dünyada kaybı azalttı. Gerçek değişimde her zaman üstün değildi. | 003D için değişken gürültü ve deneyimle yöntem seçimi. |
 | 003D | Kısmi kazanım | Karma gruplarda en iyi sabit ayar aşıldı. 003C panelinde 17 ölüm sınırı aştı. | Gerçek ve sanal enerji farkını araştır. |
 | 003E | Geçici deney tamamlandı | Enerji farkı yaygın. Müdahalenin etkisi dünyaya bağlı. | Değişim ile gürültüyü ayıran davranışları sına. |
+| 003F | Kısmi kazanım | Çevre ayrımı tek tabloya göre faydalı, 003D karşısında her grupta üstün değil. | Değişimden sonraki kararları zamanına göre incele. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
