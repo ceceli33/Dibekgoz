@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004R · Başarılı beslenme ve karar anı eğitimi sınandı. |
-| Son deney | [004R](DIBEKGOZ_004R.py) · CPU, NumPy |
+| Aşama | 004S · Dört dünyada erken yaklaşma izni ölçüldü. |
+| Son deney | [004S](DIBEKGOZ_004S.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004R Drive kullanmadan çalıştı. |
-| Sonuç | Yemek hedefi 004Q’ya göre 726 daha az ölümle sonuçlandı, 004N ile aynı sayıları verdi. |
-| Sıradaki iş | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
+| Canlı durum | Son okuma 4.096. adım. 004S Drive kullanmadan çalıştı. |
+| Sonuç | Ağ her uygun anda izin verdi. Yerel eğitimde 004N’ye göre 779 fazla ölüm oldu. |
+| Sıradaki iş | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
 | Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -893,6 +893,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004P | Geçici deney tamamlandı | Yeni eşik bolluktaki erken izinleri azalttı. | 004Q · Eşit sıklıkta farklı zaman örüntülerini sına. |
 | 004Q | Geçici deney tamamlandı | Süre eklenince 0,10 eşiğinde açlık ölümü 45, toplam ölüm 24 arttı. | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
 | 004R | Geçici deney tamamlandı | Yemek hedefiyle 841 daha az açlık ölümü, 115 daha fazla enerji ölümü. | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
+| 004S | Geçici deney tamamlandı | İki panelde de ağ sürekli açık kontrolle adım adım eşleşti. | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1004,6 +1005,30 @@ Yemek ve fırsat hedeflerini tüm adımlarda karşılaştırınca toplam fark �
 **Denetim ve karar.** 52. grupta 004N ve 004Q süreli 0,10 kolunun altı sayacı tekrarlandı. Yeni panelde yemek-tümü ile 004N'nin altı sayacı 3.456 koşunun her birinde eşit. Bu, her adımda aynı kararı verdiklerini veya ağın farklı koşullara genelleme yaptığını kanıtlamaz. 004N korundu. Asıl bireye aktarım ve Drive erişimi yok.
 
 **004S için.** Erken yaklaşmayı sürekli açık ve sürekli kapalı tutan kontroller ekle. Bolluk ve yüksek saldırı riski dahil farklı koşullarda uygun her fırsatta ağın iznini kaydet. Ağın ne zaman vazgeçtiğini ve bunun yaşam süresine katkısını ölç.
+
+
+### 004S · Erken yaklaşma kararını sınama
+
+[Deney kodu](DIBEKGOZ_004S.py) · Python 3.12 ve NumPy ile depo kökünde `python DIBEKGOZ_004S.py --grup 58 59 60 --kaydet`. İsteğe bağlı kayıt her grup için NPZ oluşturur. log dizisinde her satır bir başlangıç, her sütun bir test adımıdır. −1 uygun olmayan anı, diğer değerler ağın tahminini gösterir.
+
+Her panelde 192 yeni başlangıç × üç tehlike arka planı × dört dünya var. Paneller aynı başlangıçları kullanır. Her kolda 512 adım eğitim ve 512 adım test. Yerel panelde eğitim ve test aynı dağılımdan. Ortak panelde her başlangıç ve arka plan için tek bir eğitim geçmişi dört teste kopyalandı. Eğitimde fırsat olasılığı 1/3, iki kaynağın saldırı oranları %15 ve %75. Testte ağ ağırlıkları ve öğrenilmiş kaynak riskleri sabit, beden ve fırsat geçmişi güncel. Paneller arasındaki fark yalnızca ağ ağırlıklarına bağlanamaz.
+
+004N ortamında kıtlıkta fırsat olasılığı 1/6, bollukta 2/3. Düşük riskte iki kaynağın saldırı olasılıkları %5 ve %35, yüksek riskte %40 ve %90. Erken yaklaşma yalnız fırsat varsa, stok 13–18, enerji en az 8, tahmini risk en çok %50 iken ve merak seçimi zorlamıyorsa ölçüldü. Kontroller bu izni sürekli kapatır veya açar. Temel yaklaşma ve merak korunur. 004N sıklık tahmini 0,5 altındayken izin verir. 004R'nin 66 parametreli yemek-tümü ağı gelecek dört adımda beslenememe tahmini 0,10 üstündeyse izin verir.
+
+| Yerel eğitim | Erken kapalı ölüm | Erken açık ölüm | 004N ölüm | Ağ ölüm | Ağ izin / uygun |
+|---|---:|---:|---:|---:|---:|
+| Kıt, düşük | 6.153 | 5.517 | 5.517 | 5.517 | 10.367 / 10.367 |
+| Kıt, yüksek | 10.472 | 10.193 | 10.193 | 10.193 | 3.504 / 3.504 |
+| Bol, düşük | 4.237 | 4.642 | 4.235 | 4.642 | 24.391 / 24.391 |
+| Bol, yüksek | 8.770 | 9.137 | 8.765 | 9.137 | 14.088 / 14.088 |
+| Toplam | 29.632 | 29.489 | 28.710 | 29.489 | 52.350 / 52.350 |
+| Ortak eğitim toplamı | 28.699 | 27.992 | 27.461 | 27.992 | 48.104 / 48.104 |
+
+Beden ölümden sonra yenilenir. Yerel panelde ağın ilk ölüme kadar ortalama adımı tablodaki sırayla 39,90, 23,86, 46,40 ve 25,18. Ölümsüz koşular 512 ile sınırlı. Ağın 004N'ye göre açlık ölümleri 9.098'den 8.993'e indi, enerji tükenmesi 19.612'den 20.496'ya çıktı. Enerji kaybı çevreyi ve saldırıları kapsar. Ağın fazla ölüm sayısı yerel eğitimde 779, ortak eğitimde 531. Başlangıcın 12 koşulunu birlikte tutan 10.000 eşlenmiş yeniden örneklemede yaklaşık %95 aralıklar sırasıyla 587–972 ve 369–697.
+
+Her iki panelde uygun adımların tamamında izin verildi. Sürekli açık kolla adım adım eşitlik doğrulandı. En düşük uygun tahmin yerelde %11,90 ve ortakta %14,39. Kayıtlar üzerinde sonradan 0,75 eşiği denenince yerel panelde düşük riskli kıt ve bol dünyalarda tahminlerin %79,45 ve %0,52'si eşiği aştı. Ortak eğitimde bu oranlar %63,32 ve %71,67 oldu. Bu taramada değişen eylemlerle beden yeniden yürütülmedi. Yeni bir eşik seçilmedi.
+
+**004T için.** 004S kayıtlarıyla belirlenen aday eşikleri ayrı başlangıçlarda gerçek eylemlerle karşılaştır. Ortak eğitimde aktarımı, sürekli açık ve kapalı kontrolleri ve 004N'yi koru. 004S ağ kapasitesinin yetersizliğini göstermiyor. Drive kullanılmadı.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
