@@ -6,18 +6,31 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 
 ## Yeni oturumda önce burayı oku
 
+> **Ana rota · Aynı birey oyunda öğrenir ve öğrendiklerini sonraki oyuna taşır.** Önce oyunda hangi ihtiyacın karşılanamadığını gözle. Sonraki oyunu bu ihtiyacı sınayacak şekilde kur. Yeni bir mekanizmayı, bireyin davranışına ve eski becerilerine etkisiyle değerlendir.
+
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005F · Görev etiketi ve doğrulama sonucuyla öğrenme karşılaştırıldı. |
-| Son deney | [005F](DIBEKGOZ_005F.py) · CPU, NumPy |
-| Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 005F Drive kullanmadan çalıştı. |
-| Sonuç | Sonuç seçicisi 005D’yi doğrulamada geçti, ayrışmada sabit doğrulama tercihini geçemedi. |
-| Sıradaki iş | 005G · Aynı eğitim hedefiyle MLP ve GRU karşılaştırması. |
-| Açık karar | İki görevi de içeren eğitim korunacak. Asıl bireye aktarım yok. |
+| Aşama | 005H geçici deneyleri tamamlandı. 005I birleşik yaşam simülasyonu planlandı. |
+| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G ve 005H ayrı deney paketlerinde. |
+| Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
+| Açık sorun | Eski tehlikeyi hatırlamak yararlı olabiliyor. Yeni bir tehlikede eski kayda güvenmek ek kayıp getirebiliyor. |
+| Sıradaki iş | 005I · Önce geçici bireylerle su, besin, enerji, savunma ve belleği aynı yaşamda birlikte sına. |
 
-**Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
+### Her yeni deneyden önce ve sonra
+
+1. **İhtiyacı yaz.** Önceki oyunda birey hangi durumda zorlandı? Yeni oyun bu sorunu nasıl ortaya çıkaracak?
+2. **Devamlılığı koru.** Oyun değiştiğinde öğrenilmiş ağırlıklar ve bellek taşınır. Öğrenme açık kalır. Ölümde hangi beden ve çevre değişkenlerinin yenilendiğini belirt. Dünyanın adını veya geçiş anını bireye bildirme.
+3. **Öğrenmeyi göster.** Birey kendi eylemlerinin hangi sonucundan ne öğrendi? Davranışı nasıl değişti? Önceki oyuna dönünce hangi beceriyi korudu, hangisini kaybetti? Elle koyduğumuz kuralları ayrıca yaz.
+4. **Sonraki adımı bulguya bağla.** MLP, GRU, amigdala benzeri alarm ve Silikon Hipokampüs gibi mekanizmaları gerektiğinde ayrı karşılaştır. Geçici deney sonuçlarını kişisel bireyin ilerlemesinden ayrı kaydet. Bir sonraki oyunu gözlenen eksikliğe göre seç.
+
+### 005I · Birleşik yaşam simülasyonu için plan
+
+Aynı geçici birey su ve besin ararken enerji harcasın, kıtlık ve bolluk yaşasın, tehlikelerden korunsun. Eski tehlikeler geri dönebilsin ve yeni tehlikeler ortaya çıkabilsin. Açlık ve enerji kaybından ölümleri, hasarı, doğru ve yanlış hatırlamayı, eski becerilerin korunmasını birlikte ölç. Ek keşfin bedeliyle yanlış geri çağırmanın bedelini ayrı sınamaya çalış.
+
+Önce geçici bireylerde oyunlar arası aktarımı ve durdurup devam etmeyi doğrula. Ardından kişisel bireyin mevcut öğrenilmiş durumunu koruyarak geçişi değerlendir. Bu plan kişisel kaydı değiştirmez.
+
+**Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce ana rotayı ve tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
 ## Ne yetiştirmek istiyoruz?
 
@@ -889,24 +902,6 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | Erken kapalı | 1426 | 2190 | 3838 | 12932 | 12981 |
 | Erken açık | 1292 | 2187 | 3344 | 12177 | 12250 |
 | 004N | 1390 | 2171 | 3443 | 12168 | 12169 |
-| 004O | Geçici deney tamamlandı | Sıklık girdisi yararlı, geçiş başarısı yönlere göre değişiyor. | 004P · Fırsat tahmini ile karar eşiğinin etkisini ayır. |
-| 004P | Geçici deney tamamlandı | Yeni eşik bolluktaki erken izinleri azalttı. | 004Q · Eşit sıklıkta farklı zaman örüntülerini sına. |
-| 004Q | Geçici deney tamamlandı | Süre eklenince 0,10 eşiğinde açlık ölümü 45, toplam ölüm 24 arttı. | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
-| 004R | Geçici deney tamamlandı | Yemek hedefiyle 841 daha az açlık ölümü, 115 daha fazla enerji ölümü. | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
-| 004S | Geçici deney tamamlandı | İki panelde de ağ sürekli açık kontrolle adım adım eşleşti. | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
-| 004T | Geçici deney tamamlandı | Sabit eşik değişikliği yeni dünyalara aktarım sorununu çözmedi. | 004U · Deneyimle değişen karar eşiğini sına. |
-| 004U | Geçici deney tamamlandı | Ölümden sonra güncelleme bollukta erken yaklaşmayı azalttı. Kıtlıkta uyum daha yavaş. | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
-| 004V | Geçici deney tamamlandı | İlk ölümden önce karar değişti. Bolluktaki kayıplar kıtlıktaki kazanımı götürdü. | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
-| 004W | Geçici deney tamamlandı | Sabit stokta dış keşif ek maliyet getirdi. Sıklık koşulu bolluktaki kaybı azalttı. | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
-| 004X | Geçici deney tamamlandı | Tam aktarım geride kaldı. Gizli aktarım ve eski çıkışla dönüş yeni panelde sınanacak. | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
-| 004Y | Geçici deney tamamlandı | İki çıkışlı 84 parametreli ağda dönüşte ortak katmanı sabitlemek doğrulama becerisini korudu. | 004Z · Görev adı verilmeden çıkış seçimini sına. |
-| 004Z | Geçici deney tamamlandı | Görev geçişinde yuvarlanmış seçici %90,93 doğruluk verdi. | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
-| 005A | Geçici deney tamamlandı | Geçmiş gözlemler görev sürerken yardımcı oldu, geçişte gecikme doğurdu. | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
-| 005B | Geçici deney tamamlandı | Tek çelişki geçişte ilk dört adımı iyileştirdi, genel başarıyı düşürdü. | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
-| 005C | Geçici deney tamamlandı | Hızlı eşik 2 ile geçiş ve genel seçimde küçük artış görüldü. | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
-| 005D | Geçici deney tamamlandı | 49 parametreli seçici geçişi hızlandırdı. İlk dört adım dışında doğruluk azaldı. | 005E · Bellek seçiminin hangi eylemleri değiştirdiğini ölç. |
-| 005E | Geçici deney tamamlandı | Eylem değişimi besinde seyrek kaldı. Doğrulamada farklı adaylar çoğunlukla aynı puanı verdi. | 005F · Doğrulama başarısına göre seçici eğitimi dene. |
-| 005F | Geçici deney tamamlandı | Yalnız doğrulama örnekleriyle eğitimde ayrışmaların %99’undan fazlasında doğrulama çıkışı seçildi. | 005G · Aynı eğitim hedefiyle MLP ve GRU karşılaştırması. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1524,6 +1519,26 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 | 004L | Geçici deney tamamlandı | Öğrenen ağ açlıktan ölümü azalttı, enerji kaybı yükseldi. | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
 | 004M | Geçici deney tamamlandı | Açlık sinyali yararlı. İki ayrı ağ tek geniş ağdan daha az ölüm verdi. | 004N · İki düzeltmenin etkilerini ve farklı besin koşullarını ayrı sına. |
 | 004N | Geçici deney tamamlandı | Besin bolluğunda erken yaklaşmanın maliyeti yükseldi. | 004O · Sıklık bilgisinden erken yaklaşmayı öğrenmeyi ve ani değişimi sına. |
+| 004O | Geçici deney tamamlandı | Sıklık girdisi yararlı, geçiş başarısı yönlere göre değişiyor. | 004P · Fırsat tahmini ile karar eşiğinin etkisini ayır. |
+| 004P | Geçici deney tamamlandı | Yeni eşik bolluktaki erken izinleri azalttı. | 004Q · Eşit sıklıkta farklı zaman örüntülerini sına. |
+| 004Q | Geçici deney tamamlandı | Süre eklenince 0,10 eşiğinde açlık ölümü 45, toplam ölüm 24 arttı. | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
+| 004R | Geçici deney tamamlandı | Yemek hedefiyle 841 daha az açlık ölümü, 115 daha fazla enerji ölümü. | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
+| 004S | Geçici deney tamamlandı | İki panelde de ağ sürekli açık kontrolle adım adım eşleşti. | 004T · Yeni eşikleri bağımsız başlangıçlarda gerçek eylemlerle sına. |
+| 004T | Geçici deney tamamlandı | Sabit eşik değişikliği yeni dünyalara aktarım sorununu çözmedi. | 004U · Deneyimle değişen karar eşiğini sına. |
+| 004U | Geçici deney tamamlandı | Ölümden sonra güncelleme bollukta erken yaklaşmayı azalttı. Kıtlıkta uyum daha yavaş. | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
+| 004V | Geçici deney tamamlandı | İlk ölümden önce karar değişti. Bolluktaki kayıplar kıtlıktaki kazanımı götürdü. | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
+| 004W | Geçici deney tamamlandı | Sabit stokta dış keşif ek maliyet getirdi. Sıklık koşulu bolluktaki kaybı azalttı. | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
+| 004X | Geçici deney tamamlandı | Tam aktarım geride kaldı. Gizli aktarım ve eski çıkışla dönüş yeni panelde sınanacak. | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
+| 004Y | Geçici deney tamamlandı | İki çıkışlı 84 parametreli ağda dönüşte ortak katmanı sabitlemek doğrulama becerisini korudu. | 004Z · Görev adı verilmeden çıkış seçimini sına. |
+| 004Z | Geçici deney tamamlandı | Görev geçişinde yuvarlanmış seçici %90,93 doğruluk verdi. | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
+| 005A | Geçici deney tamamlandı | Geçmiş gözlemler görev sürerken yardımcı oldu, geçişte gecikme doğurdu. | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
+| 005B | Geçici deney tamamlandı | Tek çelişki geçişte ilk dört adımı iyileştirdi, genel başarıyı düşürdü. | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
+| 005C | Geçici deney tamamlandı | Hızlı eşik 2 ile geçiş ve genel seçimde küçük artış görüldü. | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
+| 005D | Geçici deney tamamlandı | 49 parametreli seçici geçişi hızlandırdı. İlk dört adım dışında doğruluk azaldı. | 005E · Bellek seçiminin hangi eylemleri değiştirdiğini ölç. |
+| 005E | Geçici deney tamamlandı | Eylem değişimi besinde seyrek kaldı. Doğrulamada farklı adaylar çoğunlukla aynı puanı verdi. | 005F · Doğrulama başarısına göre seçici eğitimi dene. |
+| 005F | Geçici deney tamamlandı | Yalnız doğrulama örnekleriyle eğitimde ayrışmaların %99’undan fazlasında doğrulama çıkışı seçildi. | 005G · Aynı eğitim hedefiyle MLP ve GRU karşılaştırması. |
+| 005G | Geçici deney tamamlandı | GRU, görev geçişlerinde eş eğitimli MLP’nin gerisinde kaldı. | 005H · Tehlike belleğinde kayıt seçimini sına. |
+| 005H | Geçici deney tamamlandı | Risk tahminiyle kayıt seçimi bazı dönüşlerde yararlı oldu. Öğrenme dönemi dahil edildiğinde tek kayda karşı genel üstünlük belirsiz kaldı. | 005I · Birleşik yaşamda eski becerilerin korunmasını ve yeni tehlikeye uyumu sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
