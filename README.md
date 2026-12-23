@@ -11,11 +11,11 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005J tamamlandı. Geçici araştırma bireyleri 20.032. adımda. |
-| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005J ayrı deney paketlerinde. |
+| Aşama | 005K tamamlandı. Geçici araştırma bireyleri 28.224. adımda. |
+| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005K ayrı deney paketlerinde. |
 | Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
-| Açık sorun | Riskli besine daha sık yaklaşma açlık ölümlerini azalttı, enerji kaybı toplam ölümleri artırdı. |
-| Sıradaki iş | 005K · Kıtlık öncesi güvenli besin fırsatlarıyla stok yapmayı sına. |
+| Açık sorun | İşaretin değişen anlamı öğrenildi. Erken stok yapmayı yalnız bu tahmine bağlamak açlık kaybını artırdı. |
+| Sıradaki iş | 005L · Olağan stok davranışını koruyup kıtlık tahminiyle ek hazırlık yapmayı sına. |
 
 ### Her yeni deneyden önce ve sonra
 
@@ -38,7 +38,13 @@ Geri çağırma ve ek keşif açıkken besin riskini öğrenmek toplam ölümü 
 
 Stok 1–8 iken riskli kaynakta beklemek veya yaklaşmak için sonraki sekiz adımdaki ölümlerden öğrenen dört durumlu tablo, tek tabloya göre 110 daha az ölüm verdi. 005I kuralı 55.274, dört durumlu tablo 55.717 ölüm verdi. Açlık ölümleri 1.108 azalırken enerji ölümleri 1.551 arttı. Her bölümün sonunda 192/192 birey güvenli kaynağı doğru sıraladı. 19.653. adımdan yeniden başlatma 20.032. adımda kesintisiz koşuyla eşleşti.
 
-**005K için** DIBEKGOZ_005J.zip içindeki 005J_gecici_106–108 durumlarını koru. Aynı bireylerde kıtlık öncesi daha güvenli fırsatları erken değerlendirmenin stok ve darbe maliyetini karşılaştır. Riskli kaynak kararında 005I kuralını referans al. Kişisel bireye aktarım yapılmadı.
+### 005K · Kıtlık işaretini öğrenme ve erken stok
+
+005J’nin stok ve enerjiye göre öğrenen kolundaki 192 geçici birey 20.032. adımdan devam etti. Altı eşlenmiş koşulda 8.192 adım oynandı. İşaretle sonraki 24 adımda görülen fırsat azlığı arasındaki ilişki öğrenildi. Tahmini eyleme bağlayan kural ve eşikler tasarlandı. İşaretin anlamı tersine döndüğünde son 16 pencerede doğruluk %89,49 oldu. İlk anlam geri geldiğinde ilk 16 pencerede %51,56, son 16 pencerede %89,39 görüldü. Bu toparlanma tek başına eski anlamın geri çağrıldığını göstermiyor.
+
+Güncel tahminle 55.100, bir pencere gecikmeli tahminle 55.258, 005I kuralıyla 54.765 ölüm gerçekleşti. Güncel tahmin 005I’ye göre 174 daha az enerji ölümü ve 509 daha fazla açlık ölümü getirdi. Her bölümde 192/192 birey güvenli kaynağı doğru sıraladı. 27.845. adımdan devam 28.224. adımda kesintisiz koşuyla eşleşti.
+
+**005L için** DIBEKGOZ_005K.zip içindeki 005K_gecici_106–108 kayıtlarını koru. Aynı bireylerde 005I’nin olağan stok davranışını sürdür. Tahmini yalnız ek hazırlık için kullanmayı, yanlış alarmın enerji bedelini ve kıtlık kayıplarını birlikte sına. Kişisel bireye aktarım yapılmadı.
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce ana rotayı ve tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -1551,6 +1557,7 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 | 005H | Geçici deney tamamlandı | Risk tahminiyle kayıt seçimi bazı dönüşlerde yararlı oldu. Öğrenme dönemi dahil edildiğinde tek kayda karşı genel üstünlük belirsiz kaldı. | 005I · Birleşik yaşamda eski becerilerin korunmasını ve yeni tehlikeye uyumu sına. |
 | 005I | Geçici deney tamamlandı | Birleşik yaşam ve kayıttan devam doğrulandı. Güvenli kaynağı öğrenenlerde kıtlıkta açlık maliyeti arttı. | 005J · Stok ile tehlike arasındaki kararı deneyimle değiştir. |
 | 005J | Geçici deney tamamlandı | Dört durumlu öğrenme 005I’ye göre 443 ek ölüm verdi. | 005K · Daha güvenli fırsatlarla erken stok yapmayı sına. |
+| 005K | Geçici deney tamamlandı | Güncel işaret gecikmiş tahmine göre 158 daha az, 005I’ye göre 335 daha fazla ölüm verdi. | 005L · Olağan stok davranışını koruyarak ek hazırlığı sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
