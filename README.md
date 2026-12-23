@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004C · Eski deneyimin değişen dünyaya etkisi ölçüldü. |
-| Son deney | [004C](DIBEKGOZ_004C.py) · CPU, NumPy, üç grupta 192 başlangıç |
+| Aşama | 004D · Öğrenilen tepki ve ağırlık zayıflatma karşılaştırıldı. |
+| Son deney | [004D](DIBEKGOZ_004D.py) · CPU, NumPy, önceki 192 ve yeni 192 başlangıç |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004C Drive kullanmadan çalıştı. |
-| Sonuç | Çiftler + iç durum aynı kuralda 192/192 başlangıçta daha az, iki değişmiş kuralın her birinde 192/192 başlangıçta daha çok ölüm verdi. Karşılaştırma aynı enerjiyle risk öğrenmesine sıfırdan başlayan kolla yapıldı. |
-| Sıradaki iş | 004D · İlk hasarın eski ilişkiyi ne ölçüde desteklediğini öğrenerek seçici tepki vermeyi dene. |
-| Açık karar | Genel geçerlilik değeri eski işaretleri topluca etkinleştirebiliyor. Kişisel bireye aktarım yapılmadı. |
+| Canlı durum | Son okuma 4.096. adım. 004D Drive kullanmadan çalıştı. |
+| Sonuç | Öğrenen bağlantı ilk tepkiyi farklılaştırdı. Zayıflatmayla birlikte iki değişen dünyada ölüm azaldı. Eski kural geri geldiğinde küçük bir bedeli var. |
+| Sıradaki iş | 004E · A → B → A dizisinde ilk öğrenilen ilişkinin geri çağrılabilirliğini ölç. |
+| Açık karar | Zayıflatma elle tasarlandı. Eski ilişkinin ne kadarının kaybolduğu bilinmiyor. Asıl bireye aktarım yapılmadı. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -433,6 +433,31 @@ Ağ + çiftler ters işarette en az ölüm verdi. Bağımsız işaretlerde altı
 
 **004D için** hasar öncesi ilişki puanını kullanarak eski bilgiyi ne zaman yeniden etkinleştireceğini deneyimden öğrenen küçük bir bağlantı dene. Kural bilgisi verme. Sabit güncelleme, iç durumsuz ve sıfır kontrollerini koru. Aynı kuraldaki kazanımı, değişen dünyalardaki ilk hasarları, eski işaretlere tepkileri ve ölümleri ayrı izle. Yeni başlangıçlarda sınamayı tekrarla.
 
+### 004D · İlk hasarın eski ilişkiyle uyumu
+
+[Deney kodu](DIBEKGOZ_004D.py) · Depo kökünde NumPy ile `python DIBEKGOZ_004D.py --grup 4` çalıştır. 1–3 önceki, 4–6 yeni başlangıçlardır. Her grupta 64 başlangıç vardır. Kayıt gerekmiyor. İsteğe bağlı `--kayit` yalnız okur. İlk üç grupta iç durumsuz, sabit ve sıfır kollarının ilk 64, son 64 ve toplam 512 adımlık ölçümleri 004C ile aynı çıktı.
+
+37 ağırlığa eklenen tek ağırlık sıfırdan başlar. Korunmadan yaşanan sonuçlardan, ilişki puanının korunma eşiğine uzaklığıyla hasar arasındaki bağı öğrenir. Hasarda iç değerin ne kadar artacağını bu bağlantının güncelleme öncesi çıktısı belirler. Oyunun evresi ve kuralı verilmez. Ayrı bir deney kolunda geçerlilik ve ilişki puanı düşükken alınan hasar, 37 ağırlığı doğum değerlerine yaklaştırır. Bu zayıflatmanın biçimi ve katsayıları elle seçildi. Sıfır kolu yalnız karşılaştırma amacıyla dönüş anında risk sistemini yeniden başlatır.
+
+**Yeni 192 başlangıçta dönüşün 512 adımındaki ölüm sayısı** · Ölümde enerji yenilenir. Ana deneyde her kol kendi geçmişini yaşar.
+
+| Yöntem | Aynı | Ters | Bağımsız |
+|---|---:|---:|---:|
+| İç durumsuz çiftler | 737 | 3.317 | 3.182 |
+| Sabit artış (004C) | 615 | 3.190 | 3.232 |
+| Öğrenen bağlantı | 610 | 3.180 | 3.253 |
+| Sabit artış ve zayıflatma | 635 | 2.654 | 2.531 |
+| Öğrenen bağlantı ve zayıflatma | 652 | 2.134 | 2.213 |
+| Sıfır | 1.621 | 1.580 | 1.572 |
+
+İlk hasardan sonraki ortalama iç değer sabit kolda üç dünyada da yaklaşık 0,804 oldu. Tek başına öğrenen bağlantıda sırasıyla 0,878, 0,223 ve 0,375 ölçüldü. Bu değerler korunma oranı değildir. Tek bağlantı toplam ölümleri belirgin biçimde azaltmadı.
+
+Birleşik yöntemde sabit kola göre eski ve artık güvenli işaretlere tepkiler ters dünyada 22.551’den 10.634’e, bağımsız dünyada 11.479’dan 4.265’e indi. İlk 64 adımdaki hasar sayısı aynı dünyada 481’den 552’ye, ters dünyada 2.944’ten 2.644’e, bağımsız dünyada 2.370’ten 2.460’a gitti. Bağımsız dünyadaki yarar daha geç ortaya çıktı. Değişen iki dünyada da sıfır kontrolü daha az ölüm verdi.
+
+**Ortak geçmiş denetimi** · 4–6 gruplarını `--ortak` ile tekrar çalıştırdık. Öğrenen bağlantı sabit kolun deneyimlerini izledi. 4.672. adımda sabit, öğrenen, zayıflatan ve birleşik kollar aynı 37 ağırlık, iç değer ve enerjiyle dönüşe başladı. Birleşik yöntemde ölüm sayıları 622, 2.179 ve 2.259 oldu. Yalnız zayıflatmaya göre ters dünyada 180 başlangıçta daha az, 10’unda eşit, 2’sinde daha çok ölüm görüldü. Bağımsız dünyada bu sayılar 137, 40 ve 15 oldu.
+
+**004E için** A kuralından B’ye geçtikten sonra A’yı yeniden getir. B’ye uyumun önceki bilgiyi ne kadar zayıflattığını, A geri geldiğinde ilk 64 adımda yeniden öğrenme maliyetini ve toplam ölümü izle. Öğrenen bağlantı, sabit artış, zayıflatma ve sıfır kontrollerini koru. A’nın geri döndüğü bilgisi bireye verilmesin.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -482,6 +507,7 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 004 | Geçici deney tamamlandı | Küçük sinir ağı denendi. Tehlikenin geri dönüşünde ilk hasar yüksek. | 004B için ilişki belleği ve güncel korunma ihtiyacını ayır. |
 | 004B | Geçici deney tamamlandı | Karmaşık oyunda işaret çiftleri ve hızlı iç durum birlikte en az ölüm verdi. | 004C ile kural değişimini sına. |
 | 004C | Geçici deney tamamlandı | İlk hasar eski tehlikelerin çoğunu yeniden etkinleştirdi. | 004D ile seçici etkinleşmeyi dene. |
+| 004D | Geçici deney tamamlandı | İlk tepki farklılaştı. Zayıflatmayla birlikte değişen dünyalarda ölüm azaldı. | 004E ile A → B → A dönüşünü ölç. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
