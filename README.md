@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004I · Sınırlı seçici keşif ve rastgele kontrol karşılaştırıldı. |
-| Son deney | [004I](DIBEKGOZ_004I.py) · CPU, NumPy, 192 ortak ve 192 yeni başlangıç |
+| Aşama | 004J · Kararların ayrıştığı gözlemlerle geri çağırma sınandı. |
+| Son deney | [004J](DIBEKGOZ_004J.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004I Drive kullanmadan çalıştı. |
-| Sonuç | Arasız ters dönüşte yeni panelde toplam ölüm %4,5 azaldı, çağrı gelmedi. Ters kural sürünce %1,8 artış oldu. |
-| Sıradaki iş | 004J · Ayrışan kararların açık sonuçlarından gelen kanıtı ayrı izle ve sınamayı tekrarla. |
-| Açık karar | Seçici keşif varsayılan yapılmadı. Kişisel bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004J Drive kullanmadan çalıştı. |
+| Sonuç | Arasız ters dönüşte çağrı 0 → 136/192, dönüş ölümü 959 → 869. |
+| Sıradaki iş | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
+| Açık karar | Keşif B sürerken kayıp verebiliyor. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -661,6 +661,48 @@ Bu koşulda üç kolda da **sıfır geri çağrı** vardı. Kayıt keşif karar�
 **Tekrar kontrolü.** 19–21 arasız panelde mevcut kol 004H erken 16 ile dört pencere ve ilk çağrı zamanında birebir eşleşti. Bu panelde arasız ters dönüşte seçici kolda 1/192 çağrı vardı. İki bölüm ölümleri mevcut 4.027, rastgele 4.655, seçici 3.875 oldu. Ters kural devamında mevcut 4.055 ve seçici 4.103 oldu. Grup 22 arasız komutu ayrıca tekrarlandı, çıktı eşleşti.
 
 **Karar ve 004J.** Seçici keşif, güvenilir geri çağırma hedefini karşılamadı. Ek riski varsayılan yapma. Bir sonraki deneyde eski ve güncel alarmın ayrıldığı açık deneyimlerden gelen kanıtı ayrı izle. Diğer açık olayların bu kanıtı ne ölçüde söndürdüğünü ölç. Seçim eşiğini sabit tutup yalnız ayrışan gözlemlerle güncellenen birikimi 004I ile karşılaştır. Fazladan hasarı, yanlış çağrıyı ve iki bölümün toplam ölümlerini özellikle B devamında koruma ölçütü olarak kullan. Drive kullanılmadı, kişisel birey değişmedi.
+
+### 004J · Geri çağırma kanıtını yalnız farklı alarm kararlarında güncelleme
+
+[Deney kodu](DIBEKGOZ_004J.py) · CPU, Python 3.12, NumPy 2.3.5. 22–24 paneli 004I ile ortak, 25–27 paneli yeni. Her panelde aynı 192 başlangıç hem arasız hem 1.024 güvenli adımla sınanır.
+
+```bash
+python DIBEKGOZ_004J.py --grup 22 23 24
+python DIBEKGOZ_004J.py --grup 25 26 27
+```
+
+**Dört kol.** Tümünde erken 16 kaydı ve 5 geri çağırma eşiği var. İlk iki kol önceki yöntemleri tekrarlar. Son iki kolda, kayıt ve güncel tahmin 1/6 eşiğinin aynı tarafındaysa geri çağırma kanıtı sabit kalır. İki karar ayrışırsa ve sonuç korunmadan gözlenirse kanıt 0,95 ile çarpılıp eski kaydın log olasılık avantajı eklenir. Alt sınır sıfırdır. Diğer öğrenme adımları sürer. Ek keşif için ayrı bir puan 004I'deki gibi tüm açık sonuçları izler. Çağrıda iki puan da sıfırlanır. Birey geçişi veya gizli sonucu görmez.
+
+| Kol | Çağrı kanıtı | Ek keşif |
+|---|---|---|
+| Erken 16 | Tüm açık sonuçlar | Yok |
+| 004I | Tüm açık sonuçlar | Seçici |
+| 004J | Geçici deney tamamlandı | Ayrışmayan kararlarda kanıtı korumak ters dönüşte çağrıyı artırdı. | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
+| Ayrık | Yalnız farklı alarm kararlarında açık sonuçlar | Yok |
+| Ayrık + keşif | Yalnız farklı alarm kararlarında açık sonuçlar | Seçici |
+
+**Tanı.** 004I'nin kendi deneyimleri üzerinde üç puan izlenir. İlkinde olağan güncelleme sürer. İkincisinde aynı alarm kararında yalnız 0,95 sönümü uygulanır. Üçüncüsünde aynı alarm kararında puan korunur. Bu hesaplar kararı değiştirmez. Tümü gerçek 004I çağrısında sıfırlanır. Eşik geçen başlangıç sayısı, farklı davranışlarla oluşabilecek başarıyı tek başına göstermez.
+
+**Yeni 192 başlangıç.** Her sayı 512 adım B ile sonraki 512 adımın toplam ölüm olayıdır.
+
+| Güvenli ara | B → son bölüm | Erken 16 | 004I | Ayrık | Ayrık + keşif |
+|---:|---|---:|---:|---:|---:|
+| 0 | Aynı → aynı | 1056 | 1056 | 1056 | 1056 |
+| 0 | Ters → A | 4129 | 3955 | 4113 | 3865 |
+| 0 | Ters → ters | 4157 | 4215 | 4157 | 4215 |
+| 0 | Bağımsız → A | 3973 | 3941 | 3949 | 3919 |
+| 0 | Bağımsız → bağımsız | 3731 | 3734 | 3731 | 3734 |
+| 1024 | Aynı → aynı | 1143 | 1143 | 1134 | 1134 |
+| 1024 | Ters → A | 3274 | 3198 | 3190 | 3156 |
+| 1024 | Ters → ters | 2805 | 2805 | 2805 | 2805 |
+| 1024 | Bağımsız → A | 3226 | 3244 | 3211 | 3234 |
+| 1024 | Bağımsız → bağımsız | 2803 | 2860 | 2803 | 2860 |
+
+Arasız ters dönüşte çağıran sayısı kol sırasıyla 0, 0, 28, 136. Ayrık + keşif ile B öncesi kayıtlı 149 başlangıcın 136'sı çağırdı. Çağıranlarda medyan 183. adımdı. 004I'ye göre yalnız dönüşte ölüm 959 → 869, ek keşif 4281 → 1770, hasar 1769 → 1656 oldu. İki bölümde 64 başlangıçta daha az, 128'inde eşit, hiçbirinde daha fazla ölüm yoktu. Ters kural sürünce iki keşif kolunda da 210 ek denemenin tamamı hasar verdi. Keşifsiz kola göre 58 fazla ölüm görüldü.
+
+**Mekanizma ve sınır.** Aynı 004I karar dizisinde arasız ters dönüş için tam, yalnız sönüm ve dondurma ile eşik geçenler 0, 0 ve 136 oldu. Ortanca tepe 2,65, 2,37 ve 6,11. Dondurma ile eşik geçenler gerçek ayrık + keşif çağrılarıyla başlangıç bazında eşleşti. 22–24 tekrarında sayılar 0, 0 ve 147 idi. İki eski kol 004I kayıtlarıyla iki ara ve dört pencerede eşleşti. Grup 25 arasız komutu tekrarlandı. Her iki panelde de B devamı bölümünde çağrı olmadı. Ancak 22–24 uzun aralı bağımsız ilk B'de iki ayrık kolda da birer yanlış çağrı görüldü. Yöntem bütün dünyalarda üstün değil.
+
+**004K için.** Besin aramaya bağlı açlığı ayrı bir ihtiyaç olarak sına. Mevcut su ve risk düzenini koru. Gereksinimin davranışı değiştirmesini, deneyimden öğrenmenin katkısından ayır. Kişisel bireye aktarım yapılmadı.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
