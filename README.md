@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005C · İki farklı hızdaki gözlem belleği sınandı. |
-| Son deney | [005C](DIBEKGOZ_005C.py) · CPU, NumPy |
+| Aşama | 005D · Hızlı ve yavaş bellek seçimi ayrı bireylerde öğrenildi. |
+| Son deney | [005D](DIBEKGOZ_005D.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 005C Drive kullanmadan çalıştı. |
-| Sonuç | Güçlü kanıtta hızlı iz genel seçimde küçük artış sağladı. Görev başarısında belirgin üstünlük yok. |
-| Sıradaki iş | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
-| Açık karar | Sabit %80 referans olarak korunuyor. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 005D Drive kullanmadan çalıştı. |
+| Sonuç | Geçiş sonrası üç doğru seçimin medyanı 6. adımdan 5. adıma indi. Görev başarısında belirgin artış yok. |
+| Sıradaki iş | 005E · Bellek seçiminin hangi eylemleri değiştirdiğini ölç. |
+| Açık karar | Seçici eğitimde görev etiketleri kullandı. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -904,6 +904,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 005A | Geçici deney tamamlandı | Geçmiş gözlemler görev sürerken yardımcı oldu, geçişte gecikme doğurdu. | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
 | 005B | Geçici deney tamamlandı | Tek çelişki geçişte ilk dört adımı iyileştirdi, genel başarıyı düşürdü. | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
 | 005C | Geçici deney tamamlandı | Hızlı eşik 2 ile geçiş ve genel seçimde küçük artış görüldü. | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
+| 005D | Geçici deney tamamlandı | 49 parametreli seçici geçişi hızlandırdı. İlk dört adım dışında doğruluk azaldı. | 005E · Bellek seçiminin hangi eylemleri değiştirdiğini ölç. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1355,6 +1356,34 @@ Sonradan eklenen kontrol aynı eşiği hızlı iz yerine son gözlemin mutlak ka
 **Denetim.** Başlangıç düzeyinde 10.000 eşlenmiş yeniden örnekleme yapıldı. Çoklu karşılaştırma düzeltmesi yok. 85. grupta 005B'nin sekiz kolu tüm kayıtlarıyla eşleşti. Bu grup yeni sonuçlara dahil edilmedi. Ek kontrol ilk 12 kolun verilerini değiştirmedi. Drive kullanılmadı.
 
 **005D için.** Hızlı ve yavaş iz ayrıştığında seçim kuralını deneyimden öğrenmeyi sına. Eğitim ve test başlangıçlarını ayır. Yalnız eğitimde doğru görev etiketini kullanan seçiciyi sabit %80, hızlı eşik 2 ve son gözlem kontrolüyle karşılaştır. Görev başarısı ile çıkış seçimini ayrı raporla.
+
+
+### 005D · İki bellek arasında seçim yapmayı öğrenme
+
+[Deney kodu](DIBEKGOZ_005D.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_005D.py --kaydet`. NPZ kaydı isteğe bağlı.
+
+**Eğitim.** 88–90 gruplarından 192 başlangıcın iki zaman düzeninde, yavaş belleği izleyen bedenlerden 52.005 uyuşmazlık örneği toplandı. Bunların %32,03'ünde hızlı belleğin seçimi doğruydu. Hızlı ve yavaş puanlar, güncel ve önceki gözlemin kanıtı 4–8–1 yapısındaki 49 parametreli ortak seçiciye verildi. Hedef, hızlı seçimin gerçek görevle eşleşmesiydi. İkinci ağ aynı ilk ağırlıklar ve karıştırılmış hedeflerle eğitildi. Her ikisi de 16 tur eğitimden sonra sabitlendi.
+
+**Test.** 91–93 gruplarında 192 başka başlangıç kullanıldı. Her bireyin temel görev ağları 004Z düzeninde kendi geçmişinden hazırlandı. Yeni seçicinin eğitimi test bireylerini içermedi. Görev adı ve değişim anı testte öğrenen seçiciye verilmedi. İki iz uyuştuğunda ortak karar, ayrıştığında seçici çıktısı 0,5'i aşarsa hızlı karar kullanıldı. 005C'nin 13 kontrolü ve iki yeni ağ aynı akışlarda karşılaştırıldı. Her panelde 196.608 seçim var. Paneller aynı başlangıçları kullanıyor.
+
+| Düzen ve yöntem | Geçişten sonraki ilk dört | Genel seçim | Besin ölümü | Doğrulamada doğru / 98.304 |
+|---|---:|---:|---:|---:|
+| Uzun · Sabit %80 | %41,70 | %88,49 | 1.640 | 85.755 |
+| Uzun · Hızlı eşik 2 | %42,80 | %88,54 | 1.639 | 85.757 |
+| Uzun · Son gözlem eşik 2 | %45,13 | %88,37 | 1.641 | 85.712 |
+| Uzun · Öğrenen | %47,80 | %88,52 | 1.643 | 85.748 |
+| Karışık · Sabit %80 | %41,63 | %84,94 | 1.650 | 85.400 |
+| Karışık · Hızlı eşik 2 | %42,64 | %85,04 | 1.650 | 85.406 |
+| Karışık · Son gözlem eşik 2 | %44,96 | %85,03 | 1.651 | 85.390 |
+| Karışık · Öğrenen | %47,15 | %85,34 | 1.652 | 85.403 |
+
+**Bellek kullanımı.** Uzun düzende 25.452 uyuşmazlıkta hızlı iz 2.170 kez seçildi, 1.113'ü doğruydu. Karışıkta 26.737 uyuşmazlıkta 2.530 hızlı seçimden 1.652'si doğruydu. Karışık etiket kontrolü hiçbir uyuşmazlıkta hızlı izi seçmedi. Bunlar aynı andaki seçim sayılarıdır. Eyleme göre sonraki beden durumu değişebilir.
+
+**Uyum ve maliyet.** Sabit %80'e göre ilk dört adımda uzun düzende 890, karışıkta 1.344 ek doğru seçim elde edildi. Diğer adımlarda doğruluk sırasıyla %92,24'ten %91,78'e ve %91,06'dan %90,74'e indi. Genel doğru seçim farkı uzun düzende +49 (yaklaşık %95 aralık −57 ile +152), karışıkta +787 (+676 ile +895). İlk 16 adımda art arda üç doğru seçimi uzun düzende 3.583/3.648, karışıkta 5.970/6.089 geçişte tamamladı. Tamamlayanlarda medyan her iki düzende de 6'dan 5. adıma indi. Doğrulamada doğru yanıt farkları −7 (−41 ile +27) ve +3 (−36 ile +43). Ölüm farkları +3 (−2 ile +9) ve +2 (0 ile +5). Aralıklar başlangıç düzeyinde 10.000 eşlenmiş yeniden örneklemeden gelir. Çoklu karşılaştırma düzeltmesi yok.
+
+**Denetim ve karar.** 91. grupta 005C koduyla yeniden üretilen 13 kontrolün tüm kayıtları eşleşti. Öğrenen seçici geçişi hızlandırdı. Görev başarısında belirgin kazanç görülmedi. Bu deney gözetimli ve bireyler arası ortak eğitim kullandı. Asıl bireyin kendi belleğini yönettiği sonucuna varılamaz. Drive kullanılmadı.
+
+**005E için.** Uyuşmazlıkların kaçında seçilen çıkışın gerçekten besine yaklaşmayı veya doğrulanacak dört adayı değiştirdiğini ölç. Çıkış seçimiyle eylem farkını ayır. Görev başarısındaki sınırlı değişimin kaynağını yeni parametre eklemeden incele.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
