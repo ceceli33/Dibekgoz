@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004Q · Aynı sayıda fırsatla farklı zaman düzenleri sınandı. |
-| Son deney | [004Q](DIBEKGOZ_004Q.py) · CPU, NumPy |
+| Aşama | 004R · Başarılı beslenme ve karar anı eğitimi sınandı. |
+| Son deney | [004R](DIBEKGOZ_004R.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004Q Drive kullanmadan çalıştı. |
-| Sonuç | Süre bilgisi genel tahmini iyileştirdi, karar anındaki hata arttı. |
-| Sıradaki iş | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
+| Canlı durum | Son okuma 4.096. adım. 004R Drive kullanmadan çalıştı. |
+| Sonuç | Yemek hedefi 004Q’ya göre 726 daha az ölümle sonuçlandı, 004N ile aynı sayıları verdi. |
+| Sıradaki iş | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
 | Açık karar | 004N korundu. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -892,6 +892,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004O | Geçici deney tamamlandı | Sıklık girdisi yararlı, geçiş başarısı yönlere göre değişiyor. | 004P · Fırsat tahmini ile karar eşiğinin etkisini ayır. |
 | 004P | Geçici deney tamamlandı | Yeni eşik bolluktaki erken izinleri azalttı. | 004Q · Eşit sıklıkta farklı zaman örüntülerini sına. |
 | 004Q | Geçici deney tamamlandı | Süre eklenince 0,10 eşiğinde açlık ölümü 45, toplam ölüm 24 arttı. | 004R · Fırsat anında eğitim ve başarılı beslenme hedefini ayrı sına. |
+| 004R | Geçici deney tamamlandı | Yemek hedefiyle 841 daha az açlık ölümü, 115 daha fazla enerji ölümü. | 004S · Erken yaklaşmanın sürekli açık ve kapalı olduğu kontrolleri karşılaştır. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -978,6 +979,31 @@ Formülün genel hatası 0,24160 ve karar anındaki hatası 0,20594.
 **Sınır.** Düzenli 128 fırsatta sonraki dört adımda mutlaka fırsat var. Hedef her zaman sıfır. Buna rağmen her iki ağda 0,10 eşiğinde 1.875, 004N'de 1.007 açlık ölümü görüldü. Yeni fırsatın çıkması güvenle yemek alınacağını garanti etmiyor. Bu gözlem tek başına ölüm farkının nedenini kanıtlamaz. 004N karşılaştırma için korunuyor. Drive kullanılmadı.
 
 **004R için.** Aynı B geçmişiyle yalnız fırsat anlarında öğrenmeyi ve sonraki dört adımda başarılı beslenme olmamasını ayrı ayrı sına. Başarılı beslenme davranışa bağlı olduğu için yalnız gözlenen eylemlerin sonuçlarını kullan ve her kolu kendi hayatta kalma sonuçlarıyla değerlendir.
+
+
+### 004R · Karar anı eğitimi ve başarılı beslenme
+
+[Deney kodu](DIBEKGOZ_004R.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004R.py --grup 55 56 57`.
+
+192 yeni başlangıç × 3 tehlike arka planı × 2 fırsat sayısı × 3 zaman düzeni. Her kolda 3.456 koşu, koşu başına 512 adım ortak B geçmişi ve 512 adım bağımsız A testi. Ölüm sonrası beden yenilenir. 004Q'nun süre girdili 66 parametreli ağı, ilk ağırlıklar, 40 eğitim güncellemesi ve 0,10 eşiği sabit. A'da eğitim yok. 004N ayrı kontrol.
+
+Tüm adımlar ilk 508 zamanı kapsar. Karar alt kümesinde fırsat var, erken yaklaşma mümkün ve merak kararı zorlamıyor. Ortanca 10 örnek kaldı. Örneksiz 13 koşuda iki karar kolu 004N'ye döndü. Fırsat ağı gelecek dört adımda hiç fırsat çıkmamasını, yemek ağı aynı sürede mevcut bedenin başarılı beslenememesini tahmin eder. Şimdiki öğün sayılmaz. Ölümden sonraki öğünler ve ölüm adımındaki öğün sayılmaz. Hedef, gözlenen davranışa bağlıdır. Denenmeyen eylemin sonucu hakkında bilgi verilmez.
+
+| Eğitim hedefi ve örnekler | Enerji tükenmesi | Açlık | Toplam ölüm |
+|---|---:|---:|---:|
+| 004N kuralı | 20.173 | 22.607 | 42.780 |
+| Fırsat, tüm adımlar (004Q) | 20.058 | 23.448 | 43.506 |
+| Fırsat, karar anları | 19.994 | 23.870 | 43.864 |
+| Yemek, tüm adımlar | 20.173 | 22.607 | 42.780 |
+| Yemek, karar anları | 20.163 | 22.633 | 42.796 |
+
+Yemek ve fırsat hedeflerini tüm adımlarda karşılaştırınca toplam fark −726. Başlangıcın 18 koşulunu birlikte tutan 10.000 eşlenmiş yeniden örneklemede yaklaşık %95 aralık −844 ile −606. Açlık −841, enerji tükenmesi +115. Enerji kaybı çevreyi ve saldırıyı içerir. İki neden çakışırsa enerjiye yazılır. Kazancın 709'u düzenli 128 fırsattan, 17'si kümeli 128 fırsattan geldi. Diğer dört zamanlama ve sıklık birleşiminde net fark sıfır.
+
+004N'nin 40.280 uygun kararında tüm adımlardan karar alt kümesine geçince fırsat Brier hatası 0,27618'den 0,14171'e düştü, toplam ölüm 358 arttı. Yemek hedefinde hata 0,07015'ten 0,08091'e, ölüm 16 arttı. Hedefler farklı olduğundan hata yalnız aynı hedef içinde karşılaştırılmalı.
+
+**Denetim ve karar.** 52. grupta 004N ve 004Q süreli 0,10 kolunun altı sayacı tekrarlandı. Yeni panelde yemek-tümü ile 004N'nin altı sayacı 3.456 koşunun her birinde eşit. Bu, her adımda aynı kararı verdiklerini veya ağın farklı koşullara genelleme yaptığını kanıtlamaz. 004N korundu. Asıl bireye aktarım ve Drive erişimi yok.
+
+**004S için.** Erken yaklaşmayı sürekli açık ve sürekli kapalı tutan kontroller ekle. Bolluk ve yüksek saldırı riski dahil farklı koşullarda uygun her fırsatta ağın iznini kaydet. Ağın ne zaman vazgeçtiğini ve bunun yaşam süresine katkısını ölç.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
