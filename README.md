@@ -9,12 +9,12 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005B · Çelişki anında geçmişin etkisini azaltma sınandı. |
-| Son deney | [005B](DIBEKGOZ_005B.py) · CPU, NumPy |
+| Aşama | 005C · İki farklı hızdaki gözlem belleği sınandı. |
+| Son deney | [005C](DIBEKGOZ_005C.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 005B Drive kullanmadan çalıştı. |
-| Sonuç | Geçiş hızlandı, genel doğrulama başarısı düştü. |
-| Sıradaki iş | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
+| Canlı durum | Son okuma 4.096. adım. 005C Drive kullanmadan çalıştı. |
+| Sonuç | Güçlü kanıtta hızlı iz genel seçimde küçük artış sağladı. Görev başarısında belirgin üstünlük yok. |
+| Sıradaki iş | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
 | Açık karar | Sabit %80 referans olarak korunuyor. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
@@ -903,6 +903,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004Z | Geçici deney tamamlandı | Görev geçişinde yuvarlanmış seçici %90,93 doğruluk verdi. | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
 | 005A | Geçici deney tamamlandı | Geçmiş gözlemler görev sürerken yardımcı oldu, geçişte gecikme doğurdu. | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
 | 005B | Geçici deney tamamlandı | Tek çelişki geçişte ilk dört adımı iyileştirdi, genel başarıyı düşürdü. | 005C · Hızlı ve yavaş iki gözlem izini birlikte sına. |
+| 005C | Geçici deney tamamlandı | Hızlı eşik 2 ile geçiş ve genel seçimde küçük artış görüldü. | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1323,6 +1324,37 @@ Anlık kola göre gözlem belleği 31.973 ek doğru çıkış ve 3.116 ek doğru
 **Karar.** Sabit %80'e göre tek çelişki uzun düzende ilk dört adımda 4.246 ek doğru seçim sağladı, tüm akışta 18.196 doğru seçim ve doğrulamada 2.089 doğru yanıt kaybetti. Sınırlı kolda doğrulama kaybı uzun düzende 535 (fark aralığı −614 ile −453), karışıkta 345 (−423 ile −264). 10.000 eşlenmiş yeniden örneklemede birim başlangıçtır. Çoklu karşılaştırma düzeltmesi yapılmadı. 82. grupta 005A'nın ilk dört kontrolünün sayaçları ve geçiş ölçümleri eşleşti. Bu grup yeni panele dahil edilmedi. Sonradan eklenen görev ayrımı ve zayıflatma sayaçları önceki sonuçları değiştirmedi. Drive kullanılmadı.
 
 **005C için.** Uzun izi silmeden hızlı bir ikinci iz tut. İki iz ayrıştığında son gözlemlerin gücüne göre hangisini kullanacağını sına. İlk dört adım, genel seçim, besin ölümü ve doğrulama doğruluğunu ayrı değerlendir. Sabit %80 karşılaştırma için korunsun.
+
+
+### 005C · Hızlı ve yavaş gözlem belleğini birlikte kullanma
+
+[Deney kodu](DIBEKGOZ_005C.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_005C.py --grup 88 89 90 --kaydet`. NPZ kaydı isteğe bağlı.
+
+**Düzen.** 005B'nin sekiz kontrolü 192 yeni başlangıçta tekrarlandı. Aynı bireylerin her biri iki zaman düzeninde 512 besin ve 512 doğrulama adımı gördü. Panel başına 196.608 seçim var. Uzun düzende 3.648, karışık düzende 6.012 geçiş ölçüldü. Geçiş işareti seçiciye verilmedi. İlk dört adım yüzdesi her geçişten sonraki ilk dört seçimin ortalamasıdır.
+
+**Mekanizma.** Anlık kanıt her iki ize eklenir. Hızlı iz puanın %50'sini, yavaş iz %80'ini sonraki adıma taşır. Seçim iki izi de silmez. Eşit karışımda sabit kanıt altındaki ölçekler eşitlenir. Karar hızlı puanın 0,5 katıyla yavaş puanın 0,2 katı toplamının işaretidir. Diğer iki kolda izler uyuşmadığında hızlı puanın mutlak değeri 1 veya 2 eşiğine ulaşırsa hızlı karar kullanılır. Eşikleri araştırmacı belirledi. Sabit %70 ara hız kontrolüdür. Ağ ağırlıkları testte sabit kaldı.
+
+| Yöntem | Uzun ilk dört | Uzun genel | Karışık ilk dört | Karışık genel |
+|---|---:|---:|---:|---:|
+| Belleksiz | %72,20 | %72,09 | %72,82 | %72,09 |
+| Sabit %80 | %40,80 | %88,30 | %41,23 | %84,90 |
+| Sabit %50 | %69,17 | %82,19 | %69,72 | %81,48 |
+| Sabit %70 | %56,37 | %86,84 | %56,58 | %84,94 |
+| Eşit karışım | %59,18 | %86,08 | %59,65 | %84,20 |
+| Hızlı eşik 1 | %50,73 | %87,87 | %50,95 | %85,20 |
+| Hızlı eşik 2 | %41,91 | %88,34 | %42,17 | %84,98 |
+
+| Son gözlem eşik 2 | %44,07 | %88,15 | %44,48 | %84,97 |
+
+**Görev maliyeti.** Sabit %80 ile hızlı eşik 2 karşılaştırıldığında uzun düzende ilk dört adımda 163 ek doğru seçim, toplamda 66 ek doğru seçim (yaklaşık %95 aralık +31 ile +101) görüldü. Besin ölümü 1.565'ten 1.563'e, doğrulamada doğru sayısı 85.898'den 85.908'e gitti (doğru farkı −2 ile +22). Karışık düzende ilk dört adımda 226, toplamda 154 ek doğru seçim (+118 ile +192) görüldü. Ölümler 1.561'de kaldı. Doğrulamada doğru sayısı 85.392'den 85.399'a gitti (fark −5 ile +19). Üç ardışık doğru seçime ulaşanlarda medyan her iki yöntem ve düzende 6. adımdı. Eşik 1 ile bu süre 5. adıma indi, doğrulama sonuçları ise sırasıyla 222 ve 97 doğru azaldı.
+
+**Tanı.** Hızlı eşik 2, uzun düzende yavaş kararın 278'ini değiştirdi. Aynı andaki gözlemde 177 değişiklik doğru, 101 yanlış yöndeydi. Karışıkta 318 değişikliğin 236'sı doğruydu. Bu yerel sayılar, değişen eylemlerin sonraki beden durumuna etkisi nedeniyle ayrı koşuların toplam farkına eşit olmak zorunda değildir.
+
+Sonradan eklenen kontrol aynı eşiği hızlı iz yerine son gözlemin mutlak kanıtına uyguladı. Hızlı eşik 2 bu kontrole göre ilk dört adımda sırasıyla 315 ve 557 daha az doğru seçim yaptı. Tüm akışta uzun düzende 371, karışıkta 21 daha fazla doğru seçim yaptı. Karışık düzende farkın aralığı −56 ile +98. Dolayısıyla hızlı iz geçişte en iyi yöntem değil.
+
+**Denetim.** Başlangıç düzeyinde 10.000 eşlenmiş yeniden örnekleme yapıldı. Çoklu karşılaştırma düzeltmesi yok. 85. grupta 005B'nin sekiz kolu tüm kayıtlarıyla eşleşti. Bu grup yeni sonuçlara dahil edilmedi. Ek kontrol ilk 12 kolun verilerini değiştirmedi. Drive kullanılmadı.
+
+**005D için.** Hızlı ve yavaş iz ayrıştığında seçim kuralını deneyimden öğrenmeyi sına. Eğitim ve test başlangıçlarını ayır. Yalnız eğitimde doğru görev etiketini kullanan seçiciyi sabit %80, hızlı eşik 2 ve son gözlem kontrolüyle karşılaştır. Görev başarısı ile çıkış seçimini ayrı raporla.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
