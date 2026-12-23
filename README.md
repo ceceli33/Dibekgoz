@@ -9,14 +9,14 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 000 · Kuruluş ilkeleri yazıldı |
-| Son tamamlanan deney | Önceki depoda TEST963 REV3. Donmuş modelle yürütülen seri burada kapandı. |
-| Dibekgoz’un çalışan sürümü | Henüz yok. İlk eğitim başlamadı. |
-| Canlı durum | Henüz oluşturulmadı. Drive bağlantısı ve kayıt biçimi uygulanmadı. |
-| Etkin oyun | Henüz seçilmedi. Aşağıda ilk aday var. |
-| Sıradaki iş | 001 · İlk oyunda hangi yeteneğin yaşam süresini artıracağını belirle. Basit bir davranışla oyunun geçilip geçilemediğini dene. |
-| Açık kararlar | İlk ihtiyaç, gözlemler, eylemler, başarı eşiği, hesaplama yöntemi ve kayıt için ayrılabilecek alan |
-| Bir sonraki ajanın ilk çıktısı | Tek oyunluk kısa tasarım ve en ucuz çalıştırılabilir deneme. Sonuç alınmadan sonraki oyunları ayrıntılandırma. |
+| Aşama | 001 · İki su kaynağı, ilk CPU denemesi tamamlandı |
+| Son tamamlanan deney | Yön ve sonuç izinin faydası. Ölçüt geçti. |
+| Çalışan sürüm | [DIBEKGOZ_001.py](DIBEKGOZ_001.py) · Python 3.12.16, CPU, standart kütüphane |
+| Canlı durum | Kişisel Drive’da tek güncel kayıt oluşturuldu ve geri okunarak doğrulandı. Biçim `Dibekgoz-001/1`. Güncel adımı her zaman dosyadan oku. Yeniden doğum yapma. |
+| Etkin oyun | 001 tamamlandı. 002 henüz tasarım önerisi. |
+| Sıradaki iş | 002 · Suya ulaşmadan önce bir nötr adım ekle. Önce aynı bireyin tek adımlık izinin nerede yetmediğini geçici ortamda ölç. |
+| Açık karar | Yeni gözlemin ve gecikmenin tanımı, geçiş ölçütü ve gerekirse izin nasıl korunacağı |
+| Bir sonraki ajanın ilk çıktısı | Kaydı değiştirmeyen gecikme denemesi. 001 kazanımını koru. Kişisel duruma geçmeden önce biçim uyumunu sına. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -71,9 +71,9 @@ Her dünya bir ihtiyaç doğurmalı. Önce o dünyada en ucuz çözümü ara. He
 
 Açık kaynak oyunlardan yararlanılabilir. Önce lisansı, işlemci maliyetini, görüntü çizmeden çalışabilmeyi, gözlem sınırlarını ve ortamın durdurulup geri yüklenebilmesini incele. Çok küçük bir dünya ihtiyacı karşılıyorsa oradan başla.
 
-### 001 için aday oyun · İki su kaynağı
+### 001 · İki su kaynağı
 
-**Durum öneri.** Henüz oyun veya eğitim kodu yok.
+**Tamamlandı.** İlk tasarım soruları ve uygulama sonuçları aşağıda.
 
 Birey her turda aynı kavşaktan başlar. İki kaynaktan biri su verir, öteki enerji kaybettirir. Başlangıçta verimli taraf rastgele belirlenir. Birkaç tur boyunca aynı kalır, sonra önceden kestirilemeyen bir anda değişebilir. İki tarafın görünümü aynıdır. Birey ancak seçim yaptıktan sonra sonucu alır. Kaynağın gerçek durumu, değişim sayacı ve rastgelelik bilgisi gizlidir.
 
@@ -83,6 +83,50 @@ Birey her turda aynı kavşaktan başlar. İki kaynaktan biri su verir, öteki e
 - Aynı gözlem altında farklı geçmişlerin farklı eylemleri avantajlı kıldığını kontrol et. Sürekli bir tarafta kalmanın kazandırdığı bir dünya kurma.
 - Ortalama yaşam süresini, beklenmedik değişimden sonra toparlanma süresini ve yeni başlangıçlardaki enerji kazancını izle. Başlangıç enerjisi, bedeller ve geçiş eşiği ilk ortam denemesinde belirlenecek.
 - Bu oyun tek bir kısa iz ile çözülürse o iz yeterlidir. Öğrenilmiş bir davranışla tasarımcının yazdığı davranışı ayrı kaydet. Yeni bir bellek birimi için yeni bir ihtiyaç bekle.
+
+### 001 sonuçları ve yorum
+
+Dünya iki yönden birine su verir. Her tur sonunda %10 olasılıkla yön değişir. Su +1, susuzluk −2 enerji getirir. Enerji tavanı ve yenilenme değeri 12’dir. Ölümde yalnız enerji yenilenir. Birey enerjiyi, doğru yönü, zamanı ve değişim bilgisini görmez.
+
+İlk öğrenen yapı beş satırlı bir sayım tablosudur. Başlangıç ve önceki yön × sonuç için ayrı satırlar vardır. Her yönün su ve deneme sayıları deneyimle güncellenir. Birey düzeltilmiş başarı oranı yüksek yönü seçer, eşitlikte veya %5 keşif sırasında rastgele davranır. Hangi durumda kalacağı veya döneceği öğretilmedi. İzin biçimini ve öğrenme işlemini biz tasarladık. Sinir ağı, kendiliğinden yapı büyümesi ve uyku henüz yok.
+
+Her yöntem aynı 64 ortam akışında 512 alışma turu ve 1.024 ölçüm turu geçirdi. Ölçüm başında enerji yenilendi, öğrenme sürdü. Bunlar geçici deneylerdir. Kişisel bireyin yaşamı ayrıdır.
+
+| Yöntem | Su bulma | Tur başına ham enerji | 1.024 turda ortalama ölüm | Bağımsız kaynakta su bulma |
+|---|---:|---:|---:|---:|
+| Hep sol | %49,89 | −0,503 | 68,72 | %49,76 |
+| Rastgele | %50,13 | −0,496 | 47,05 | %49,75 |
+| Hazır kal veya değiştir kuralı | %90,02 | +0,700 | 0 | %50,03 |
+| İz olmadan öğrenme | %51,78 | −0,447 | 62,08 | %49,80 |
+| Yalnız önceki yön | %50,76 | −0,477 | 61,31 | %50,02 |
+| Önceki yön ve sonuç | **%87,92** | **+0,637** | **0** | **%50,06** |
+
+Ölçütler en az %80 su bulma, basit ve eksik izli kolların en iyisine en az 20 yüzde puanı fark ve %50 değişim ortamında %47–53 aralığıydı. Üçü de geçti. Arada yeniden değişim olmadığında kaynak değişimini izleyen ikinci seçimde başarı %97,53 oldu. Hazır kural bu oyunda daha yüksek başarı sağladı. İlk kazanım, geçmişin bilgi taşıdığı koşullarda küçük bir izden yararlanarak davranış öğrenmek.
+
+### Çalıştırma ve devam
+
+Dosyayı indirip bulunduğu klasörde şu komutu çalıştır. Geçici karşılaştırma kişisel kayda dokunmaz.
+
+```bash
+python DIBEKGOZ_001.py
+```
+
+Kendi bireyini başlatmak isteyen dış araştırmacı boş bir yerel klasörde ilk komutu bir kez, sonraki oturumlarda ikinci komutu kullanır.
+
+```bash
+python DIBEKGOZ_001.py --kip dogum --adim 4096
+python DIBEKGOZ_001.py --kip devam --adim 1024
+```
+
+Kişisel birey için Colab’da dosya /content altındayken yalnız devam komutunu kullan. Bu komut canlı durumu ilerletir. 002 hazırlığı için çalıştırma.
+
+```python
+%run /content/DIBEKGOZ_001.py --kip devam --drive --adim 1024
+```
+
+Kayıt adı `Dibekgoz_guncel.json`. Drive kipinde ana dizinde, yerelde çalışma klasöründedir. Varsayılan deneme Drive istemez. Kişisel kayıt yoksa veya bozuksa devam durur. Tek oturum kullan. Her 512 adımda ve oturum sonunda geçici dosya doğrulanıp güncel kaydın yerini alır. Kesintide kilit kalırsa diğer yazıcının kapandığını doğrulamadan kilidi kaldırma.
+
+CPU’da 2.048 + 2.048 adım iki ayrı süreçte kesintisiz 4.096 adımla bayt düzeyinde eşleşti. Bozuk kayıt ve ikinci doğum reddedildi. İlk durum Drive’a aktarıldı ve geri okundu. Colab üzerinden bağlanma, Drive üzerinde dosya değişimi, hizmetin geçmiş sürüm saklama davranışı ve başka işlemciler henüz sınanmadı.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
@@ -109,7 +153,7 @@ Birey her turda aynı kavşaktan başlar. İki kaynaktan biri su verir, öteki e
 - **Kesinti.** Düzenli olarak aynı güncel kaydı yenile. Ani bağlantı veya Colab kesintisinde son doğrulanmış adımdan sonrası kaybolabilir. Kayıt sıklığı ölçülen maliyete göre seçilecek. Güncel kaydın kendisi kaybolursa tarihsel yedekten dönüş imkânı yoktur.
 - **Bağımsız çalıştırma.** GitHub’dan kodu alan biri kendi yerel bireyini sıfırdan başlatabilmeli. Mustafa’nın Drive hesabı, dosyaları veya erişim bilgileri gerekmez. Yerel deneme kişisel devam kaydının üzerine yazamaz. Özel durum, erişim anahtarları ve bağlantı bilgileri depoya girmez.
 
-İlk uzun eğitimden önce durdurup açmayı sınayacağız. Küçük bir denemeyi kesintisiz yürütüp aynı başlangıçtan bir kez de durdurup yükleyerek yürüteceğiz. Sonraki gözlem, eylem ve öğrenme güncellemesi uyuşmalı. Bu karşılaştırma geçici deneme verisiyle yapılır.
+Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesintisiz yürütüp aynı başlangıçtan bir kez de durdurup yükleyerek yürüt. Sonraki gözlem, eylem ve öğrenme güncellemesi uyuşmalı. Bu karşılaştırma geçici deneme verisiyle yapılır.
 
 ## Kaba yön ve devir kuralı
 
@@ -120,7 +164,8 @@ Birey her turda aynı kavşaktan başlar. İki kaynaktan biri su verir, öteki e
 | Aşama | Durum | Ne öğrendik veya neye karar verdik? | Sıradaki iş |
 |---|---|---|---|
 | 000 | Tamamlandı | Proje adı Dibekgoz. Tek birey, ihtiyaçtan doğan yapı, taşınabilir hesaplama ve tek güncel durum ilkeleri benimsendi. | 001 için ilk ihtiyacı ve oyunu seç. |
-| 001 | Öneri | İki su kaynağı fikri var. Ölçülmüş sonuç yok. | Ortamı ucuz davranışlarla sına, sonra ilk bireyin gereksinimini yaz. |
+| 001 | Tamamlandı | Yön ve sonuç iziyle %87,92 su bulma. Bağımsız dünyada %50,06. Durdurma ve devam eşit. | Tek adımlık izin gecikme sınırını incele. |
+| 002 | Öneri | Araya ilgisiz gözlem girdiğinde yararlı deneyim korunabiliyor mu? | Önce küçük bir geçici dünya kur. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
