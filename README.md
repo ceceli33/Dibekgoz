@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005E · Bellek seçiminden eyleme ve sonuca geçiş ölçüldü. |
-| Son deney | [005E](DIBEKGOZ_005E.py) · CPU, NumPy |
+| Aşama | 005F · Görev etiketi ve doğrulama sonucuyla öğrenme karşılaştırıldı. |
+| Son deney | [005F](DIBEKGOZ_005F.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 005E Drive kullanmadan çalıştı. |
-| Sonuç | Uzun düzende 1.089 hızlı besin seçimi 17 eylemi değiştirdi. Doğrulamada 56 doğru kaybedildi. |
-| Sıradaki iş | 005F · Doğrulama başarısına göre seçici eğitimi dene. |
-| Açık karar | Yeni bağlantı eklenmedi. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 005F Drive kullanmadan çalıştı. |
+| Sonuç | Sonuç seçicisi 005D’yi doğrulamada geçti, ayrışmada sabit doğrulama tercihini geçemedi. |
+| Sıradaki iş | 005G · Aynı eğitim hedefiyle MLP ve GRU karşılaştırması. |
+| Açık karar | İki görevi de içeren eğitim korunacak. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -906,6 +906,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 005C | Geçici deney tamamlandı | Hızlı eşik 2 ile geçiş ve genel seçimde küçük artış görüldü. | 005D · İki iz arasındaki seçimi deneyimden öğrenmeyi sına. |
 | 005D | Geçici deney tamamlandı | 49 parametreli seçici geçişi hızlandırdı. İlk dört adım dışında doğruluk azaldı. | 005E · Bellek seçiminin hangi eylemleri değiştirdiğini ölç. |
 | 005E | Geçici deney tamamlandı | Eylem değişimi besinde seyrek kaldı. Doğrulamada farklı adaylar çoğunlukla aynı puanı verdi. | 005F · Doğrulama başarısına göre seçici eğitimi dene. |
+| 005F | Geçici deney tamamlandı | Yalnız doğrulama örnekleriyle eğitimde ayrışmaların %99’undan fazlasında doğrulama çıkışı seçildi. | 005G · Aynı eğitim hedefiyle MLP ve GRU karşılaştırması. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1427,6 +1428,33 @@ Her tur 16 aday için dört doğrulama hakkı kullanılır. Adaylar birbirinin s
 **Denetim.** Eğitim ağırlıkları yeniden üretildi ve 005D ile birebir eşleşti. Ölçümsüz 005D aynı yeni gruplarda tekrar çalıştırıldı. Her iki panelde 15 kolun beden sayaçları, seçim hataları ve doğrulama sayıları eşleşti. Yeni parametre eklenmedi. Drive kullanılmadı.
 
 **005F için.** Doğrulamada görev etiketine göre eğitilen seçiciyle, yalnız eğitim turlarındaki dört adayın sıralamasına ve doğru sayısına göre eğitilen seçiciyi karşılaştır. Testte cevapları karar öncesinde verme. Besin görevini koruma kontrolü olarak tut. Eylem değişmeyen örneklerle sonuç değişmeyen örnekleri ayrı say.
+
+
+### 005F · Görev etiketi ve eylem sonucu ile eğitim
+
+[Deney kodu](DIBEKGOZ_005F.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_005F.py --kaydet`. NPZ kaydı isteğe bağlı. 88–90 gruplarında 192 eğitim, 97–99 gruplarında 192 farklı test başlangıcı. İki zaman düzeninde aynı başlangıçlar kullanıldı. Her panelde 98.304 besin adımı ve 98.304 doğrulama adayı var.
+
+**Eğitim.** Yavaş belleğin izlediği akışta 52.005 ayrışmanın 27.391'i doğrulama görevindeydi. Bu görevde eğitim turu bittikten sonra tek bir adayın çıkışını değiştirip 16 aday içinden dört doğrulama hakkını yeniden dağıttık. 21.983 örnekte doğrulanacak küme, 7.957 örnekte doğru sayısı değişti. Son grupta 2.666 kez hızlı, 5.291 kez yavaş bellek daha iyi sonuç verdi. Bu hesap eğitimde tüm doğru yanıtları kullanır. Seçilmeyen eylemin sonucu da simülatörde hesaplanır. Testte yanıtlar seçimden önce ağa verilmez.
+
+**Kontroller.** Bütün öğrenen seçiciler aynı dört girdi, sekiz gizli birim ve bir çıkışla 49 parametre kullanır. 005D tüm ayrışmalarda doğru görevi öğrenir. Sonuç kolu yalnız doğrulamada puanı değiştiren 7.957 örnekten öğrenir. Eş örnek kolu aynı örneklerde doğru görev etiketine göre eğitilir. Diğer kontroller karıştırılmış sonuçlar, tek başına yavaş iz, ayrışmada daima doğrulama çıkışı ve görev adını bilen seçimdir. Her kolda iki görevin kendi eylem kuralları korunur.
+
+| Yöntem | Uzun doğru | Karışık doğru | Uzun besin ölümü | Karışık besin ölümü |
+|---|---:|---:|---:|---:|
+| Görev adı verilen | 87.051 | 87.051 | 1.610 | 1.610 |
+| Yavaş bellek | 85.890 | 85.317 | 1.612 | 1.626 |
+| 005D görev etiketi | 85.841 | 85.302 | 1.614 | 1.625 |
+| Sonuç | 86.129 | 85.760 | 1.618 | 1.625 |
+| Karıştırılmış sonuç | 85.890 | 85.317 | 1.612 | 1.626 |
+| Eş örnek görev etiketi | 86.131 | 85.759 | 1.618 | 1.625 |
+| Ayrışmada daima doğrulama | 86.130 | 85.765 | 1.618 | 1.625 |
+
+**Yorum.** 005D'ye göre sonuç kolu uzun düzende 288 (yaklaşık %95 aralık +238 ile +339), karışık düzende 458 (+394 ile +523) ek doğru yanıt verdi. Besin ölümü farkları +4 (−6 ile +15) ve 0 (−11 ile +13). Eş örnek görev eğitimine göre doğru yanıt farkları −2 (−8 ile +3) ve +1 (−6 ile +8). Ayrışmada daima doğrulamaya göre −1 (−8 ile +6) ve −5 (−13 ile +3). Aralıklar başlangıç düzeyinde 10.000 eşlenmiş yeniden örneklemeden gelir. Çoklu karşılaştırma düzeltmesi yok.
+
+Sonuç seçicisi ayrışmalarda uzun düzende 25.415/25.538, karışıkta 26.886/27.039 kez doğrulama çıkışını seçti. Genel görev seçimi 005D'ye göre %88,35'ten %85,75'e ve %84,96'dan %83,25'e düştü. Yalnız doğrulama örnekleriyle eğitim, doğrulama çıkışına güçlü bir eğilim doğurdu. Bu deney sonuç etiketinin kendine özgü üstünlüğünü göstermedi. Besin ölümü farkının belirsiz olması da koruma garantisi vermez.
+
+**Denetim.** 005D'nin eğitim girdileri, etiketleri ve ana seçici ağırlıkları yeniden doğrulandı. 94. grupta 005E'nin doğru kontrolü, yavaş iz ve görev seçicisi iki paneldeki beden sayaçları, doğrulama puanı ve görev hatalarıyla eşleşti. Bu grup ana teste katılmadı. Sonradan eklenen tercih sayaçları önceki sonuçları değiştirmedi. Drive kullanılmadı.
+
+**005G için.** Planlanan MLP ve GRU karşılaştırmasında iki görevi de içeren ortak eğitim örnekleri, benzer parametre sayısı ve eşit test akışları kullan. Sabit çıkış tercihini kontrol et. Geçişten sonraki ilk dört adımı, doğrulama başarısını ve besin ölümlerini ayrı değerlendir. Mimari ile öğrenme hedefini aynı anda değiştirme.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
