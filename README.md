@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004L · Eşit deneyim ve bireysel sinir ağları sınandı. |
-| Son deney | [004L](DIBEKGOZ_004L.py) · CPU, NumPy |
+| Aşama | 004M · Gecikmeli kayıplardan öğrenme ve ilk açlık ölümünde genişleme sınandı. |
+| Son deney | [004M](DIBEKGOZ_004M.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004L Drive kullanmadan çalıştı. |
-| Sonuç | Deneyim sayısı eşitlenince aç geçmişin avantajı kalmadı. Yeni panelde sabit kural daha az ölüm verdi. |
-| Sıradaki iş | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
-| Açık karar | Öğrenilen yaklaşma kararı henüz sabit kuralı geçmedi. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004M Drive kullanmadan çalıştı. |
+| Sonuç | Açlık ve enerji öğrenmesini ayırmak tek 16 birimlik ağdan iyi sonuç verdi. En düşük toplam ölüm iki sabit düzeltmede görüldü. |
+| Sıradaki iş | 004N · İki düzeltmenin etkilerini ve farklı besin koşullarını ayrı sına. |
+| Açık karar | Koşullu genişlemenin belirgin avantajı gösterilmedi. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -677,9 +677,6 @@ python DIBEKGOZ_004J.py --grup 25 26 27
 |---|---|---|
 | Erken 16 | Tüm açık sonuçlar | Yok |
 | 004I | Tüm açık sonuçlar | Seçici |
-| 004J | Geçici deney tamamlandı | Ayrışmayan kararlarda kanıtı korumak ters dönüşte çağrıyı artırdı. | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
-| 004K | Geçici deney tamamlandı | Besin işaretlerinin riski deneyimle öğrenildi. | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
-| 004L | Geçici deney tamamlandı | Öğrenen ağ açlıktan ölümü azalttı, enerji kaybı yükseldi. | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
 | Ayrık | Yalnız farklı alarm kararlarında açık sonuçlar | Yok |
 | Ayrık + keşif | Yalnız farklı alarm kararlarında açık sonuçlar | Seçici |
 
@@ -782,6 +779,55 @@ Ağlar ve ortak sabit kontrol aynı rastgele B geçmişini kullanır. Fırsatlar
 
 **004M için.** Sabit kuralı koru. Ağın tüm kararları üstlenmesi yerine yalnız stok ve enerjinin çeliştiği fırsatlarda karar düzeltmesini sına. Eylemin gecikmeli enerji ve açlık bedelini, ek veri toplamanın maliyetini ve toplam ölümü birlikte izle. Drive'a erişilmedi, kişisel bireye aktarım yapılmadı.
 
+### 004M · Açlık ve enerji kayıplarından sonra karar düzeltme
+
+[Deney kodu](DIBEKGOZ_004M.py) · CPU, Python 3.12, NumPy 2.3.5. Her panelde 192 başlangıç var. Üç arka plan aynı başlangıçları ve besin dizilerini paylaşır. 31–33 ortak, 34–36 ana paneldir. İlk sonuçları gördükten sonra iki ayrı ağı sınamak üzere 37–39 paneli ayrıldı.
+
+```bash
+python DIBEKGOZ_004M.py --grup 31 32 33
+python DIBEKGOZ_004M.py --grup 34 35 36
+python DIBEKGOZ_004M.py --grup 37 38 39
+```
+
+**Oyun.** İlk 512 adımda tüm kollar aynı 004K besin kararlarının sonuçlarından öğrenir. 004L'deki ek rastgele deneyim toplama kaldırıldı. Sınama 512 adım sürer, stok 24 ve enerji 12 ile başlar. Besin riskleri ve ağlar sınamada dondurulur. Öğrenme devam eden davranışı değiştirmeden, bir sonraki bölümde ölçülür. Ölüm bir simülasyon olayıdır. Beden yenilenirken önceki sonuçlardan güncellenen ağırlıklar kalır.
+
+**Gecikmeli sonuç.** Ağ üç girdi (stok, enerji, gözlenen besin riski), tanh gizli birimleri ve tek düzeltme puanı kullanır. Açlıktan ölümde son 24 adımda beklenen besin fırsatları için +1, enerji tükenmesinde besin saldırısı yaşanan yaklaşmalar için −1 hedefi verilir. Önceki ölümün gerisine geçilmez. Yakın adımların ağırlığı daha yüksektir (0,93 katsayısı). Uygun olay yoksa güncelleme yoktur. Bunlar tasarım varsayımlarıdır. Ölümden önceki bir kararın ölüme yol açtığı kanıtlanmış sayılmaz.
+
+**Müdahale sınırı.** Stok 13–18, enerji en az 8 ve tahmini risk en çok 0,5 ise ağ +0,15 üzerinde erken yaklaşabilir. Stok 2–4, enerji en çok 6 ve risk 0,5'in üzerindeyse −0,15 altında vazgeçebilir. Olağan 1/16 keşif korunur. Kural kolu iki düzeltmeyi uygun her durumda uygular. Bu kontrol, elle seçilen koşulların kendi katkısını gösterir.
+
+**Kapasite.** Sekiz aktif birim 40, on altı aktif birim 80 parametredir. Büyüyen kolda ilk açlık ölümünde önceden ayrılmış sekiz ek birim etkinleşir. Yeni çıkış bağlantıları sıfırdan başlar. Geçişi deneyci tanımladı. Birey kendi mimarisini seçmedi. Genişliğe göre güncelleme adımı ölçeklenir. Ayrı 8+8 kolu açlık ağıyla yalnız erken yaklaşmayı, enerji ağıyla yalnız vazgeçmeyi değerlendirir. İki ağ ayrı güncellenir, aynı başlangıç ağırlıklarını kullanır.
+
+**Ana panel, gruplar 34–36.** 512 adımlık sınamada toplam ölüm olayları. İlk açlık ölümünde genişleyen kol sırasıyla 177, 158 ve 151 başlangıçta ek birimleri etkinleştirdi.
+
+| Yöntem | Aynı | Ters | Bağımsız |
+|---|---:|---:|---:|
+| 004K | 1672 | 1963 | 2032 |
+| İki düzeltmeyi her uygun durumda uygula | 1464 | 1785 | 1846 |
+| Yalnız açlık 8 | 1522 | 1877 | 1942 |
+| Yalnız enerji 8 | 1656 | 1957 | 2014 |
+| İki kayıp tek ağ 8 | 1648 | 1949 | 2019 |
+| İki kayıp tek ağ 16 | 1642 | 1952 | 2017 |
+| İlk açlık ölümünde 8 → 16 | 1643 | 1948 | 2014 |
+
+Aynı ortamda yalnız açlık sinyaliyle açlık ölümleri 493 → 344, enerji ölümleri 1179 → 1178 oldu. İki kayıp aynı sekizli ağa verildiğinde açlık ölümleri 521'e çıktı. Koşullu genişlemenin sekizli ağa göre ölüm farkı −5, −1 ve −5 idi. 31–33 panelinde aynı farklar +8, −4 ve −2 çıktı. Bu büyüme kuralı tutarlı ve büyük bir avantaj sağlamadı.
+
+**Ek sınama, gruplar 37–39.** Her hücre toplam / enerji / açlık ölüm sayısıdır. İki ayrı ağ önerisi bu panelin sonuçları görülmeden oluşturuldu.
+
+| Yöntem | Aynı | Ters | Bağımsız |
+|---|---:|---:|---:|
+| 004K | 1670 / 1145 / 525 | 1985 / 1498 / 487 | 2004 / 1516 / 488 |
+| Koşullar uygunsa doğrudan düzelt | 1492 / 1115 / 377 | 1834 / 1489 / 345 | 1867 / 1517 / 350 |
+| Yalnız açlık 8 | 1527 / 1169 / 358 | 1893 / 1516 / 377 | 1918 / 1527 / 391 |
+| İki kayıp tek ağ 16 | 1629 / 1092 / 537 | 1959 / 1429 / 530 | 1989 / 1444 / 545 |
+| İlk açlık ölümünde 8 → 16 | 1632 / 1092 / 540 | 1965 / 1436 / 529 | 1988 / 1449 / 539 |
+| Ayrı 8+8 | 1526 / 1121 / 405 | 1889 / 1461 / 428 | 1916 / 1470 / 446 |
+
+Ayrı ağlar tek 16'ya göre aynı arka planda 80 başlangıçta daha az, 77'sinde eşit, 35'inde daha çok ölüm verdi. Yalnız açlık koluna göre toplam kazanım ise sadece 1, 4 ve 2 ölümdür. Enerji kaybı azalırken açlık kaybı arttı. Doğrudan düzeltme üç koşulda da daha düşük toplam ölüm verdi. Ortak öğrenme bölümünü ekleyince doğrudan düzeltme için 3292, 5897 ve 5824, ayrı ağlar için 3326, 5952 ve 5873 ölüm elde edildi.
+
+**Doğrulama.** 31–33 gruplarında 004K davranışı 004L'deki öğrenme ve sınama kayıtlarıyla birebir eşleşti. Ayrı kol eklendiğinde 31–36 gruplarındaki ilk yedi kol değişmedi. Grup 37 komut satırı çıktısı toplu çalışmayla eşleşti. Sınamada ağ ve risk tahminleri sabit kaldı. Drive kullanılmadı, kişisel bireye aktarım yapılmadı.
+
+**004N için.** Aynı iki düzeltmeyi tek tek ve birlikte sına. Özellikle güvenli besine erken yaklaşmanın katkısını düşük enerjide vazgeçmenin katkısından ayır. İki kaynağın risklerini ve besin sıklığını değiştirerek sabit kuralların hangi koşullarda zorlandığını ölç. En güçlü basit kontrolü koru. Yeni büyüme kararı için bu bulguları bekle.
+
 ## Hesaplama donanımdan nasıl ayrılacak?
 
 İlk günden itibaren hedef CPU, farklı GPU’lar ve gelecekte geliştirilecek işlemciler için taşınabilir bir işlem tanımıdır. Henüz denenmemiş bir çipte uyumluluk garantisi vermiyoruz.
@@ -837,6 +883,10 @@ Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesinti
 | 004G | Geçici deney tamamlandı | Kısa ve sıfır arada saklama aksadı. Ters dönüşte hazır kayıt da yetmedi. | 004H ile erken saklama ve seçim kanıtını incele. |
 | 004H | Geçici deney tamamlandı | Erken kayıt bağımsız dönüşte yarar sağladı. Ters dönüşte geri bildirim sınırlı kaldı. | 004I ile seçici keşfi ölç. |
 | 004I | Geçici deney tamamlandı | Arasız ters dönüşte kayıp azaldı, güvenilir geri çağrı oluşmadı. | 004J ile ayrışan gözlemlerin kanıtını ölç. |
+| 004J | Geçici deney tamamlandı | Ayrışmayan kararlarda kanıtı korumak ters dönüşte çağrıyı artırdı. | 004K · Besin arama ve açlığa bağlı risk seçimini sına. |
+| 004K | Geçici deney tamamlandı | Besin işaretlerinin riski deneyimle öğrenildi. | 004L · Eşit deneyimle sınama ve stok ile enerjiye bağlı risk kararı. |
+| 004L | Geçici deney tamamlandı | Öğrenen ağ açlıktan ölümü azalttı, enerji kaybı yükseldi. | 004M · Stok ve enerji çatıştığında sınırlı karar düzeltmesini sına. |
+| 004M | Geçici deney tamamlandı | Açlık sinyali yararlı. İki ayrı ağ tek geniş ağdan daha az ölüm verdi. | 004N · İki düzeltmenin etkilerini ve farklı besin koşullarını ayrı sına. |
 
 **Her çalışma sonunda bu dosyayı güncelle.** Üst tabloya gerçek son durumu yaz. Aşama kaydına kısa bir satır ekle veya açık satırı güncelle. Oyun, ihtiyaç, denenen değişiklik, gözlenen sonuç, korunan ya da kaybolan beceri, kalan sorun ve sonraki tek iş anlaşılır olsun. Çalışan kod oluştuğunda dosya yolunu, Türkçe başlatma ve devam komutlarını, uyumlu durum biçimini ve son doğrulanmış çalışma ortamını ekle. Başarısız denemeleri kısa gerekçesiyle kaydet. Özel model dosyalarını ve geçmiş durum kopyalarını ekleme.
 
