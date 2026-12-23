@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004W · Stok uyarıları gözlenen fırsat sıklığıyla birlikte sınandı. |
-| Son deney | [004W](DIBEKGOZ_004W.py) · CPU, NumPy |
+| Aşama | 004X · Besinsiz doğrulama görevi ve eski göreve dönüş sınandı. |
+| Son deney | [004X](DIBEKGOZ_004X.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004W Drive kullanmadan çalıştı. |
-| Sonuç | Kıtlıktaki açlık sonucu korundu. Bollukta yerelde 855, ortak eğitimde 500 daha az ölüm. |
-| Sıradaki iş | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
-| Açık karar | 004N korundu. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 004X Drive kullanmadan çalıştı. |
+| Sonuç | Dört hakta sıfırdan %88,79, gizli aktarım %88,78, tam aktarım %87,55. |
+| Sıradaki iş | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
+| Açık karar | Aktarım üstünlüğü gösterilmedi. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -898,6 +898,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004U | Geçici deney tamamlandı | Ölümden sonra güncelleme bollukta erken yaklaşmayı azalttı. Kıtlıkta uyum daha yavaş. | 004V · Ölüm öncesi stok ve darbe sinyallerini ayrı sına. |
 | 004V | Geçici deney tamamlandı | İlk ölümden önce karar değişti. Bolluktaki kayıplar kıtlıktaki kazanımı götürdü. | 004W · Stok uyarılarını gözlenen besin sıklığıyla birlikte sına. |
 | 004W | Geçici deney tamamlandı | Sabit stokta dış keşif ek maliyet getirdi. Sıklık koşulu bolluktaki kaybı azalttı. | 004X · Besinsiz bir görevde sınırlı hesaplama bütçesini sına. |
+| 004X | Geçici deney tamamlandı | Tam aktarım geride kaldı. Gizli aktarım ve eski çıkışla dönüş yeni panelde sınanacak. | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1163,13 +1164,52 @@ Stok ve darbe birlikte yerelde 317/2.304, ortak geçmişte 369/2.304 koşuda ilk
 
 **004X için.** Besinsiz bir görevde sınırlı hesaplama bütçesini sınamaya başla. Aşağıdaki araştırma yönü, bu deneyin sonucundan ayrı bir öneridir.
 
-### İleride besinden bağımsız kaynak yönetimi
+### 004W sırasında önerilen geçiş planı
 
 Besin oyunu karşılaştırma için korunacak. Amaç, bir kaynağın ne zaman harcanacağına ve hangi fırsat için risk alınacağına ilişkin deneyimin başka görevlere aktarılıp aktarılamadığını ölçmek. Stok değişkeninin adını değiştirmek aktarım kanıtı sayılmaz.
 
 İlk aday, besin ve açlık bulunmayan bir karar görevi. Her turda sabit bir hesaplama bütçesi olsun. Birey hemen yanıt verebilir veya birim maliyet ödeyerek ek bir gözlem isteyebilir. Bazı durumlarda ek bilgi hatayı azaltırken bazılarında gereksizdir. Başarıyı aynı bütçedeki doğru kararlar, gereksiz harcama ve zamanında tamamlanan görevlerle ölç. Bu bütçe simülasyondur. Donanımın gerçek elektrik tüketimini temsil ettiği iddia edilmez.
 
-Aynı gözlemler ve bütçeyle önceki deneyimi taşıyan, baştan öğrenen ve sabit kural kullanan kolları karşılaştır. Eski becerinin korunup korunmadığını ayrıca besin oyununa dönerek ölç. Daha sonra sınırlı bellekle hangi deneyimi saklayacağını seçme ve bilgi paylaşma gibi ayrı ihtiyaçlar denenebilir. Bu aşamalar henüz uygulanmadı.
+Aynı gözlemler ve bütçeyle önceki deneyimi taşıyan, baştan öğrenen ve sabit kural kullanan kolları karşılaştır. Eski becerinin korunup korunmadığını ayrıca besin oyununa dönerek ölç. Daha sonra sınırlı bellekle hangi deneyimi saklayacağını seçme ve bilgi paylaşma gibi ayrı ihtiyaçlar denenebilir. İlk bütçe deneyi 004X bölümünde yer alıyor. Bellek seçimi ve bilgi paylaşımı henüz sınanmadı.
+
+
+### 004X · Besinsiz görevde sınırlı doğrulama bütçesi
+
+[Deney kodu](DIBEKGOZ_004X.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_004X.py --grup 73 74 75 --kaydet`. NPZ kayıtları isteğe bağlı.
+
+**Soru.** Besin deneyiminde edinilmiş ağırlıklar hangi kararın ek bilgiye ihtiyaç duyduğunu öğrenmeyi kolaylaştırır mı? 192 yeni başlangıç için 004W'nin ortak eğitimindeki 004R yemek-tümü ağı yeniden üretildi. Tek tehlike arka planı (aynı), normal sıklık ve orta risk kullanıldı. Her bireyin 512 adımlık besin geçmişi ayrı. Drive'daki kişisel kayıt kullanılmadı. Aktarılan unsur ağ ağırlıklarıdır. 004W'deki elle tanımlanan eşik güncellemesi, risk tablosu ve stok durumu aktarılmadı.
+
+**Besinsiz görev.** Tur başına 16 ikili aday yanıt var. Sinyal gücü, kararlılık, gürültü, kaynak uyumu ve ölçüm yaşı adayın hata olasılığını etkiliyor. Ağ bu beş sayısal ipucunu eski beş girişin yerinde kullanıyor. İki çıkışın ortalaması hatayı tahmin ediyor. Ayrılan bütçe kadar en yüksek puanlı aday kesin olarak doğrulanıyor. Diğer yanıtlar olduğu gibi kalıyor. Tüm yöntemler tüm yanıtları tur içinde teslim eder. Hemen yanıt kontrolü bütçe harcamaz. Diğerleri ana testte dört, ek testlerde iki ve sekiz doğrulama kullanır. Bütçeyi bitirmek zorunlu olduğundan yalnızca öncelik sıralaması sınandı. Gerçek işlemci tüketimi ve ne zaman durulacağı ölçülmedi.
+
+İlk 32 turda her karar grubu kapandıktan sonra tüm adayların gerçek hata etiketleri verildi ve tur başına bir Adam güncellemesi yapıldı. Sıfır ve gizli aktarım aynı ilk çıkış değerlerini kullandı. Tam aktarım tüm 66 parametreyle, gizli aktarım ilk 48 parametreyle başladı. Öğrenen kollarda 66 parametrenin tamamı güncellendi. Diğer 32 turda yeni sorular üzerinde ağırlıklar sabit kaldı. Bütçeler aynı tahmin sıralamasını paylaşır. Gerçek hata olasılığı yalnız ayrıcalıklı referansın sıralamasında kullanılır.
+
+| Yöntem | İlk 8 tur, 4 hak | Test 2 hak | Test 4 hak | Test 8 hak | Test 4 hak, doğru |
+|---|---:|---:|---:|---:|---:|
+| Hemen yanıt | %79,88 | %80,25 | %80,25 | %80,25 | 78.886 |
+| Rastgele doğrulama | %84,94 | %82,77 | %85,24 | %90,24 | 83.794 |
+| En zayıf sinyal | %87,53 | %84,32 | %87,89 | %93,54 | 86.396 |
+| Besin ağı sabit | %82,81 | %81,50 | %83,08 | %87,25 | 81.675 |
+| Tam aktarım | %82,97 | %84,20 | %87,55 | %92,95 | 86.061 |
+| Gizli aktarım | %86,22 | %85,01 | %88,78 | %94,49 | 87.275 |
+| Sıfırdan öğrenme | %86,35 | %85,01 | %88,79 | %94,55 | 87.288 |
+| Gerçek olasılık referansı | %88,94 | %85,24 | %89,21 | %95,10 | 87.701 |
+
+Ana testte yöntem başına 98.304 yanıt var. Sıfırdan öğrenme 24.576 doğrulamanın 8.402'sinde bir hatayı düzeltti, 16.174'ünde aday zaten doğruydu. Sıfırdan öğrenmeye göre tam aktarım −1.227 doğru (yaklaşık %95 aralık −1.398 ile −1.058), gizli aktarım −13 (−100 ile +74). Sıfırdan öğrenme sabit zayıf sinyal kuralından 892 fazla doğru verdi (+755 ile +1.025). Eşlenmiş 10.000 yeniden örneklemede birim başlangıçtır. Çoklu karşılaştırma düzeltmesi yapılmadı.
+
+**Eski göreve dönüş.** Aynı 512 adımlık besin testinde kaynak riskleri ve 0,75 eşiği sabit. Her ölümden sonra beden yenilendi. Eski çıkışı geri takma kontrolü ilk sonuçlar görüldükten sonra eklendi. Yeniden koşuda ana test ve ilk dört dönüş kolu birebir eşleşti.
+
+| Dönüşte kullanılan ağ | Ölüm | Açlık ölümü | Erken izin |
+|---|---:|---:|---:|
+| İlk besin ağı | 1.519 | 448 | 2.400 |
+| Tam aktarım, yeni çıkış | 1.655 | 576 | 0 |
+| Gizli aktarım, yeni çıkış | 1.655 | 576 | 0 |
+| Sıfırdan, yeni çıkış | 1.655 | 576 | 0 |
+| Tam aktarım, eski çıkış geri takıldı | 1.651 | 575 | 69 |
+| Gizli aktarım, eski çıkış geri takıldı | 1.492 | 423 | 3.026 |
+
+Gizli aktarımda eski çıkış geri takıldığında ilk ağa göre fark −27 ölüm (−55 ile +1). İyileşme veya eşdeğerlik kanıtlanmadı. Tam aktarımda aynı müdahaleyle +132 ölüm (+92 ile +171) kaldı. İki görevde çıkışların anlamı farklı. Yeni çıkışla dönüşteki kayıp tek başına gizli belleğin silindiğini göstermez.
+
+**004Y için.** Aynı gizli katmanla iki ayrı görev çıkışını baştan tanımla. Yeni başlangıçlarda besin → doğrulama → besin → doğrulama sırasını sına. Gizli katmanı koruma ve güncelleme seçeneklerini karşılaştır. Deneyci tarafından seçilen çıkış ile kendiliğinden görev tanımayı ayrı değerlendir.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
