@@ -9,13 +9,13 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 23 Aralık 2026 |
-| Aşama | 004Z · Görev adı verilmeden iki çıkış arasında seçim sınandı. |
-| Son deney | [004Z](DIBEKGOZ_004Z.py) · CPU, NumPy |
+| Aşama | 005A · Kısa gözlem belleği ve görev değişimi sınandı. |
+| Son deney | [005A](DIBEKGOZ_005A.py) · CPU, NumPy |
 | Çalışan sürüm | [001 kişisel birey](DIBEKGOZ_001.py). Deneylerde 003D su kararı kullanılıyor. |
-| Canlı durum | Son okuma 4.096. adım. 004Z Drive kullanmadan çalıştı. |
-| Sonuç | Yuvarlanmış gözlemlerle %90,87 seçim doğruluğu. Ham girdide görevi ele veren sayısal ipucu bulundu. |
-| Sıradaki iş | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
-| Açık karar | Seçici eğitimde görev etiketlerini gördü. Asıl bireye aktarım yok. |
+| Canlı durum | Son okuma 4.096. adım. 005A Drive kullanmadan çalıştı. |
+| Sonuç | Uzun düzende seçim %72,09’dan %88,35’e çıktı. Geçişin ilk adımında %17,82’ye düştü. |
+| Sıradaki iş | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
+| Açık karar | Kısa iz yararlı, sonuç geri bildirimi ek kazanım sağlamadı. Asıl bireye aktarım yok. |
 
 **Bu dosya oturumlar arasındaki devir kaydıdır.** Yeni bir ajan önce tabloyu, ardından son aşama kaydını ve ilgili kodu okusun. Bir oturumun konuşma geçmişine erişim gerekmemeli. Öneri, uygulanmış özellik ve gözlenen sonuç ayrı tutulmalı. Canlı duruma erişilemiyorsa son adım sayısını tahmin etme. Mevcut bireyin yerine yeni bir birey oluşturma.
 
@@ -901,6 +901,7 @@ python DIBEKGOZ_004O.py --grup 46 47 48
 | 004X | Geçici deney tamamlandı | Tam aktarım geride kaldı. Gizli aktarım ve eski çıkışla dönüş yeni panelde sınanacak. | 004Y · Ayrı görev çıkışlarını iki yönlü geçişte sına. |
 | 004Y | Geçici deney tamamlandı | İki çıkışlı 84 parametreli ağda dönüşte ortak katmanı sabitlemek doğrulama becerisini korudu. | 004Z · Görev adı verilmeden çıkış seçimini sına. |
 | 004Z | Geçici deney tamamlandı | Görev geçişinde yuvarlanmış seçici %90,93 doğruluk verdi. | 005A önerisi · Benzer gözlemlerde geçmiş sonuçların katkısını sına. |
+| 005A | Geçici deney tamamlandı | Geçmiş gözlemler görev sürerken yardımcı oldu, geçişte gecikme doğurdu. | 005B · Çelişen gözlemde eski izin etkisini azaltmayı sına. |
 | Fırsat, sıklıksız | 1292 | 2187 | 3344 | 12177 | 12250 |
 | Fırsat, sıklıklı | 1314 | 2176 | 3364 | 12143 | 12205 |
 | Ölüm, sıklıksız | 1366 | 2201 | 3623 | 12674 | 12718 |
@@ -1264,6 +1265,37 @@ Tek çıkışlı ağda 66, ayrı çıkışlı ağda 48 ortak ve görev başına 
 **Denetim.** 76. grupta görev adı verilen kolun besin sayaçları ve doğrulama sonuçları 004Y ile birebir eşleşti. Bu grup ana sonuçlara dahil edilmedi. İlk sayıyı çıkarma kontrolü eklenince önceki sekiz kolun kayıtları değişmedi. Drive kullanılmadı.
 
 **005A için öneri.** İki görevin gözlem dağılımlarını birbirine yaklaştır. Görevlerin birkaç adım sürdüğü ve beklenmedik anlarda değiştiği bir ortamda tek gözlem ile geçmiş sonuçları kullanan seçiciyi karşılaştır. Geçişten sonraki toparlanmayı ve iki görevdeki kaybı ayrı ölç.
+
+
+### 005A · Benzer gözlemler ve kısa süreli bellek
+
+[Deney kodu](DIBEKGOZ_005A.py) · Depo kökünde Python 3.12 ve NumPy ile `python DIBEKGOZ_005A.py --grup 82 83 84 --kaydet`. NPZ kaydı isteğe bağlı.
+
+**Düzen.** 192 yeni başlangıçta 004Z'nin iki çıkışlı ağı ve eğitimde görev adı gören seçicisi kullanıldı. Her birey için 512 besin adımı (A) ve 512 doğrulama adımı (B) var. Sadece seçicinin beş girdisine standart sapması 0,8 olan bağımsız Gauss gürültüsü eklendi. Seçici eğitim varyansına bu bilinen gürültünün varyansını ekledi. Çıkışlar temiz girdileri aldı. Testte ağırlıklar sabit kaldı. Bu, gözlemleri ayırt etmeyi zorlaştırır. Görevlerin dağılımları tamamen eşitlenmedi.
+
+Her tur 16 adım. Uzun düzende her görev rastgele uzunluklu 10 parçaya bölündü ve parçalar sırayla değişti. Birey başına 19 geçiş var. Karışık düzende 64 tur rastgele sıralandı. Aynı başlangıçlar ve görev içi akışlar iki panelde de kullanıldı. B'de her tur dört doğrulama hakkı var.
+
+**Mekanizma.** Anlık kanıt B ile A arasındaki log olabilirlik oranıdır ve ±3 ile sınırlıdır. Gözlem belleği her adım sonunda eski iz ile yeni kanıt toplamının %80'ini saklar. Sonuç belleği önceki turun olumsuz olay sayısını kullanır. A'da ölüm, B'de yanlış nihai yanıt sayılır. Seçiciye yalnız sayı gider. Araştırmacının seçtiği %2 ve %12 olay olasılıklarıyla hesaplanan log olabilirlik oranı ±2 ile sınırlanır, sonraki turda her adım %20 zayıflar. Bu sinyal görevle ilişkili bir ipucudur. Öğrenilmiş bir değer işlevi değildir. Ters kontrol bu sinyalin işaretini çevirir.
+
+| Uzun düzen | Çıkış seçimi | Geçişte ilk adım | 16. adım | A ölüm | B doğru / 98.304 |
+|---|---:|---:|---:|---:|---:|
+| Görev adı verilen kontrol | %100 | %100 | %100 | 1.533 | 87.267 |
+| Rastgele | %50,05 | %50,69 | %48,74 | 1.581 | 82.300 |
+| Anlık | %72,09 | %72,67 | %72,12 | 1.543 | 82.903 |
+| Anlık ve geçmiş gözlemler | %88,35 | %17,82 | %93,89 | 1.534 | 86.019 |
+| Anlık ve önceki tur sonucu | %73,75 | %33,36 | %71,03 | 1.548 | 83.426 |
+| Her iki bellek | %87,91 | %10,03 | %93,50 | 1.536 | 85.946 |
+| Gözlem ve ters sonuç | %87,89 | %36,35 | %94,02 | 1.537 | 86.013 |
+
+3.648 geçişte ilk tur içinde art arda üç doğru seçimi anlık kol 3.513 kez (başaranlarda medyan 4. adım), gözlem belleği 3.564 kez (6. adım), iki bellek birlikte 3.536 kez (7. adım) tamamladı. Bu ölçü kalıcı uyum kanıtı değildir. Gözlem belleği 4. adımda %63,10, 8. adımda %85,50 doğruluk verdi.
+
+Anlık kola göre gözlem belleği 31.973 ek doğru çıkış ve 3.116 ek doğru B yanıtı verdi (B için yaklaşık %95 aralık +2.972 ile +3.260). A ölüm farkı −9 (−27 ile +9). Sonuç bilgisini gözlem belleğine eklemek B'de 73 doğru kaybettirdi (−131 ile −16). Aralıklar 10.000 başlangıç düzeyinde eşlenmiş yeniden örneklemeye dayanır. Çoklu karşılaştırma düzeltmesi yok.
+
+**Sıra kontrolü.** Karışık tur panelinde 6.098 geçiş görüldü. Anlık seçim %72,09, gözlem belleği %84,78, iki bellek %83,03 ve ters kontrol %85,93 verdi. Bu düzende bile görev en az 16 adım sürer. Sonradan eklenen kontrolde anlık kolun kanıt ve görev çiftleri tek tek karıştırıldı. Bedenler yeniden yürütülmeden gözlem belleği uygulandığında seçim uzun panel kayıtlarında %62,50, karışık panel kayıtlarında %62,32 oldu. Anlık seçim değişmedi.
+
+**Denetim ve karar.** 79. grubun doğru kontrolü 004Z ile besin sayaçları ve doğrulama sayılarında birebir eşleşti. Bu grup ana panele dahil edilmedi. Sıra kontrolünün eklenmesi ana sonuçları değiştirmedi. Drive kullanılmadı. Kısa gözlem izi görev devamlılığında yararlı, geçişte eski görevi sürdürmek maliyetli. Ayrı bir hipokampüs gereksinimi gösterilmedi.
+
+**005B için.** Yeni gözlem birikmiş kanıta ters düştüğünde geçmiş ağırlığını azaltmayı sına. Görev geçiş işaretini verme. Sabit %80, daha kısa sabit iz ve belleksiz kontrollerle ilk dört adım, genel doğruluk ve iki görevdeki maliyeti karşılaştır.
 
 ## Hesaplama donanımdan nasıl ayrılacak?
 
