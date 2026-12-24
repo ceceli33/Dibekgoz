@@ -11,16 +11,16 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 24 Aralık 2026 |
-| Aşama | 006B · İkinci Craftax dersi tamamlandı. Toplam 3 saat, 21.786 güncelleme ve 178.470.912 çevre geçişi. |
-| Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [İkinci ders kodu](okul/006B/Dibekgoz_006B_Ders2_T4.ipynb) · [Sonuçlar](okul/006B/Ders2.md) |
+| Aşama | 006B · Üçüncü Craftax dersi tamamlandı. Toplam 5 saat, 34.994 güncelleme ve 286.670.848 çevre geçişi. |
+| Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [Üçüncü ders kodu](okul/006B/Dibekgoz_006B_Ders3_T4.py) · [Sonuçlar](okul/006B/Ders3.md) |
 | Kişisel birey | 001 · 4.096. adımdaki ayrı kayda araştırma sonuçları aktarılmadı. |
-| Sıradaki iş | 3. ders · Mevcut yapının hangi becerilerde ilerlediğini ve nerede zorlandığını ölç. |
+| Sıradaki iş | 4. ders · Seçici bellek okuması ile çalışma belleğini eşlenmiş kopyalarda ayrı ayrı sına. |
 
 ### Gelişim ilkesi ve ders sırası
 
 **Dibekgoz için önceden belirlenmiş bir nihai zekâ sınırı, parametre sayısı, bellek kapasitesi veya değişmez bir mimari yoktur.** Her sürümün donanım ve öğrenme sınırları vardır. Bugünkü 97.618 eğitilebilir parametre ve 64 yeni bellek yuvası, 006B’deki deney düzenini tarif eder. Öğrenilmiş ağırlıklar deneyimle değişebilir. Geçici olarak korunan bileşenlerin de ileride değişmesi mümkündür. Kendiliğinden büyüme henüz gösterilmedi.
 
-- **3. ders — Öğrenme sınırlarını ölç.** İkinci dersin doğrulanmış durumundan aynı öğrenciyle devam et. Karşılaştırma için mimariyi bu ders boyunca koru. Aynı dünyalarda ilerlemeyi, daha önce görülmeyen dünyalarda genellemeyi ve eski becerilerin korunmasını ayrı ölç. Su, besin, araç üretimi ve hayatta kalmayı ayrı izle. Tek bir duraklamayı zekâ sınırı sayma.
+- **3. ders — 128 dünyada ölçüm.** Demir kılıç başarımı %39,1’den %66,4’e çıktı. Yaşam süresindeki ortalama 48,2 adımlık artışın %95 güven aralığı sıfırı içeriyor. Görüş dışındaki suya geri dönme ve bellek okumasının seçiciliği ayrı araştırılacak.
 - **4. ders — İhtiyaca göre karar ver.** Üçüncü dersin bulguları bellek, algı, planlama veya ağ kapasitesinde belirli bir eksiklik gösterirse ilgili değişikliği eşlenmiş kopyalarda sına. Gerekirse yeni bağlantı, modül veya farklı bir mimari geliştir. Kapasite artışını peşinen şart koşma. Eski becerileri ve deneyim sürekliliğini tekrar doğrula.
 
 ### Uzun vadeli hedef · Simülasyonun öğrencisi Dibekgoz
