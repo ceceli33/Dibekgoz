@@ -10,12 +10,18 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 
 | Alan | Güncel durum |
 |---|---|
-| Son güncelleme | 23 Aralık 2026 |
-| Aşama | 005P tamamlandı. Geçici araştırma bireyleri 69.184. adımda. |
-| Depodaki son deney kodu | [005F](DIBEKGOZ_005F.py) · 005G–005P ayrı deney paketlerinde. |
-| Kişisel birey | [001](DIBEKGOZ_001.py) · Son doğrulanan kayıt 4.096. adım. Araştırma kollarındaki kazanımlar kişisel bireye aktarılmadı. |
-| Açık sorun | Enerji rezervi kuralı ek darbeleri azalttı, toplam ölümde belirgin kazanç sağlamadı. |
-| Sıradaki iş | 005Q · Ek besin ararken bekleme, doğrudan yaklaşma ve enerji harcayarak korunmayı sına. |
+| Son güncelleme | 24 Aralık 2026 |
+| Aşama | 006B · İkinci Craftax dersi tamamlandı. Toplam 3 saat, 21.786 güncelleme ve 178.470.912 çevre geçişi. |
+| Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [İkinci ders kodu](okul/006B/Dibekgoz_006B_Ders2_T4.ipynb) · [Sonuçlar](okul/006B/Ders2.md) |
+| Kişisel birey | 001 · 4.096. adımdaki ayrı kayda araştırma sonuçları aktarılmadı. |
+| Sıradaki iş | 3. ders · Mevcut yapının hangi becerilerde ilerlediğini ve nerede zorlandığını ölç. |
+
+### Gelişim ilkesi ve ders sırası
+
+**Dibekgoz için önceden belirlenmiş bir nihai zekâ sınırı, parametre sayısı, bellek kapasitesi veya değişmez bir mimari yoktur.** Her sürümün donanım ve öğrenme sınırları vardır. Bugünkü 97.618 eğitilebilir parametre ve 64 yeni bellek yuvası, 006B’deki deney düzenini tarif eder. Öğrenilmiş ağırlıklar deneyimle değişebilir. Geçici olarak korunan bileşenlerin de ileride değişmesi mümkündür. Kendiliğinden büyüme henüz gösterilmedi.
+
+- **3. ders — Öğrenme sınırlarını ölç.** İkinci dersin doğrulanmış durumundan aynı öğrenciyle devam et. Karşılaştırma için mimariyi bu ders boyunca koru. Aynı dünyalarda ilerlemeyi, daha önce görülmeyen dünyalarda genellemeyi ve eski becerilerin korunmasını ayrı ölç. Su, besin, araç üretimi ve hayatta kalmayı ayrı izle. Tek bir duraklamayı zekâ sınırı sayma.
+- **4. ders — İhtiyaca göre karar ver.** Üçüncü dersin bulguları bellek, algı, planlama veya ağ kapasitesinde belirli bir eksiklik gösterirse ilgili değişikliği eşlenmiş kopyalarda sına. Gerekirse yeni bağlantı, modül veya farklı bir mimari geliştir. Kapasite artışını peşinen şart koşma. Eski becerileri ve deneyim sürekliliğini tekrar doğrula.
 
 ### Uzun vadeli hedef · Simülasyonun öğrencisi Dibekgoz
 
@@ -1551,13 +1557,13 @@ Sonuç seçicisi ayrışmalarda uzun düzende 25.415/25.538, karışıkta 26.886
 
 ## Tek birey, tek güncel kayıt
 
-**GitHub’da projenin geçmişi, Mustafa Akbaş’ın Google Drive alanında bireyin yalnızca güncel hâli tutulur.** README'deki aşama özetleri kodla birlikte kalır. Modelin eski hâlleri, bölüm kayıtları, uzun günlükler, video ve eğitim arşivleri birikmez. Bireyin öğrendiği iç bellek güncel durumun parçasıdır.
+**006B için tam devam kaydı özel Drive alanındaki Dibekgoz/006B/son.npz dosyasıdır.** Önceki kopya ve tamamlanan ders arşivleri korunur. GitHub’daki okul/006B/son.npz model ağırlıklarını, bellekleri ve başlangıç öğrencisini içerir. Optimizasyon durumu, dünya ve rastgelelik akışları özel kayıtta kalır. İki dosyanın adları aynı olsa da kullanım amaçları farklıdır.
 
 - **Açılış.** Kişisel devam kipinde mevcut kaydı bul, bütünlüğünü ve sürüm uyumunu doğrula. Drive kapalıysa, kayıt bozuksa veya beklenen kayıt bulunamazsa dur. Sessizce sıfırdan başlama. İlk doğum açık bir işlemdir.
 - **Devam.** Bireyin değişebilen yapısını, öğrenilmiş değerlerini, etkin belleklerini, varsa öğrenme güncellemesinin iç durumunu, oyun durumunu, adım sayısını ve rastgelelik üreteçlerini birlikte geri yükle. Oyunun gizli bilgileri bireyin gözlemine karışmasın.
 - **Duraklatma.** Tamamlanan bir adımın sınırında dünyayı ve bireyi birlikte durdur. Kapalıyken zaman, açlık, enerji tüketimi ve öğrenme ilerlemez. Uyku gerekiyorsa bu, çalışan sistemin yaptığı ayrı bir öğrenme etkinliğidir.
 - **Yazma.** Tek yazıcı kullan. Yeni durumun güvenli biçimde yazılıp geri okunabildiğini doğrulamadan geçerli kaydı bozma. Geçici alan ihtiyacını önceden ölç. Alan yetmezse yazmayı durdur. Başarılı değişimden sonra geçici kopyayı temizle. Drive’ın sürüm ve çöp kutusu davranışını kota hesabında ayrıca denetle.
-- **Kesinti.** Düzenli olarak aynı güncel kaydı yenile. Ani bağlantı veya Colab kesintisinde son doğrulanmış adımdan sonrası kaybolabilir. Kayıt sıklığı ölçülen maliyete göre seçilecek. Güncel kaydın kendisi kaybolursa tarihsel yedekten dönüş imkânı yoktur.
+- **Kesinti.** Düzenli olarak aynı güncel kaydı yenile. Ani bağlantı veya Colab kesintisinde son doğrulanmış adımdan sonrası kaybolabilir. Kayıt sıklığı ölçülen maliyete göre seçilecek. Güncel kayıt kaybolursa önceki kopyayı ve son ders arşivini doğrula. Kurtarma sırasında hangi noktaya dönüldüğünü bildir.
 - **Bağımsız çalıştırma.** GitHub’dan kodu alan biri kendi yerel bireyini sıfırdan başlatabilmeli. Mustafa’nın Drive hesabı, dosyaları veya erişim bilgileri gerekmez. Yerel deneme kişisel devam kaydının üzerine yazamaz. Özel durum, erişim anahtarları ve bağlantı bilgileri depoya girmez.
 
 Her yeni durum biçiminde durdurup açmayı sına. Küçük bir denemeyi kesintisiz yürütüp aynı başlangıçtan bir kez de durdurup yükleyerek yürüt. Sonraki gözlem, eylem ve öğrenme güncellemesi uyuşmalı. Bu karşılaştırma geçici deneme verisiyle yapılır.
