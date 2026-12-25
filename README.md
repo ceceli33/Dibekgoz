@@ -1,5 +1,23 @@
 # Dibekgoz
 
+## Temel gelişim ilkesi · İhtiyaç doğdukça mimari gelişir
+
+**Dibekgoz’un hedefi, kendi deneyimlerinden hangi ihtiyacını karşılayamadığını anlayan, bu ihtiyaca uygun yapılar geliştiren ve işe yarayanları kendi mimarisine katan bir sistem yetiştirmektir.**
+
+Mimari seçimi serbesttir. MLP, GRU, Transformer, belirli bir parametre veya birim sayısı ve mevcut öğrenme kuralı gelecekteki adayları bağlamaz. İhtiyaca göre yeni bağlantılar, durum değişkenleri, yerel öğrenme kuralları, hibrit yapılar veya sıfırdan tasarlanmış bir ağ denenebilir. Aynı özgürlük, gereksiz yapıları sadeleştirmeyi de kapsar.
+
+### Bundan sonraki her deneyde
+
+1. **İhtiyacı tanımla.** Öğrencinin hangi koşulda neyi başaramadığını davranış kayıtlarıyla göster. İyileşmeyi hangi ölçüyle tanıyacağını önceden yaz.
+2. **Nedeni araştır.** Mevcut yapının sınırlarını sına. Ödül, algı, bellek, öğrenme kuralı ve kapasite gibi olası nedenleri birbirinden ayır.
+3. **Çözümü karşılaştır.** Adayı aynı başlangıçtan gelen kopyalarda, mevcut sistem ve daha basit bir seçenekle eş koşullarda sına.
+4. **Kazancı ve bedeli ölç.** Yeni beceriyi, eski becerilerin korunmasını, kalıcılığı ve hesaplama maliyetini birlikte değerlendir. Büyüme ve budama kararlarını geri alınabilir tut.
+5. **Sonucu kaydet.** Hangi değişikliğin neden korunduğunu, geri alındığını veya belirsiz kaldığını açıkla. Bir sonraki deneyin sorusunu gözlenen ihtiyaçtan çıkar.
+
+Bugün bu adımları araştırmacılar yürütüyor. Uzun vadede öğrencinin kendi yetersizliğini saptamasını, çözüm adayları üretip sınamasını ve mimarisini elde ettiği kanıta göre değiştirmesini hedefliyoruz. Bu özerkliğin hangi adımlarını öğrencinin gerçekten gerçekleştirdiğini her deneyde ayrıca belirteceğiz.
+
+---
+
 AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili Türkçe
 
 **Dibekgoz, giderek zorlaşan oyun dünyalarında yaşayarak öğrenen ve öğrendiklerini bir sonraki dünyaya taşıyan tek bir sistem yetiştirme projesidir.** Silikon Hipokampüs araştırması burada devam ediyor. Hangi iç yapıların gerekli olduğunu, sistemin karşılaştığı sorunlar ve deneyimlerinden ne öğrendiği belirleyecek.
