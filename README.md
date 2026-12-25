@@ -10,11 +10,35 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 
 | Alan | Güncel durum |
 |---|---|
-| Son güncelleme | 24 Aralık 2026 |
-| Aşama | 006B · Üçüncü Craftax dersi tamamlandı. Toplam 5 saat, 34.994 güncelleme ve 286.670.848 çevre geçişi. |
+| Son güncelleme | 25 Aralık 2026 |
+| Aşama | 006B · Ana öğrenci üçüncü derste. 4I pilotu tamamlandı. 4J kopya deneyi hazır. |
 | Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [Üçüncü ders kodu](okul/006B/Dibekgoz_006B_Ders3_T4.py) · [Sonuçlar](okul/006B/Ders3.md) |
 | Kişisel birey | 001 · 4.096. adımdaki ayrı kayda araştırma sonuçları aktarılmadı. |
-| Sıradaki iş | 4. ders · Seçici bellek okuması ile çalışma belleğini eşlenmiş kopyalarda ayrı ayrı sına. |
+| Sıradaki iş | [Ders 4J](okul/006B/Ders4J/) · İhtiyaç payı ile eski karar tekrarını birlikte sına. |
+
+## 006B · Ders 4 araştırma günlüğü
+
+25 Aralık 2026 · Ana öğrenci 005R-106-4-0 üçüncü ders kaydında duruyor. Aşağıdaki dersler bu öğrencinin kopyalarını kullanır. Yeni bir ağırlık dosyası ana öğrencinin yerini almadı.
+
+| Ders | Araştırma sorusu | Durum | Kayıt |
+|---|---|---|---|
+| [4A](okul/006B/Ders4A/) | Geçici anı kalıcı öğrenmeye katkı sağlıyor mu? | Belirsiz | [Plan](okul/006B/Ders4A/Ders4A_Plan.md) · [Sonuç](okul/006B/Ders4A/Ders4A.md) |
+| [4B](okul/006B/Ders4B/) | Hangi deneyim saklanmalı? | Belirsiz | [Plan](okul/006B/Ders4B/Ders4B_Plan.md) · [Sonuç](okul/006B/Ders4B/Ders4B.md) |
+| [4C](okul/006B/Ders4C/) | Sonuçla düzeltilen hedef faydalı mı? | Belirsiz | [Plan](okul/006B/Ders4C/Ders4C_Plan.md) · [Sonuç](okul/006B/Ders4C/Ders4C.md) |
+| [4D](okul/006B/Ders4D/) | Aynı andan dallanma ve ek sinir yolu işe yarıyor mu? | Belirsiz | [Plan](okul/006B/Ders4D/Ders4D_Plan.md) · [Sonuç](okul/006B/Ders4D/Ders4D.md) |
+| [4E](okul/006B/Ders4E/) | İhtiyaç ve bölüm içi çalışma belleği yaşamı uzatıyor mu? | Olumsuz işaret | [Plan](okul/006B/Ders4E/Ders4E_Plan.md) · [Sonuç](okul/006B/Ders4E/Ders4E.md) |
+| [4F](okul/006B/Ders4F/) | Deneyim seçimi ile gelecek ihtiyaçlar öğrenilebiliyor mu? | Belirsiz | [Plan](okul/006B/Ders4F/Ders4F_Plan.md) · [Sonuç](okul/006B/Ders4F/Ders4F.md) |
+| [4G](okul/006B/Ders4G/) | Su gözden kaybolunca yön bilgisi kullanılıyor mu? | Hazır, koşu sonucu yok | [Plan](okul/006B/Ders4G/Ders4G_Plan.md) |
+| [4H](okul/006B/Ders4H/) | Yeni ihtiyaca uyum sırasında eski beceriler korunuyor mu? | Zarar uyarısı | [Plan](okul/006B/Ders4H/Ders4H_Plan.md) · [Sonuç](okul/006B/Ders4H/Ders4H.md) |
+| [4I](okul/006B/Ders4I/) | İhtiyaca bağlı eğitim payı yaşam kaybını azaltıyor mu? | T4 pilotu tamamlandı, doğrulama yapılmadı | [Plan](okul/006B/Ders4I/Ders4I_Plan.md) · [Sonuç](okul/006B/Ders4I/Ders4I.md) |
+| [4J](okul/006B/Ders4J/) | İhtiyaç payı ve eski karar tekrarı birlikte işe yarıyor mu? | Pilot hazır, T4 koşusu bekliyor | [Plan](okul/006B/Ders4J/README.md) |
+
+**4I pilotu.** Su düzeyi 3 ile başlayan ortamda iki akış ve 128 eşli dünyada ortalama yaşam standart PPO ile 280,6, ihtiyaç payıyla 391,0 ve donmuş öğrenciyle 382,8 adım oldu. Normal oyunda ihtiyaç payı alan kopya donmuş öğrenciden ortalama 40,2 adım kısa yaşadı. İki akıştan kesin üstünlük veya eski becerilerin korunduğu sonucu çıkarılamaz.
+
+**Arşiv kullanımı.** Her klasörde Python kaynağı, çıktıları temizlenmiş Colab defteri ve test kodu bulunur. Sonucu bulunan derslerde koşuda kaydedilen kaynak sürümü esas alındı. Özellikle 4A, 4B ve 4D için ilk plan ile düzeltilmiş uygulama sürümleri farklı olabilir. Planlar yazıldıkları tarihteki beklentileri gösterir. Sonuçlar için ilgili raporu okuyun. 4G'yi tamamlanmış deney olarak saymayın.
+
+Tam eğitim ve bazı testler önceki derslerin yerel kayıtlarını, uyumlu JAX ve Craftax ortamını gerektirir. 4I'nin kısa başlatıcısı kaynak dosyasını Drive'da `MyDrive/Dibekgoz/006B/Ders4I_Teslim/` altında arar. Ham dünya kayıtları, özel öğrenci kopyaları ve geçici oturum dosyaları bu yayına eklenmedi. Açık depo tek başına her koşuyu yeniden üretmeye yetmez.
+
 
 ### Gelişim ilkesi ve ders sırası
 
