@@ -29,10 +29,10 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | Alan | Güncel durum |
 |---|---|
 | Son güncelleme | 26 Aralık 2026 |
-| Aşama | 006B · [4J REV2.1 T4 pilotu](okul/006B/Ders4J_REV2_1/) tamamlandı. Ana öğrenci üçüncü derste korunuyor. |
+| Aşama | 006B · [4K-A, B ve C T4 pilotları](okul/006B/Ders4K/) tamamlandı. Ana öğrenci üçüncü derste korunuyor. |
 | Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [Üçüncü ders kodu](okul/006B/Dibekgoz_006B_Ders3_T4.py) · [Sonuçlar](okul/006B/Ders3.md) |
 | Kişisel birey | 001 · 4.096. adımdaki ayrı kayda araştırma sonuçları aktarılmadı. |
-| Sıradaki iş | 4K · Kalıcılık, demir kazma becerisinin korunması, yeni temsil üretimi ve eğitim süresinin seçimi. |
+| Sıradaki iş | 4K REV2 · Öğrenmeye dönüş, geçici yapıların kalıcı etkisi, düşük maliyetli öz değerlendirme ve gelişim kurallarını öğrenme. 4K-D kapalı. |
 
 ## 006B · Ders 4 araştırma günlüğü
 
@@ -51,6 +51,9 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | [4I](okul/006B/Ders4I/) | İhtiyaca bağlı eğitim payı yaşam kaybını azaltıyor mu? | T4 pilotu tamamlandı, doğrulama yapılmadı | [Plan](okul/006B/Ders4I/Ders4I_Plan.md) · [Sonuç](okul/006B/Ders4I/Ders4I.md) |
 | [4J](okul/006B/Ders4J/) | İhtiyaç payı ve eski karar tekrarı | İlk tasarım | [Plan](okul/006B/Ders4J/README.md) |
 | [4J REV2.1](okul/006B/Ders4J_REV2_1/) | Öğrenci yararlı bir hafıza kanalını kendi seçebiliyor mu? | T4 pilotu olumlu yönde, demir kazma geriledi | [Sonuç](okul/006B/Ders4J_REV2_1/Ders4J_REV2_1.md) |
+| [4K-A](okul/006B/Ders4K/A.md) | İhtiyaç payı sürerken eski beceri korunuyor mu? | Su becerisi korundu, demir kazma toparlandı | [Tablo](okul/006B/Ders4K/A_akis.csv) |
+| [4K-B](okul/006B/Ders4K/B.md) | Öğrenci yeni temsil üretebiliyor mu? | Dört deneme geri alındı, yarar belirsiz | [Kararlar](okul/006B/Ders4K/B_kararlar.csv) |
+| [4K-C](okul/006B/Ders4K/C.md) | Eğitimini yönetebiliyor mu? | İki geri dönüş, sıfır uyanma. İlk 7/7 yorumu düzeltildi. | [Denetim](okul/006B/Ders4K/) |
 
 **4J REV2.1.** İki akışta da öğrenci su kanalını seçip korudu. Ortalama yaşam normal oyunda 445,4’ten 643,2 adıma, susuz başlangıçta 386,1’den 605,1 adıma çıktı. Hazır su kanalı daha yüksek ortalama verdi. Normal oyunda demir kazma başarımı %58,3’ten %50,2’ye geriledi. Bu pilot kalıcılığı veya yeni kanal türü icat edildiğini göstermiyor.
 
