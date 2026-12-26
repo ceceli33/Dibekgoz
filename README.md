@@ -28,11 +28,11 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 
 | Alan | Güncel durum |
 |---|---|
-| Son güncelleme | 25 Aralık 2026 |
-| Aşama | 006B · Ana öğrenci üçüncü derste. 4I pilotu tamamlandı. 4J kopya deneyi hazır. |
+| Son güncelleme | 26 Aralık 2026 |
+| Aşama | 006B · [4J REV2.1 T4 pilotu](okul/006B/Ders4J_REV2_1/) tamamlandı. Ana öğrenci üçüncü derste korunuyor. |
 | Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [Üçüncü ders kodu](okul/006B/Dibekgoz_006B_Ders3_T4.py) · [Sonuçlar](okul/006B/Ders3.md) |
 | Kişisel birey | 001 · 4.096. adımdaki ayrı kayda araştırma sonuçları aktarılmadı. |
-| Sıradaki iş | [Ders 4J](okul/006B/Ders4J/) · İhtiyaç payı ile eski karar tekrarını birlikte sına. |
+| Sıradaki iş | 4K · Kalıcılık, demir kazma becerisinin korunması, yeni temsil üretimi ve eğitim süresinin seçimi. |
 
 ## 006B · Ders 4 araştırma günlüğü
 
@@ -49,7 +49,10 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | [4G](okul/006B/Ders4G/) | Su gözden kaybolunca yön bilgisi kullanılıyor mu? | Hazır, koşu sonucu yok | [Plan](okul/006B/Ders4G/Ders4G_Plan.md) |
 | [4H](okul/006B/Ders4H/) | Yeni ihtiyaca uyum sırasında eski beceriler korunuyor mu? | Zarar uyarısı | [Plan](okul/006B/Ders4H/Ders4H_Plan.md) · [Sonuç](okul/006B/Ders4H/Ders4H.md) |
 | [4I](okul/006B/Ders4I/) | İhtiyaca bağlı eğitim payı yaşam kaybını azaltıyor mu? | T4 pilotu tamamlandı, doğrulama yapılmadı | [Plan](okul/006B/Ders4I/Ders4I_Plan.md) · [Sonuç](okul/006B/Ders4I/Ders4I.md) |
-| [4J](okul/006B/Ders4J/) | İhtiyaç payı ve eski karar tekrarı birlikte işe yarıyor mu? | Pilot hazır, T4 koşusu bekliyor | [Plan](okul/006B/Ders4J/README.md) |
+| [4J](okul/006B/Ders4J/) | İhtiyaç payı ve eski karar tekrarı | İlk tasarım | [Plan](okul/006B/Ders4J/README.md) |
+| [4J REV2.1](okul/006B/Ders4J_REV2_1/) | Öğrenci yararlı bir hafıza kanalını kendi seçebiliyor mu? | T4 pilotu olumlu yönde, demir kazma geriledi | [Sonuç](okul/006B/Ders4J_REV2_1/Ders4J_REV2_1.md) |
+
+**4J REV2.1.** İki akışta da öğrenci su kanalını seçip korudu. Ortalama yaşam normal oyunda 445,4’ten 643,2 adıma, susuz başlangıçta 386,1’den 605,1 adıma çıktı. Hazır su kanalı daha yüksek ortalama verdi. Normal oyunda demir kazma başarımı %58,3’ten %50,2’ye geriledi. Bu pilot kalıcılığı veya yeni kanal türü icat edildiğini göstermiyor.
 
 **4I pilotu.** Su düzeyi 3 ile başlayan ortamda iki akış ve 128 eşli dünyada ortalama yaşam standart PPO ile 280,6, ihtiyaç payıyla 391,0 ve donmuş öğrenciyle 382,8 adım oldu. Normal oyunda ihtiyaç payı alan kopya donmuş öğrenciden ortalama 40,2 adım kısa yaşadı. İki akıştan kesin üstünlük veya eski becerilerin korunduğu sonucu çıkarılamaz.
 
