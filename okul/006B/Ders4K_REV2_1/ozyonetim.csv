@@ -1,0 +1,5 @@
+akis;senaryo;butce_blok;ilk_evre_son;ikinci_evre_bas;ucuncu_evre_bas;uyanma_sayisi;uyanma_u;ilk_guncelleme_u;ilk_agirlik_degisti;ilk_adam_farki;ilk_sayac_farki;ilk_norm;ogrenme_blok;benimse_sayisi;geri_yukleme_sayisi;geri_yukleme_u;son_adam_farki;son_agirlik_baslangicla_ayni;ogrenme_gecis;nobet_gecis;sinav_gecis;denetim_gecis;ic_gecis
+1;DÖNÜŞ;256;64;65;;1;96;97;1;8;1;0.416698932648;160;2;0;;1280;0;1310720;294912;452098;0;2057730
+1;KITLIK;256;64;65;161;1;192;193;1;8;1;0.481579840183;64;0;1;256;0;1;524288;491520;310888;990842;1326696
+2;DÖNÜŞ;256;96;97;;1;160;161;1;8;1;0.437801778316;96;1;1;256;512;0;786432;425984;586029;0;1798445
+2;KITLIK;256;96;97;161;0;;;;;;;0;0;0;;0;1;0;622592;0;0;622592

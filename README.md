@@ -28,15 +28,15 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 
 | Alan | Güncel durum |
 |---|---|
-| Son güncelleme | 26 Aralık 2026 |
-| Aşama | 006B · [4K-A, B ve C T4 pilotları](okul/006B/Ders4K/) tamamlandı. Ana öğrenci üçüncü derste korunuyor. |
+| Son güncelleme | 27 Aralık 2026 |
+| Aşama | 006B · [4K REV2.1](okul/006B/Ders4K_REV2_1/) sonuçları 281 doğrulanmış işten yeniden üretildi. Özgün koşunun son kapanış kontrolü eksik. Ana öğrenci üçüncü derste korunuyor. |
 | Araştırma öğrencisi | 005R-106-4-0 · [Model ve bellek](okul/006B/son.npz) · [Üçüncü ders kodu](okul/006B/Dibekgoz_006B_Ders3_T4.py) · [Sonuçlar](okul/006B/Ders3.md) |
 | Kişisel birey | 001 · 4.096. adımdaki ayrı kayda araştırma sonuçları aktarılmadı. |
-| Sıradaki iş | 4K REV2 · Öğrenmeye dönüş, geçici yapıların kalıcı etkisi, düşük maliyetli öz değerlendirme ve gelişim kurallarını öğrenme. 4K-D kapalı. |
+| Sıradaki iş | 4L · İhtiyaca göre özerk yapı geliştirme, kalıcı hafıza, öğrenmenin toplam maliyeti ve eski becerilerin korunması. 4K-D kapalı. |
 
 ## 006B · Ders 4 araştırma günlüğü
 
-25 Aralık 2026 · Ana öğrenci 005R-106-4-0 üçüncü ders kaydında duruyor. Aşağıdaki dersler bu öğrencinin kopyalarını kullanır. Yeni bir ağırlık dosyası ana öğrencinin yerini almadı.
+27 Aralık 2026 · Ana öğrenci 005R-106-4-0 üçüncü ders kaydında duruyor. Aşağıdaki dersler bu öğrencinin kopyalarını kullanır. Yeni bir ağırlık dosyası ana öğrencinin yerini almadı.
 
 | Ders | Araştırma sorusu | Durum | Kayıt |
 |---|---|---|---|
@@ -54,14 +54,17 @@ AkbasCore’un beşinci deposu · Proje sahibi Mustafa Akbaş · Çalışma dili
 | [4K-A](okul/006B/Ders4K/A.md) | İhtiyaç payı sürerken eski beceri korunuyor mu? | Su becerisi korundu, demir kazma toparlandı | [Tablo](okul/006B/Ders4K/A_akis.csv) |
 | [4K-B](okul/006B/Ders4K/B.md) | Öğrenci yeni temsil üretebiliyor mu? | Dört deneme geri alındı, yarar belirsiz | [Kararlar](okul/006B/Ders4K/B_kararlar.csv) |
 | [4K-C](okul/006B/Ders4K/C.md) | Eğitimini yönetebiliyor mu? | İki geri dönüş, sıfır uyanma. İlk 7/7 yorumu düzeltildi. | [Denetim](okul/006B/Ders4K/) |
+| [4K REV2.1](okul/006B/Ders4K_REV2_1/) | Öğrenci ne zaman yeniden öğrenmeye başlayacağını seçebiliyor mu? | İki akışta uyanış ve gerçek eğitim görüldü. Beklemeye göre yarar var. Kalıcılık, karar kuralı ve yapı aktarımı belirsiz. | [Ölçümler](okul/006B/Ders4K_REV2_1/donus.csv) · [Denetim](okul/006B/Ders4K_REV2_1/denetle.py) |
+
+**4K REV2.1.** İki kopya 2.048 eşleştirilmiş dünyada ortalama 582,57 adım yaşadı. Bekleyen kopyalarda ortalama 500,05 adımdı. Fark +%16,5. Aynı güncelleme sayısına sahip takvime karşı üstünlük gösterilemedi. İkinci akışta demir kazma %54,10’dan %40,92’ye geriledi. Sekiz hipotezin beşi pilotta desteklendi. Özerk mimari gelişimi henüz gösterilmedi.
 
 **4J REV2.1.** İki akışta da öğrenci su kanalını seçip korudu. Ortalama yaşam normal oyunda 445,4’ten 643,2 adıma, susuz başlangıçta 386,1’den 605,1 adıma çıktı. Hazır su kanalı daha yüksek ortalama verdi. Normal oyunda demir kazma başarımı %58,3’ten %50,2’ye geriledi. Bu pilot kalıcılığı veya yeni kanal türü icat edildiğini göstermiyor.
 
 **4I pilotu.** Su düzeyi 3 ile başlayan ortamda iki akış ve 128 eşli dünyada ortalama yaşam standart PPO ile 280,6, ihtiyaç payıyla 391,0 ve donmuş öğrenciyle 382,8 adım oldu. Normal oyunda ihtiyaç payı alan kopya donmuş öğrenciden ortalama 40,2 adım kısa yaşadı. İki akıştan kesin üstünlük veya eski becerilerin korunduğu sonucu çıkarılamaz.
 
-**Arşiv kullanımı.** Her klasörde Python kaynağı, çıktıları temizlenmiş Colab defteri ve test kodu bulunur. Sonucu bulunan derslerde koşuda kaydedilen kaynak sürümü esas alındı. Özellikle 4A, 4B ve 4D için ilk plan ile düzeltilmiş uygulama sürümleri farklı olabilir. Planlar yazıldıkları tarihteki beklentileri gösterir. Sonuçlar için ilgili raporu okuyun. 4G'yi tamamlanmış deney olarak saymayın.
+**Arşiv kullanımı.** 4K ve 4K REV2.1 klasörlerinde toplu sonuçlar ile bağımsız çalıştırılabilen tablo denetimleri bulunur. Önceki derslerin uygulama arşivlerinde Python kaynağı, çıktıları temizlenmiş Colab defteri ve test kodu yer alır. Sonucu bulunan derslerde koşuda kaydedilen kaynak sürümü esas alındı. Özellikle 4A, 4B ve 4D için ilk plan ile düzeltilmiş uygulama sürümleri farklı olabilir. Planlar yazıldıkları tarihteki beklentileri gösterir. Sonuçlar için ilgili raporu okuyun. 4G'yi tamamlanmış deney olarak saymayın.
 
-Tam eğitim ve bazı testler önceki derslerin yerel kayıtlarını, uyumlu JAX ve Craftax ortamını gerektirir. 4I'nin kısa başlatıcısı kaynak dosyasını Drive'da `MyDrive/Dibekgoz/006B/Ders4I_Teslim/` altında arar. Ham dünya kayıtları, özel öğrenci kopyaları ve geçici oturum dosyaları bu yayına eklenmedi. Açık depo tek başına her koşuyu yeniden üretmeye yetmez.
+Tam eğitim ve bazı testler önceki derslerin yerel kayıtlarını, uyumlu JAX ve Craftax ortamını gerektirir. 4I’nin kısa başlatıcısı özel teslim klasöründeki kaynak dosyasını gerektirir. Ham dünya kayıtları, özel öğrenci kopyaları ve geçici oturum dosyaları bu yayına eklenmedi. Açık depo tek başına her koşuyu yeniden üretmeye yetmez.
 
 
 ### Gelişim ilkesi ve ders sırası
