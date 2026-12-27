@@ -1,0 +1,36 @@
+iddia;ad;hukum;karsilastirma;ortalama;alt;ust;akis_1;akis_2;n
+L1;Kendi devresini kurar;DESTEKLENDİ;devre_ceviri;0.412906;0.386894;0.438917;0.430755;0.395056;6144
+L1;Kendi devresini kurar;DESTEKLENDİ;devre_cift;0.376396;0.352473;0.400319;0.376621;0.376171;6144
+L1;Kendi devresini kurar;DESTEKLENDİ;devre_karisik;0.335625;0.307094;0.364156;0.338044;0.333206;6144
+L1;Kendi devresini kurar;DESTEKLENDİ;devre_yok;0.298366;0.275875;0.320858;0.294126;0.302607;6144
+L3;Temsil yetersizliğini kural değişiminden ayırır;DESTEKLENDİ;devre_mandalsiz;0.299332;0.274525;0.324140;0.294126;0.304539;6144
+L4;Geçici devre ortak ağda kalıcı olur;DESTEKLENDİ;lehim_karisik_0;0.967490;0.894716;1.040265;0.927085;1.007896;1024
+L4;Geçici devre ortak ağda kalıcı olur;DESTEKLENDİ;lehim_karisik_32;0.887608;0.746941;1.028275;0.829668;0.945548;1024
+L4;Geçici devre ortak ağda kalıcı olur;DESTEKLENDİ;lehim_karisik_96;0.700927;0.558861;0.842993;0.733953;0.667900;1024
+L4;Geçici devre ortak ağda kalıcı olur;DESTEKLENDİ;lehim_silindi_0;1.150793;1.079601;1.221986;1.091387;1.210199;1024
+L4;Geçici devre ortak ağda kalıcı olur;DESTEKLENDİ;lehim_silindi_32;1.070133;0.928170;1.212095;0.984678;1.155587;1024
+L4;Geçici devre ortak ağda kalıcı olur;DESTEKLENDİ;lehim_silindi_96;0.830116;0.688827;0.971405;0.809090;0.851142;1024
+L5;Ne zaman değişeceğini geçmişinden öğrenir;YETERSİZ KANIT;boş defter;0.006906;-0.004595;0.022429;0.004619;0.009193;28
+L5;Ne zaman değişeceğini geçmişinden öğrenir;YETERSİZ KANIT;etiketi karıştırılmış defter;0.023081;-0.005161;0.069129;-0.001179;0.047342;28
+L5;Ne zaman değişeceğini geçmişinden öğrenir;YETERSİZ KANIT;tek satırlık kural;-0.011236;-0.027401;0.005348;-0.025676;0.003204;28
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · demir kazma;-0.488281;-4.469925;3.493362;-0.292969;-0.683594;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · demir kılıç;1.904297;-1.918099;5.726693;2.343750;1.464844;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · demir toplama;1.074219;-1.759408;3.907846;0.097656;2.050781;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · fidan dikme;-0.097656;-1.606081;1.410769;0.000000;-0.195312;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · fidan toplama;0.000000;-1.458867;1.458867;-0.292969;0.292969;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · inek yeme;-0.390625;-2.334696;1.553446;-0.195312;-0.585938;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · masa kurma;0.000000;-0.428203;0.428203;0.195312;-0.195312;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · odun toplama;-0.097656;-0.289042;0.093730;0.000000;-0.195312;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · su içme;0.195312;-2.044371;2.434996;-1.562500;1.953125;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · taş koyma;2.441406;0.493707;4.389106;1.953125;2.929688;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;beceri · taş toplama;0.195312;-0.594383;0.985008;0.390625;0.000000;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;kanit_baslangic;0.029736;-0.102831;0.162303;0.011681;0.047792;2048
+L7;Ağırlık öğrenirken eski beceriyi korur;DESTEKLENDİ;kanit_yok;-0.076896;-0.210752;0.056960;-0.084319;-0.069473;2048
+L8;Devre eski yaşamı bozmaz;DESTEKLENDİ;kazma_puan;-0.072931;-1.283628;1.137766;-0.441501;0.295639;2712
+L8;Devre eski yaşamı bozmaz;DESTEKLENDİ;yasam;-0.001203;-0.017333;0.014927;-0.004578;0.002171;2712
+L9;Yedi gizli koşullu ortak akışta yarar;YETERSİZ KANIT;BASIT;-0.072102;-0.198453;0.054248;-0.033786;-0.110418;7168
+L9;Yedi gizli koşullu ortak akışta yarar;YETERSİZ KANIT;BEKLE;0.125269;-0.001850;0.252387;0.160023;0.090514;7168
+L9;Yedi gizli koşullu ortak akışta yarar;YETERSİZ KANIT;DEVRESIZ;0.140157;0.013088;0.267227;0.145558;0.134757;7168
+L9;Yedi gizli koşullu ortak akışta yarar;YETERSİZ KANIT;SINAVSIZ;0.076187;-0.049186;0.201560;0.002129;0.150246;7168
+L9;Yedi gizli koşullu ortak akışta yarar;YETERSİZ KANIT;SUREKLI;0.127312;-0.000138;0.254763;0.145628;0.108997;7168
+L9;Yedi gizli koşullu ortak akışta yarar;YETERSİZ KANIT;TAKVIM;0.109831;-0.017745;0.237407;0.116518;0.103144;7168

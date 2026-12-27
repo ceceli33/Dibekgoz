@@ -1,0 +1,400 @@
+{
+  "surum": "Dibekgoz 006B 4L REV1.1",
+  "kapsam": {"soy": 1, "akis": 2, "is": 523, "panel": 371, "panel_basina": 512, "ikinci_denetci_uyumu": 9, "arsiv_4K_dogrulanan_is": 281, "sure_sn": 8981.1, "vram_gb": 0.77},
+  "esikler": {"ETKI": 0.1, "ESDEGER": 0.02, "KORUMA": -0.05, "BECERI": 5, "SINAV_PAYI": 0.5, "KACAN_FAZLA": 0.1, "YANLIS_RET": 0.2, "YANLIS_DOGUM": 1, "IDDIA": 9, "SALINIM": 0.063},
+  "hukumler": {
+    "L1": {
+      "soru": "Kendi devresini kurar",
+      "hukum": "DESTEKLENDİ",
+      "sayi": {
+        "devre_ceviri": {"akis": [0.4307552919, 0.3950561024], "aralik": [0.3868941151, 0.4389172792], "m": 0.4129056971, "n": 6144},
+        "devre_cift": {"akis": [0.376620685, 0.3761708459], "aralik": [0.352472938, 0.4003185929], "m": 0.3763957655, "n": 6144},
+        "devre_karisik": {"akis": [0.3380438364, 0.3332064336], "aralik": [0.3070944694, 0.3641558007], "m": 0.335625135, "n": 6144},
+        "devre_yok": {"akis": [0.2941256674, 0.302607205], "aralik": [0.2758746169, 0.3208582555], "m": 0.2983664362, "n": 6144},
+        "dogan_hucre": [11, 12]
+      }
+    },
+    "L2": {"soru": "İhtiyaç yokken büyümez", "hukum": "DESTEKLENDİ", "sayi": {"deneme": 24, "oneri": 0}},
+    "L3": {
+      "soru": "Temsil yetersizliğini kural değişiminden ayırır",
+      "hukum": "DESTEKLENDİ",
+      "sayi": {"devre_mandalsiz": {"akis": [0.2941256674, 0.3045391765], "aralik": [0.2745251798, 0.324139664], "m": 0.2993324219, "n": 6144}, "dogru_tur": [23, 23], "herkes": [8, 8], "yari": [15, 15]}
+    },
+    "L4": {
+      "soru": "Geçici devre ortak ağda kalıcı olur",
+      "hukum": "DESTEKLENDİ",
+      "sayi": {
+        "lehim_karisik_0": {"akis": [0.9270848331, 1.0078958333], "aralik": [0.8947157813, 1.0402648851], "m": 0.9674903332, "n": 1024},
+        "lehim_karisik_32": {"akis": [0.8296683509, 0.9455477978], "aralik": [0.7469409297, 1.028275219], "m": 0.8876080743, "n": 1024},
+        "lehim_karisik_96": {"akis": [0.7339529971, 0.6679002135], "aralik": [0.5588605484, 0.8429926621], "m": 0.7009266053, "n": 1024},
+        "lehim_silindi_0": {"akis": [1.0913874882, 1.2101994011], "aralik": [1.0796009502, 1.2219859392], "m": 1.1507934447, "n": 1024},
+        "lehim_silindi_32": {"akis": [0.9846779524, 1.1555874428], "aralik": [0.9281699024, 1.2120954927], "m": 1.0701326976, "n": 1024},
+        "lehim_silindi_96": {"akis": [0.8090900316, 0.8511419752], "aralik": [0.6888270518, 0.971404955], "m": 0.8301160034, "n": 1024}
+      }
+    },
+    "L5": {
+      "soru": "Ne zaman değişeceğini geçmişinden öğrenir",
+      "hukum": "YETERSİZ KANIT",
+      "sayi": {
+        "boş defter": {"akis": [0.004618826, 0.0091932584], "aralik": [-0.0045951623, 0.0224294482], "m": 0.0069060422, "n": 28},
+        "etiketi karıştırılmış defter": {"akis": [-0.00117906, 0.0473419687], "aralik": [-0.0051611564, 0.0691287475], "m": 0.0230814543, "n": 28},
+        "tek satırlık kural": {"akis": [-0.0256761717, 0.0032037832], "aralik": [-0.0274013736, 0.0053484121], "m": -0.0112361943, "n": 28}
+      }
+    },
+    "L6": {
+      "soru": "Sınavı kendi bitirir",
+      "hukum": "YETERSİZ KANIT",
+      "sayi": {
+        "kendi kendine biten sınav + defter": {"belirsiz": 12, "belirsiz_kabul": 6, "cift": 9472, "gecis": 8138347, "kacan": 0, "ret": 1, "yarar": 21, "zarar": 3},
+        "sabit 128": {"belirsiz": 12, "belirsiz_kabul": 5, "cift": 4608, "gecis": 3952107, "kacan": 0, "ret": 4, "yarar": 21, "zarar": 3},
+        "sabit 512": {"belirsiz": 12, "belirsiz_kabul": 6, "cift": 18432, "gecis": 15833073, "kacan": 0, "ret": 1, "yarar": 21, "zarar": 3},
+        "sınavsız": {"belirsiz": 12, "belirsiz_kabul": 12, "cift": 0, "gecis": 0, "kacan": 3, "ret": 0, "yarar": 21, "zarar": 3}
+      }
+    },
+    "L7": {
+      "soru": "Ağırlık öğrenirken eski beceriyi korur",
+      "hukum": "DESTEKLENDİ",
+      "sayi": {
+        "beceri": {
+          "demir kazma": {"akis": [-0.29296875, -0.68359375], "aralik": [-4.4699248876, 3.4933623876], "m": -0.48828125, "n": 2048},
+          "demir kılıç": {"akis": [2.34375, 1.46484375], "aralik": [-1.918099196, 5.726692946], "m": 1.904296875, "n": 2048},
+          "demir toplama": {"akis": [0.09765625, 2.05078125], "aralik": [-1.7594084155, 3.9078459155], "m": 1.07421875, "n": 2048},
+          "fidan dikme": {"akis": [0.0, -0.1953125], "aralik": [-1.6060813625, 1.4107688625], "m": -0.09765625, "n": 2048},
+          "fidan toplama": {"akis": [-0.29296875, 0.29296875], "aralik": [-1.4588674641, 1.4588674641], "m": 0.0, "n": 2048},
+          "inek yeme": {"akis": [-0.1953125, -0.5859375], "aralik": [-2.3346962695, 1.5534462695], "m": -0.390625, "n": 2048},
+          "masa kurma": {"akis": [0.1953125, -0.1953125], "aralik": [-0.4282033292, 0.4282033292], "m": 0.0, "n": 2048},
+          "odun toplama": {"akis": [0.0, -0.1953125], "aralik": [-0.2890422737, 0.0937297737], "m": -0.09765625, "n": 2048},
+          "su içme": {"akis": [-1.5625, 1.953125], "aralik": [-2.0443714538, 2.4349964538], "m": 0.1953125, "n": 2048},
+          "taş koyma": {"akis": [1.953125, 2.9296875], "aralik": [0.4937065526, 4.3891059474], "m": 2.44140625, "n": 2048},
+          "taş toplama": {"akis": [0.390625, 0.0], "aralik": [-0.5943825136, 0.9850075136], "m": 0.1953125, "n": 2048}
+        },
+        "en_kotu": "demir kazma",
+        "kanit_baslangic": {"akis": [0.0116805463, 0.0477917912], "aralik": [-0.1028308382, 0.1623031757], "m": 0.0297361688, "n": 2048},
+        "kanit_yok": {"akis": [-0.0843193361, -0.0694725747], "aralik": [-0.2107515124, 0.0569596017], "m": -0.0768959554, "n": 2048}
+      }
+    },
+    "L8": {
+      "soru": "Devre eski yaşamı bozmaz",
+      "hukum": "DESTEKLENDİ",
+      "sayi": {
+        "kazma_puan": {"akis": [-0.4415011038, 0.29563932], "aralik": [-1.2836281909, 1.1377664072], "m": -0.0729308919, "n": 2712},
+        "yasam": {"akis": [-0.0045776498, 0.0021708114], "aralik": [-0.0173334163, 0.014926578], "m": -0.0012034192, "n": 2712}
+      }
+    },
+    "L9": {
+      "soru": "Yedi gizli koşullu ortak akışta yarar",
+      "hukum": "YETERSİZ KANIT",
+      "sayi": {
+        "BASIT": {"akis": [-0.0337860795, -0.1104184802], "aralik": [-0.198452597, 0.0542480373], "m": -0.0721022798, "n": 7168},
+        "BEKLE": {"akis": [0.1600228021, 0.0905143686], "aralik": [-0.0018500021, 0.2523871728], "m": 0.1252685854, "n": 7168},
+        "DEVRESIZ": {"akis": [0.145558156, 0.1347568008], "aralik": [0.0130882479, 0.267226709], "m": 0.1401574784, "n": 7168},
+        "SINAVSIZ": {"akis": [0.0021286894, 0.1502457502], "aralik": [-0.0491860132, 0.2015604529], "m": 0.0761872198, "n": 7168},
+        "SUREKLI": {"akis": [0.1456275171, 0.1089972194], "aralik": [-0.0001381405, 0.254762877], "m": 0.1273123683, "n": 7168},
+        "TAKVIM": {"akis": [0.1165175136, 0.1031443475], "aralik": [-0.0177448291, 0.2374066901], "m": 0.1098309305, "n": 7168}
+      }
+    }
+  },
+  "olay_sayilari": {"1": {"devre": 3, "geri": 0, "lehim": 0, "ogrenme": 2, "ret": 1}, "2": {"devre": 5, "geri": 0, "lehim": 1, "ogrenme": 2, "ret": 2}},
+  "kor": {
+    "tumu": {"DEVRE": {"n": 6144, "adim": 500.03417969, "odul": 14.91363932}, "YOK": {"n": 6144, "adim": 381.82600911, "odul": 10.56499023}},
+    "duz": {"DEVRE": {"n": 2712, "adim": 604.67846608, "odul": 17.02935103}, "YOK": {"n": 2712, "adim": 604.60693215, "odul": 17.06087758}},
+    "degisen": {"DEVRE": {"n": 3432, "adim": 417.34324009, "odul": 13.24178322}, "YOK": {"n": 3432, "adim": 205.78234266, "odul": 5.43187646}}
+  },
+  "kalici": {
+    "0": {
+      "DEVRE": {"n": 1024, "adim": 609.97460938, "odul": 17.10673828},
+      "GRADYAN": {"n": 1024, "adim": 186.30566406, "odul": 7.36660156},
+      "KARISIK_LEHIM": {"n": 1024, "adim": 197.8671875, "odul": 5.06972656},
+      "LEHIM": {"n": 1024, "adim": 617.05859375, "odul": 16.9984375},
+      "LEHIM_PARAM": {"n": 1024, "adim": 553.296875, "odul": 16.8625},
+      "SILINDI": {"n": 1024, "adim": 163.67578125, "odul": 2.33242188}
+    },
+    "32": {
+      "DEVRE": {"n": 1024, "adim": 506.15039062, "odul": 15.02246094},
+      "KARISIK_LEHIM": {"n": 1024, "adim": 197.01464844, "odul": 5.3421875},
+      "LEHIM": {"n": 1024, "adim": 564.37207031, "odul": 15.67910156},
+      "SILINDI": {"n": 1024, "adim": 163.82324219, "odul": 2.33339844}
+    },
+    "96": {
+      "DEVRE": {"n": 1024, "adim": 432.21191406, "odul": 13.24375},
+      "KARISIK_LEHIM": {"n": 1024, "adim": 186.11425781, "odul": 4.56582031},
+      "LEHIM": {"n": 1024, "adim": 430.99023438, "odul": 13.37695312},
+      "SILINDI": {"n": 1024, "adim": 161.55664062, "odul": 2.37734375}
+    }
+  },
+  "geri_donus": {
+    "GRADYAN32": {"n": 1024, "adim": 384.26953125, "odul": 11.67636719},
+    "GRADYAN8": {"n": 1024, "adim": 401.72949219, "odul": 11.52285156},
+    "HIC": {"n": 1024, "adim": 411.58984375, "odul": 11.49550781},
+    "SAKLANAN": {"n": 1024, "adim": 585.140625, "odul": 16.38193359},
+    "YENIDEN": {"n": 1024, "adim": 589.91015625, "odul": 16.39833984}
+  },
+  "evreler": [
+    {
+      "akis": 1,
+      "blok": 24,
+      "kosul": "kayma",
+      "panel": "kayma",
+      "oz_devre": 0,
+      "adim": {"BASIT": 488.44140625, "BEKLE": 435.88867188, "DEVRESIZ": 435.88867188, "OZ": 435.88867188, "SINAVSIZ": 435.88867188, "SUREKLI": 438.1953125, "TAKVIM": 463.953125},
+      "oz_eksi_bekle_log": 0.0
+    },
+    {
+      "akis": 1,
+      "blok": 64,
+      "kosul": "ikili",
+      "panel": "ikili",
+      "oz_devre": 2,
+      "adim": {"BASIT": 450.16992188, "BEKLE": 318.23046875, "DEVRESIZ": 338.95898438, "OZ": 414.26367188, "SINAVSIZ": 414.26367188, "SUREKLI": 313.63085938, "TAKVIM": 357.84765625},
+      "oz_eksi_bekle_log": 0.31474897
+    },
+    {
+      "akis": 1,
+      "blok": 80,
+      "kosul": "karma",
+      "panel": "karma",
+      "oz_devre": 3,
+      "adim": {"BASIT": 561.61914062, "BEKLE": 551.07226562, "DEVRESIZ": 573.453125, "OZ": 488.94335938, "SINAVSIZ": 485.99804688, "SUREKLI": 564.84765625, "TAKVIM": 564.45507812},
+      "oz_eksi_bekle_log": -0.07737817
+    },
+    {
+      "akis": 1,
+      "blok": 112,
+      "kosul": "yatay_tam",
+      "panel": "yatay_tam",
+      "oz_devre": 3,
+      "adim": {"BASIT": 375.9296875, "BEKLE": 198.06640625, "DEVRESIZ": 196.47265625, "OZ": 440.89648438, "SINAVSIZ": 421.94335938, "SUREKLI": 205.25195312, "TAKVIM": 201.0703125},
+      "oz_eksi_bekle_log": 0.68475262
+    },
+    {
+      "akis": 1,
+      "blok": 136,
+      "kosul": "hissiz",
+      "panel": "karma",
+      "oz_devre": 3,
+      "adim": {"BASIT": 607.72851562, "BEKLE": 539.97070312, "DEVRESIZ": 545.8984375, "OZ": 504.53710938, "SINAVSIZ": 545.31445312, "SUREKLI": 565.01757812, "TAKVIM": 582.08203125},
+      "oz_eksi_bekle_log": -0.0514131
+    },
+    {
+      "akis": 1,
+      "blok": 184,
+      "kosul": "dikey_yari",
+      "panel": "dikey_yari",
+      "oz_devre": 3,
+      "adim": {"BASIT": 464.96875, "BEKLE": 400.32617188, "DEVRESIZ": 405.4453125, "OZ": 504.02734375, "SINAVSIZ": 461.41796875, "SUREKLI": 403.02148438, "TAKVIM": 431.91601562},
+      "oz_eksi_bekle_log": 0.27923163
+    },
+    {
+      "akis": 1,
+      "blok": 224,
+      "kosul": "kitlik",
+      "panel": "kitlik",
+      "oz_devre": 3,
+      "adim": {"BASIT": 613.11523438, "BEKLE": 548.42578125, "DEVRESIZ": 583.03710938, "OZ": 527.33203125, "SINAVSIZ": 539.9453125, "SUREKLI": 587.31445312, "TAKVIM": 603.234375},
+      "oz_eksi_bekle_log": -0.02978234
+    },
+    {
+      "akis": 2,
+      "blok": 24,
+      "kosul": "kitlik",
+      "panel": "kitlik",
+      "oz_devre": 0,
+      "adim": {"BASIT": 591.59570312, "BEKLE": 619.12695312, "DEVRESIZ": 591.59570312, "OZ": 591.59570312, "SINAVSIZ": 591.59570312, "SUREKLI": 629.02929688, "TAKVIM": 617.42578125},
+      "oz_eksi_bekle_log": -0.0602542
+    },
+    {
+      "akis": 2,
+      "blok": 56,
+      "kosul": "dongu_tam",
+      "panel": "dongu_tam",
+      "oz_devre": 0,
+      "adim": {"BASIT": 631.39648438, "BEKLE": 162.16015625, "DEVRESIZ": 163.83007812, "OZ": 629.91992188, "SINAVSIZ": 627.38671875, "SUREKLI": 170.609375, "TAKVIM": 161.8046875},
+      "oz_eksi_bekle_log": 1.19428463
+    },
+    {
+      "akis": 2,
+      "blok": 88,
+      "kosul": "yatay_tam_hissiz",
+      "panel": "yatay_tam",
+      "oz_devre": 2,
+      "adim": {"BASIT": 592.1875, "BEKLE": 186.38085938, "DEVRESIZ": 188.890625, "OZ": 448.79492188, "SINAVSIZ": 306.65429688, "SUREKLI": 197.640625, "TAKVIM": 188.13476562},
+      "oz_eksi_bekle_log": 0.71593964
+    },
+    {
+      "akis": 2,
+      "blok": 104,
+      "kosul": "karma",
+      "panel": "karma",
+      "oz_devre": 4,
+      "adim": {"BASIT": 420.52148438, "BEKLE": 621.69140625, "DEVRESIZ": 592.3828125, "OZ": 317.75390625, "SINAVSIZ": 188.109375, "SUREKLI": 520.80664062, "TAKVIM": 622.34570312},
+      "oz_eksi_bekle_log": -0.56840553
+    },
+    {
+      "akis": 2,
+      "blok": 152,
+      "kosul": "dongu_yari",
+      "panel": "dongu_yari",
+      "oz_devre": 4,
+      "adim": {"BASIT": 315.25976562, "BEKLE": 402.95117188, "DEVRESIZ": 378.5859375, "OZ": 276.40820312, "SINAVSIZ": 235.9609375, "SUREKLI": 371.19335938, "TAKVIM": 379.09179688},
+      "oz_eksi_bekle_log": -0.1235242
+    },
+    {
+      "akis": 2,
+      "blok": 176,
+      "kosul": "kayma",
+      "panel": "kayma",
+      "oz_devre": 4,
+      "adim": {"BASIT": 296.08789062, "BEKLE": 464.2578125, "DEVRESIZ": 432.59960938, "OZ": 234.31640625, "SINAVSIZ": 250.4765625, "SUREKLI": 465.8359375, "TAKVIM": 431.92382812},
+      "oz_eksi_bekle_log": -0.59861281
+    },
+    {
+      "akis": 2,
+      "blok": 224,
+      "kosul": "yatay_yari",
+      "panel": "yatay_yari",
+      "oz_devre": 4,
+      "adim": {"BASIT": 348.1171875, "BEKLE": 403.609375, "DEVRESIZ": 361.78710938, "OZ": 385.9765625, "SINAVSIZ": 255.01757812, "SUREKLI": 378.33203125, "TAKVIM": 384.7890625},
+      "oz_eksi_bekle_log": 0.07417304
+    }
+  ],
+  "canli": {
+    "tumu": {
+      "BASIT": {"n": 7168, "adim": 482.65276228, "odul": 15.38568638},
+      "BEKLE": {"n": 7168, "adim": 418.01130022, "odul": 12.46665737},
+      "DEVRESIZ": {"n": 7168, "adim": 413.48758371, "odul": 12.43140346},
+      "OZ": {"n": 7168, "adim": 442.90387835, "odul": 15.1711077},
+      "SINAVSIZ": {"n": 7168, "adim": 411.4266183, "odul": 14.33423549},
+      "SUREKLI": {"n": 7168, "adim": 415.05189732, "odul": 12.7336635},
+      "TAKVIM": {"n": 7168, "adim": 427.8624442, "odul": 12.43006417}
+    },
+    "duz": {
+      "BASIT": {"n": 4512, "adim": 506.69038121, "odul": 16.02362589},
+      "BEKLE": {"n": 4512, "adim": 551.73781028, "odul": 16.81657801},
+      "DEVRESIZ": {"n": 4512, "adim": 542.56626773, "odul": 16.20826684},
+      "OZ": {"n": 4512, "adim": 438.29343972, "odul": 15.27074468},
+      "SINAVSIZ": {"n": 4512, "adim": 414.44680851, "odul": 14.13976064},
+      "SUREKLI": {"n": 4512, "adim": 541.4935727, "odul": 16.40432181},
+      "TAKVIM": {"n": 4512, "adim": 566.80274823, "odul": 16.62790337}
+    },
+    "degisen": {
+      "BASIT": {"n": 2656, "adim": 441.81777108, "odul": 14.30195783},
+      "BEKLE": {"n": 2656, "adim": 190.8373494, "odul": 5.07703313},
+      "DEVRESIZ": {"n": 2656, "adim": 194.20933735, "odul": 6.01528614},
+      "OZ": {"n": 2656, "adim": 450.73606928, "odul": 15.00184488},
+      "SINAVSIZ": {"n": 2656, "adim": 406.29593373, "odul": 14.66460843},
+      "SUREKLI": {"n": 2656, "adim": 200.25338855, "odul": 6.49796687},
+      "TAKVIM": {"n": 2656, "adim": 191.8313253, "odul": 5.29879518}
+    }
+  },
+  "oz_eksi_bekle_ornek_varyansi": [0.5082529698587178, 1.1700050180424795],
+  "gecis": {
+    "ogretici": 33014543,
+    "gelistirme": 29687808,
+    "olcum": 68001920,
+    "toplam": 148595096,
+    "ic": {
+      "1": {"BASIT": 2161526, "DEVRESIZ": 1805046, "OZ": 1888607, "SINAVSIZ": 917504, "SUREKLI": 1835008, "TAKVIM": 786432},
+      "2": {"BASIT": 1982425, "DEVRESIZ": 967091, "OZ": 1664178, "SINAVSIZ": 1261568, "SUREKLI": 1835008, "TAKVIM": 786432}
+    }
+  },
+  "cpu_pilotu": {
+    "akis": 2,
+    "bloklar": [192, 224],
+    "durum_her_blok": 64,
+    "yeni_grup": 4,
+    "grup_basina": 64,
+    "adim_siniri": 2048,
+    "cakisma_sikligi": [{"maske": "1011", "kip": "yatay", "n": 2}, {"maske": "1100", "kip": "yatay", "n": 4}, {"maske": "1110", "kip": "duz", "n": 4}, {"maske": "1110", "kip": "yatay", "n": 2}],
+    "esleme": {"olasi_yon": 48, "ozgun": 8, "A": 44, "AB": 40, "AB_iyilesen_durum": 10, "AB_bozulan_durum": 2},
+    "ilk_adim_12": {"n": 12, "adim_toplam": 3966, "adim": 330.5, "uzadi": 1, "ayni": 9, "kisaldi": 2, "komutu_degisen": 4, "sinira_ulasan": 1},
+    "devam_12": {
+      "ozgun": {"n": 12, "adim_toplam": 4203, "adim": 350.25, "uzadi": 0, "ayni": 12, "kisaldi": 0, "komutu_degisen": 0, "sinira_ulasan": 1},
+      "A": {"n": 12, "adim_toplam": 4984, "adim": 415.33333333, "uzadi": 7, "ayni": 2, "kisaldi": 3, "komutu_degisen": 11, "sinira_ulasan": 1},
+      "B": {"n": 12, "adim_toplam": 3540, "adim": 295.0, "uzadi": 0, "ayni": 10, "kisaldi": 2, "komutu_degisen": 3, "sinira_ulasan": 1},
+      "AB": {"n": 12, "adim_toplam": 4712, "adim": 392.66666667, "uzadi": 7, "ayni": 1, "kisaldi": 4, "komutu_degisen": 12, "sinira_ulasan": 1},
+      "yon": {"n": 12, "adim_toplam": 5156, "adim": 429.66666667, "uzadi": 7, "ayni": 2, "kisaldi": 3, "komutu_degisen": 11, "sinira_ulasan": 1}
+    },
+    "devam_128": {
+      "ozgun": {"n": 128, "adim_toplam": 44272, "adim": 345.875, "uzadi": 0, "ayni": 128, "kisaldi": 0, "komutu_degisen": 0, "sinira_ulasan": 1},
+      "A": {"n": 128, "adim_toplam": 47460, "adim": 370.78125, "uzadi": 27, "ayni": 90, "kisaldi": 11, "komutu_degisen": 41, "sinira_ulasan": 1},
+      "B": {"n": 128, "adim_toplam": 42578, "adim": 332.640625, "uzadi": 1, "ayni": 118, "kisaldi": 9, "komutu_degisen": 12, "sinira_ulasan": 1},
+      "AB": {"n": 128, "adim_toplam": 46059, "adim": 359.8359375, "uzadi": 22, "ayni": 89, "kisaldi": 17, "komutu_degisen": 42, "sinira_ulasan": 2},
+      "yon": {"n": 128, "adim_toplam": 46637, "adim": 364.3515625, "uzadi": 26, "ayni": 90, "kisaldi": 12, "komutu_degisen": 41, "sinira_ulasan": 1}
+    },
+    "yeni_256": {
+      "ozgun": {
+        "n": 256,
+        "adim_toplam": 102936,
+        "adim": 402.09375,
+        "uzadi": 0,
+        "ayni": 256,
+        "kisaldi": 0,
+        "komutu_degisen": 0,
+        "sinira_ulasan": 0,
+        "odul": 14.7445311,
+        "dogru": 38459,
+        "hareket": 51400,
+        "yon_yuzde": 74.8229572,
+        "fark": 0.0,
+        "artis_yuzde": 0.0,
+        "grup_farklari": [0.0, 0.0, 0.0, 0.0],
+        "aralik_95": [0.0, 0.0]
+      },
+      "A": {
+        "n": 256,
+        "adim_toplam": 113546,
+        "adim": 443.5390625,
+        "uzadi": 64,
+        "ayni": 161,
+        "kisaldi": 31,
+        "komutu_degisen": 102,
+        "sinira_ulasan": 4,
+        "odul": 15.80312486,
+        "dogru": 46422,
+        "hareket": 54580,
+        "yon_yuzde": 85.05313302,
+        "fark": 41.4453125,
+        "artis_yuzde": 10.30737546,
+        "grup_farklari": [17.796875, 53.734375, 54.609375, 39.640625],
+        "aralik_95": [9.42167969, 76.45332031]
+      },
+      "AB": {
+        "n": 256,
+        "adim_toplam": 117296,
+        "adim": 458.1875,
+        "uzadi": 100,
+        "ayni": 111,
+        "kisaldi": 45,
+        "komutu_degisen": 153,
+        "sinira_ulasan": 0,
+        "odul": 16.09999973,
+        "dogru": 47991,
+        "hareket": 56274,
+        "yon_yuzde": 85.2809468,
+        "fark": 56.09375,
+        "artis_yuzde": 13.95041579,
+        "grup_farklari": [17.9375, 80.734375, 52.28125, 73.421875],
+        "aralik_95": [14.94042969, 96.68369141]
+      },
+      "yon": {
+        "n": 256,
+        "adim_toplam": 116060,
+        "adim": 453.359375,
+        "uzadi": 72,
+        "ayni": 150,
+        "kisaldi": 34,
+        "komutu_degisen": 113,
+        "sinira_ulasan": 4,
+        "odul": 15.92031233,
+        "dogru": 47408,
+        "hareket": 55496,
+        "yon_yuzde": 85.42597665,
+        "fark": 51.265625,
+        "artis_yuzde": 12.7496697,
+        "grup_farklari": [15.390625, 72.984375, 77.71875, 38.96875],
+        "aralik_95": [18.73789062, 85.92626953]
+      }
+    },
+    "yeni_kip_sayilari": {"duz": 122, "yatay": 134}
+  }
+}
