@@ -1696,6 +1696,16 @@ Mustafa Akbaş’ın önerisiyle, bireysel kararlar yeterince sınandığında a
 
 Bir sonraki ajan yeni bir oturumda şu soruyu yanıtlayabilmeli. **Dibekgoz bugün ne yapabiliyor, hangi ihtiyaç karşısında zorlanıyor ve sıradaki küçük deneme bu konuda bize ne öğretecek?**
 
+## Ortak çalışma kitabı · Bölüm 1 tamamlandı
+
+**Dibekgöz, [Qwen-H3-Memory](https://github.com/ceceli33/Qwen-H3-Memory-) ve [AVUL](https://github.com/ceceli33/Dibekgoz_0.1_-AVUL-) aynı araştırmanın üç parçası.** Dibekgöz’de öğrencinin hangi ihtiyacını karşılayamadığına bakıyoruz. QHM’de küçük sinir gruplarının ne zaman yardım isteyeceğini ve eski bilgiyi ne zaman kullanacağını araştırıyoruz. AVUL’da bu kararların davranışı değiştirip değiştirmediğini ölçüyoruz.
+
+İlk bölümde QHM’nin iki grubu, ne soracaklarını ve hangi bilgiyi göndereceklerini birlikte öğrendi. Sabit ilişkide doğruluk %75,01’den %79,08’e çıktı. Ayrı bir deneyde, üç beceriye dönüşün ilk 64 turunda iki yedek bağlantı ile %99,21, yedeksiz %82,84 doğruluk ölçüldü.
+
+[AVUL T40 sınamasında](https://github.com/ceceli33/Dibekgoz_0.1_-AVUL-/blob/effcac465f4471be2ae4c99c35ffe1689d971c8d/deneyler/5A/SONUC.md) T28’in geçici kopyalarına beş girişli QHM nöronunu ekledik. Karma görevde aynı sekiz öğrencinin tamamı iki ayrı dünya kümesinde de daha sık su buldu. Ortalama artış 3,75 ve 3,70 yüzde puandı. Oylamasız yardımcı benzer sonuç verdi. Bu bulgu AVUL’un iki kaynaklı ortamına ait. Dibekgöz’ün kendi öğrencisine yeni ağırlık aktarılmadı.
+
+[Çalışma kitabı · Bölüm 1](https://github.com/ceceli33/Qwen-H3-Memory-/blob/ee27e6b202656534ce92cb0937e4c4335ab0528e/BOLUM_1.md) · [01–110 sabit arşivi](https://github.com/ceceli33/Qwen-H3-Memory-/tree/53fcd47f9bee5c6f096d0bea3c8cfd983c3e594b/arastirma) · [AVUL pilotunun ölçümleri](https://github.com/ceceli33/Qwen-H3-Memory-/blob/53fcd47f9bee5c6f096d0bea3c8cfd983c3e594b/arastirma/dusuk-maliyet-101-110/QHM_110_SONUC.md)
+
 ## Lisans
 
 Telif hakkı © 2026 Mustafa Akbaş · [AkbasCore Araştırma Yazılımı Lisansı — Dibekgoz](LICENSE.md)
