@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Bu araştırma yazılımını kullanırken yararlandığınız depoyu ve sürümünü belirtin."
+type: software
+title: "Dibekgöz v1.0.0 · Bölüm 1 — İhtiyaç, davranış ve hareket devreleri"
+version: "1.0.0"
+authors:
+  - family-names: "Akbaş"
+    given-names: "Mustafa"
+repository-code: "https://github.com/ceceli33/Dibekgoz"
+url: "https://github.com/ceceli33/Qwen-H3-Memory-/blob/ee27e6b202656534ce92cb0937e4c4335ab0528e/BOLUM_1.md"
+license-url: "https://github.com/ceceli33/Dibekgoz/blob/74ff209add0f13e34b4d9309d513c429daf6c45b/LICENSE.md"
+abstract: "Öğrencinin değişen hareket komutlarına geçmiş deneyiminden devre kurarak uyum sağlamasını araştırır. 006B Ders 4L REV1.1 kapsamında eşli yaşam karşılaştırmaları, uzun akış sınaması ve toplu veriler için doğrulama kodları bulunur. Ortak çalışmanın diğer parçaları Qwen-H3-Memory ve AVUL. Özgün yazılım için AkbasCore Araştırma Yazılımı Lisansı geçerlidir."
+keywords:
+  - "Dibekgöz"
+  - "Qwen-H3-Memory"
+  - "AVUL"
+  - "adaptive agents"
+  - "reinforcement learning"
+  - "sensorimotor adaptation"
+references:
+  - type: software
+    title: "Qwen-H3-Memory v1.0.0 · Bölüm 1 — Düşük maliyetli öğrenme ve bellek (01–110)"
+    authors:
+      - family-names: "Akbaş"
+        given-names: "Mustafa"
+    version: "1.0.0"
+    repository-code: "https://github.com/ceceli33/Qwen-H3-Memory-"
+  - type: software
+    title: "AVUL v1.0.0 · Bölüm 1 — Bağlantı öğrenimi ve 5A deneyleri (T00–T40)"
+    authors:
+      - family-names: "Akbaş"
+        given-names: "Mustafa"
+    version: "1.0.0"
+    repository-code: "https://github.com/ceceli33/Dibekgoz_0.1_-AVUL-"
