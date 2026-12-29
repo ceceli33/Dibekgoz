@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+yerel/
+**/sonuc/*/ag.npz
+**/sonuc/*/W.npz
+**/kayit/[0-9][0-9].npz
+*.pyc
+.env*
+ilk/
+tekrar/
+calisma/

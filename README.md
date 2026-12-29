@@ -1,4 +1,28 @@
-# Dibekgoz
+# Dibekgoz · AVUL 0.001
+
+**Geliştirme aşamasında** · 01B REV10 · 30 Aralık 2026
+
+| Geliştirici | YZ adı | Geliştirilen model | Mimari |
+|---|---|---|---|
+| AkbasCore AI | Dibekgoz | AVUL 0.001 | [Ba-larca (Bağlarca) 0.001](https://github.com/ceceli33/Ba-larca) |
+
+**Bir şekil farklı çizildiğinde öğrenci önceki ilişkiyi hatırlayabilir mi?** Bu sürüm bunu renkli kartlarla sınar. Her yeni gözlem 28 baytlık bir Bağlarca paketidir. Öğrenci bir bölümde hangi eşleşmeleri saklayacağına karar verir. Sonraki bölümler aynı belleği günceller.
+
+**[Colab'da çalıştır](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.001/AVUL_0001.ipynb)** · [Bilgisayarda sıfırdan kur](avul/0.001/) · [3B örneği incele](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · [Akademik sonuçlar](https://github.com/ceceli33/Ba-larca/blob/main/surumler/0.001/AKADEMIK.md)
+
+İlk kez çalıştırıyorsanız Colab'da **Tam deney** seçiliyken kod hücresini başlatın. CPU yeterli. Açık girdiler ve eğitim kodu bu depoda. Özel depolama bağlantısı gerekmez. Ağırlıklar kendi ortamınızda yeniden üretilir.
+
+**Sonuç** · 12 öğrenci başlangıcıyla iki sınavın her birinde 6 ölçüt grubundan 6'sı ve 5 araştırma sorusundan 4'ü geçti. Ortak belleğin dört bölümden sonraki isabeti %80,88 ve %80,06 oldu. Aynı dizi içinde gerçek değişim ile geçici hatayı ayırma sorunu açık kaldı. [Sınav](avul/0.001/b10/son/3_karar.json) · [Teyit](avul/0.001/b10/son/4_karar.json)
+
+**[0.002 için tek hedef](avul/HEDEF.md)** · Farklı bir kart göründüğünde, en çok iki ek gözlemle kalıcı değişimi anlık algı hatasından ayırmak. Bu hedef doğrulanana kadar geçerli sürüm 0.001.
+
+---
+
+## Önceki Dibekgoz çalışmaları
+
+Aşağıdaki günlük eski deneylerin kendi kurulumlarını ve sonuçlarını korur. AVUL 0.001 için yalnız [sürüm klasörünü](avul/0.001/) kullanın.
+
+<!-- ARSIV -->
 
 ## Temel gelişim ilkesi · İhtiyaç doğdukça mimari gelişir
 
