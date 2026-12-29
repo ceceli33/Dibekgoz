@@ -1,4 +1,28 @@
-# Dibekgoz · AVUL 0.001
+# Dibekgoz · AVUL 0.002
+
+**Geliştirme aşamasında** · 30 Aralık 2026
+
+| Geliştirici | YZ adı | Model | Mimari |
+|---|---|---|---|
+| AkbasCore AI | Dibekgoz | AVUL 0.002 | [Ba-larca (Bağlarca) 0.001](https://github.com/ceceli33/Ba-larca) |
+
+**Kareden sonra görünen üçgen gerçekten orada mıydı?** AVUL 0.002 en fazla iki ek görüntüden sonra hangi kartın devam edeceğini tahmin ediyor. Her duyum 28 bayt. Öğrenci, son sekiz gözlemin birbirini nasıl desteklediğini ve bir sonraki görüntüye ne kadar katkı sunduğunu öğreniyor.
+
+**[Colab'da çalıştır](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.002/AVUL_0002.ipynb)** · [Yöntem ve tekrarlanabilir deney](avul/0.002/) · [Deney planı](avul/0.002/kit/PLAN.md) · [Bağımsız sayım](avul/0.002/kayit/sayim.txt)
+
+| 15.360 ikiz deney | [Sınav 1](avul/0.002/kayit/rapor/3.json) | [Sınav 2](avul/0.002/kayit/rapor/4.json) |
+|---|---:|---:|
+| Gerçek değişimi tanıma | %95,40 | %95,16 |
+| Geçici algı hatasını reddetme | %95,05 | %94,78 |
+| İki kolun son görüntüsü aynıyken dengeli doğruluk | %78,38 | %77,86 |
+
+İlk iki satırın her biri için önceden konulan eşik %80'di. Son görüntüyü kopyalamak ve eski ağ da bu eşiği geçti. Özellikle son görüntü aynı kaldığında fark ortaya çıktı. Bu alt grupta kopyalama %50, eski ağ %72,04 ve %71,45 aldı. İki ek görüntü de aynıysa ayırt edici kanıt kalmadı ve üç yöntem de %50 aldı.
+
+Yeni zaman bileşeninin 5.696 baytlık parametreleri, 0.001'in korunan görme ağıyla birlikte çalışıyor. Önceki altı ölçüt ayrı bir tam tekrarda korundu. Bu kayıt kontrollü şekil deneyini kapsıyor. [Ayrıntılı sonuçlar ve kapsam](avul/0.002/) · [Tamamlanan hedef](avul/HEDEF.md)
+
+---
+
+## Önceki sürüm · AVUL 0.001
 
 **Geliştirme aşamasında** · 01B REV10 · 30 Aralık 2026
 
@@ -14,7 +38,7 @@
 
 **Sonuç** · 12 öğrenci başlangıcıyla iki sınavın her birinde 6 ölçüt grubundan 6'sı ve 5 araştırma sorusundan 4'ü geçti. Ortak belleğin dört bölümden sonraki isabeti %80,88 ve %80,06 oldu. Aynı dizi içinde gerçek değişim ile geçici hatayı ayırma sorunu açık kaldı. [Sınav](avul/0.001/b10/son/3_karar.json) · [Teyit](avul/0.001/b10/son/4_karar.json)
 
-**[0.002 için tek hedef](avul/HEDEF.md)** · Farklı bir kart göründüğünde, en çok iki ek gözlemle kalıcı değişimi anlık algı hatasından ayırmak. Bu hedef doğrulanana kadar geçerli sürüm 0.001.
+**[0.002 için tek hedef](avul/HEDEF.md)** · Farklı bir kart göründüğünde, en çok iki ek gözlemle kalıcı değişimi anlık algı hatasından ayırmak. Bu sürümde açık kalan hedefin [0.002 sonuçları](avul/0.002/) ayrı kaydedildi.
 
 ---
 

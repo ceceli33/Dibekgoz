@@ -1,6 +1,8 @@
 # Dibekgoz · AVUL 0.002 için tek hedef
 
-**Durum · Beklemede.** Geçerli sürüm [AVUL 0.001](0.001/). Burada önerilen değerlendirme henüz çalıştırılmadı.
+**Durum · Tamamlandı.** [AVUL 0.002 sonuçları](0.002/). [0.001](0.001/) dizini korundu. İlk hedef metni aşağıdadır. Sonradan onaylanan iki ayrı %80 başarı eşiği, iki ek gözlem sınırı ve eski ölçütlerin korunması [uygulanan plana](0.002/kit/PLAN.md) kaydedildi. Her iki havuzda da birincil koşullar sağlandı. Son görüntülerin birebir aynı olduğu alt grupta başarı %78,38 ve %77,86 oldu.
+
+## Sınavdan önce belirlenen hedef
 
 **Aynı geçmişi gören öğrenci, farklı bir kart belirdiğinde en fazla iki yeni gözlemle kalıcı değişimi tek seferlik algı hatasından ayırt edebilsin.**
 

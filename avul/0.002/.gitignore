@@ -1,0 +1,9 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.npz
+*.npy
+tekrar/
+deney/
+temel/
+.env*

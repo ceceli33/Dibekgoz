@@ -1,0 +1,50 @@
+{
+ "agirlik/*/*.npz": {
+  "adet": 36,
+  "sirali_icerik_sha256": "23555f003e5fbd0a06c59f2220126756d6a73e3b5aeac99adac28b133fbe4e76"
+ },
+ "sayilar/*/*/*.npy": {
+  "adet": 144,
+  "sirali_icerik_sha256": "8b7144797166ea6fdd1cd5d77333dfc725d46efecc508f85c091ebc748c8c4c6"
+ },
+ "rapor/*.json": {
+  "adet": 4,
+  "sirali_icerik_sha256": "3ea4720141954e4b163548663d17c0a07aeb2b0505329870cd01baacb9168469"
+ },
+ "kilit.json": {
+  "adet": 1,
+  "sirali_icerik_sha256": "04d837725e1c33eea982eb6580416c10e7b0a1c905ec196f3446268de2b026bc"
+ },
+ "egitim/*/*.json": {
+  "adet": 36,
+  "sirali_icerik_sha256": "4a79d08e8d2080aba5c2e7cd88bb313e16d42792983719e00d91be9ed114f51a"
+ },
+ "3_karar.json": {
+  "sha256": "d95bc949e1e736b93e629af01d34c924cf4af26a8c571bdf546947cd4c9925e0",
+  "onceki_olcutler": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "4_karar.json": {
+  "sha256": "bbf3ad469397e07f1c1838a8cc179f9a33d852f3a46f22e49d197684694a7257",
+  "onceki_olcutler": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "ortam": {
+  "Python": "3.12.16",
+  "numpy": "2.3.5",
+  "donanim": "CPU"
+ },
+ "aciklama": "İki koşunun aynı göreli yoldaki dosyaları tek tek eşleşti. Gruplarda dosyalar göreli yola göre sıralandı ve içerikler art arda özetlendi. Ölçümdeki dosya sayıları öğrenci sayısı değildir."
+}
