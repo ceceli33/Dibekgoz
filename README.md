@@ -1,4 +1,25 @@
-# Dibekgoz · AVUL 0.004 REV2
+# Dibekgoz · AVUL 0.005 REV10
+
+**AkbasCore AI · [Ba-larca (Bağlarca)](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · 30 Aralık 2026**
+
+**Aynı soruya farklı geçmişlerde farklı yanıt verebilir mi?** AVUL 0.005 üç girdili ilişkileri örneklerden çıkarmayı, yanıltıcı bir gözlemi düzeltmeyi ve araya 32 görev girdikten sonra ilgili bağlamı hatırlamayı sınar. REV10 her ağın eğitim sırasında hangi ek bağlantıları etkin tutacağını kendi gözlemlerinden seçer.
+
+**[Colab’da çalıştır](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.005/AVUL_0005_REV10.ipynb)** · [Soru örneği ve tekrar kodu](avul/0.005/) · [Ölçütler](avul/0.005/PLAN.md) · [20 alan](avul/0.005/ALANLAR.csv) · [11 yöntem](avul/0.005/ANA_SONUCLAR.csv) · [100 adım](avul/0.005/kayit/turlar.json) · [Lisans](LICENSE.md)
+
+| Ölçüm | Tüm koşulları geçen | Yeni on alanda doğru |
+|---|---:|---:|
+| **REV10 ana sınavı A ve B** | **84/84** | **401.453 / 430.080** |
+| Ek C ve D | 84/84 | 402.530 / 430.080 |
+| Sabit ikili, aynı A ve B | 84/84 | 406.005 / 430.080 |
+| REV10, önceki dört havuzdaki sorularda | 83/84 | 796.783 / 860.160 |
+
+**Aşama geçildi.** Ana sınav doğruluğu %93,34. İlk on alanın ayrı kolunda 61.440 kararın tamamı korundu. Bağlarca paketi 28 bayt kaldı. Sabit ikiliye göre etkin diziler %21,85 küçüldü ve 4.552 doğru kaybedildi. Genel üstünlük gösterilmedi. Önceki soruların geriye dönük denetiminde U07'nin onarım oranı barajın altında kaldı.
+
+Tek hücreli defter CPU üzerinde çalışır. Tam deney sentetik görüntüleri, sesleri ve model ağırlıklarını sabit tohumlardan yeniden üretir. Hızlı kontrol yalnız yayımlanmış sayımları denetler. Kişisel depolama alanı veya önceden eğitilmiş ağırlık gerekmez.
+
+---
+
+## Önceki sürüm · AVUL 0.004 REV2
 
 **AkbasCore AI · [Ba-larca (Bağlarca)](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · Geliştirme aşamasında · 30 Aralık 2026**
 
