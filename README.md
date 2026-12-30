@@ -1,4 +1,24 @@
-# Dibekgoz · AVUL 0.003 REV2
+# Dibekgoz · AVUL 0.004 REV2
+
+**AkbasCore AI · [Ba-larca (Bağlarca)](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · Geliştirme aşamasında · 30 Aralık 2026**
+
+**Gördüğü bir ilişkiyi sesli bir soruda kullanabilir mi?** Öğrenci önce görüntü ve ses çiftlerinden ortak bir temsil öğreniyor. İlişki eğitimi sırasında her panoda tek bir duyu kullanılıyor. Sınavda görsel örnekleri izleyip sesli bir soruya, ses örneklerini dinleyip görsel bir soruya karşılık gelen etkinliği tahmin ediyor.
+
+**[Colab’da çalıştır](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.004/AVUL_0004_REV2.ipynb)** · [Gerçek soru çifti ve deney](avul/0.004/) · [10 sınavın sonuçları](avul/0.004/ANA_SONUCLAR.csv) · [60 adım](avul/0.004/kayit/turlar.json) · [Lisans](LICENSE.md)
+
+Colab’da CPU yeterli. Tek kod hücresi sentetik görüntüleri, sesleri ve model ağırlıklarını yeniden üretir. Kişisel depolama bağlantısı ya da özel bir dosya gerekmez.
+
+| Aynı 61.440 kararda ortalama | A havuzu | B havuzu |
+|---|---:|---:|
+| Önceki AVUL 0.004 | %80,87 | %80,86 |
+| **AVUL 0.004 REV2** | **%95,73** | **%95,84** |
+| Sabit güncelleme oranlı kontrol | %95,67 | %96,12 |
+
+REV2 için her havuzda **10/10 alan ve 12/12 öğrenci** bütün koşulları geçti. Sabit güncelleme oranlı ağ da geçti. Öğrenilen bellek kapısının genel bir üstünlüğü gösterilmedi. Bu sonuçlar sentetik miktar ve ilişki sorularıyla sınırlı. Her Bağlarca paketi 28 bayt. Bir görüntü için 85, bir ses için 33 paket kullanılıyor.
+
+---
+
+## Önceki sürüm · AVUL 0.003 REV2
 
 **AkbasCore AI · [Ba-larca (Bağlarca) 0.001](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · Geliştirme aşamasında · 30 Aralık 2026**
 
