@@ -1,4 +1,23 @@
-# Dibekgoz · AVUL 0.002
+# Dibekgoz · AVUL 0.003 REV2
+
+**AkbasCore AI · [Ba-larca (Bağlarca) 0.001](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · Geliştirme aşamasında · 30 Aralık 2026**
+
+**Bir kartı ne zaman daha yakından incelemeli?** Dibekgoz önce kartın 28 baytlık görsel ve nötr ses paketini okur. Öğrendiği karar mekanizması, panoyu daha ayrıntılı incelemenin tahmine katkısını kestirir. Ayrıntılı yolda kartın tamamına 20 bölge eklenir. Bu durumda kart başına veri 588 bayta çıkar.
+
+**[Colab'da çalıştır](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.003/AVUL_0003.ipynb)** · [İki gerçek soru ve yöntem](avul/0.003/) · [30 tur ve sınav kayıtları](avul/0.003/kayit/turlar.json) · [Öğrenci bazında sayım](avul/0.003/kayit/sayim.json) · [Lisans](LICENSE.md)
+
+| Aynı sorular, 12 eğitim başlangıcı | A | B |
+|---|---:|---:|
+| İlk 0.003 adayının miktar puanı | %34,73 | %32,39 |
+| REV2 miktar puanı | **%85,06** | **%84,67** |
+| REV2 sekiz alan ortalaması | **%93,57** | **%93,66** |
+| Ek kontrol · eşit alan ve yeni sorgu çiftleri, iki olası sonuç da şıklarda | %62,53 | %60,09 |
+
+İki ana sınavda da sekiz alanın barajı aşıldı. Öğrenci ek örneği daha seyrek istedi. Bu bölümde son doğruluğu yaklaşık iki puan azaldı. Yeni sayı çiftleri ve eşit alan kontrolü, genellemenin sınırını gösteriyor. Deney yapay görsel görevlerden oluşuyor. [Kapsam, sınırlamalar ve tekrar komutları](avul/0.003/README.md)
+
+---
+
+## Önceki sürüm · AVUL 0.002
 
 **Geliştirme aşamasında** · 30 Aralık 2026
 
