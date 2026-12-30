@@ -1,0 +1,1 @@
+[{"main": {"exact": 878, "groups": [486, 482], "ok": 968}, "pass": true, "scramble": {"exact": 167, "groups": [211, 210], "ok": 421}, "swap": {"exact": 120, "groups": [145, 134], "ok": 279}}, {"main": {"exact": 884, "groups": [483, 486], "ok": 969}, "pass": true, "scramble": {"exact": 242, "groups": [222, 251], "ok": 473}, "swap": {"exact": 102, "groups": [121, 139], "ok": 260}}]
