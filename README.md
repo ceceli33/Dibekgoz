@@ -1,3 +1,24 @@
+# Dibekgoz · AVUL 0.006 REV1
+
+**Mustafa Akbaş · AkbasCore AI · 30 Aralık 2026 · Araştırma sürüyor**
+
+**İlk cevabına güvenmeyen bir ağ ek görüş isteyebilir mi?** REV10’un ilk yanıtına iki ortak sinir ağı ekledik. Biri hangi soruda ek hesap yapılacağını, diğeri ilk yanıt veya iki ek görüşten hangisinin döneceğini öğreniyor. 100 tur tamamlandı. Bağlarca paket başına 28 bayt kaldı.
+
+[**Colab'da çalıştır**](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.006/AVUL_0006_REV1.ipynb) · [Sabit deney kodu](https://github.com/ceceli33/Dibekgoz/tree/39968b1b0836e4a1f90f417812be8eab94f9be07/avul/0.006) · [Mimari şema ve K07 örneği](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001/AVUL_0006_REV1) · [Plan](avul/0.006/PLAN.md) · [Kontrol sonuçları](avul/0.006/kayit/extra.json) · [Lisans](LICENSE.md)
+
+| A ve B sınavları | Sonuç |
+|---|---:|
+| 20 alanı geçen ağ | Her havuzda **84/84** |
+| Yeni koşullar | **5/5** |
+| Korunan eski karar | 61.440 / 61.440 |
+| Son on alanda doğru | 397.494 / 430.080 (%92,42) |
+| Düzeltilen yanlış / bozulan doğru | 5.906 / 4.146 |
+| Ek hesap istenen son karar | %32,54 |
+
+Aynı sorularda REV10'a göre net 1.760 doğru kazanıldı. Sabit ikili yöntem ise REV1'den 3.662 fazla doğru verdi. Hedefleri karıştırılmış çağrı ağıyla eşit sayıda soru açıldığında REV1'in kesin bir doğruluk üstünlüğü görülmedi. [Yöntem, kontroller ve sınırlar](avul/0.006/).
+
+---
+
 # Dibekgoz · AVUL 0.005 REV10
 
 **AkbasCore AI · [Ba-larca (Bağlarca)](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001) · 30 Aralık 2026**
