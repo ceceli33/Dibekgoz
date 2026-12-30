@@ -1,3 +1,25 @@
+# Dibekgoz · AVUL 0.007 REV2
+
+**Mustafa Akbaş · AkbasCore AI · 30 Aralık 2026 · Araştırma sürüyor**
+
+**Bir ek görüş hakkı varsa ağ kime sorar?** 0.006’da iki görüş de hazırlanıyordu. Şimdi ağ kendi ilk cevabına bakıp gerekirse iki çıkış grubundan birini, sonuçlarını görmeden seçiyor. Görüşü alınca ilk cevabını korumayı da öğreniyor. İkinci bir algı yolu aynı 28 baytlık Bağlarca paketlerini okuyor.
+
+[**Colab'da çalıştır**](https://colab.research.google.com/github/ceceli33/Dibekgoz/blob/main/avul/0.007/AVUL_0007_REV2.ipynb) · [Sabit kaynak ve tekrar](https://github.com/ceceli33/Dibekgoz/tree/2f47739f1ba4b17c62869b84153b10be428ffe28/avul/0.007) · [Bağlarca şeması ve örnek](https://github.com/ceceli33/Ba-larca/tree/main/surumler/0.001/AVUL_0007_REV2) · [Kabul koşulları](avul/0.007/PLAN.md) · [Sonuçlar](avul/0.007/kayit/summary.json) · [Lisans](LICENSE.md)
+
+| İki sınav havuzu | Sonuç |
+|---|---:|
+| 20 alanı geçen öğrenci | Her havuzda 84/84 |
+| 11–20. alanlarda doğru | 410.432 / 430.080 · %95,43 |
+| 0.006 REV1'e göre | +5.466 doğru |
+| Ek uzman görüşü | 264.482 → 132.241 |
+| İlk 10 alanda aynı kalan karar | 61.440 / 61.440 |
+
+**En büyük kazanç nereden geldi?** Aynı açılışlarda sabit ikilinin algısı ve buna bağlı ilk hesabı değişince 9.534 ek doğru geldi. Bu kontrol 417.013 doğruyla ana yöntemi geçti. Tüm sorularda tüm yolları çalıştıran kontrol 423.073 doğru verdi. Görüş sayısındaki %50 düşüşten toplam hız veya enerji tasarrufu sonucu çıkarılamaz.
+
+[Ayrı matematik pilotunda](avul/0.007/MATH.md) ağ üç girdili görevlerden gelen hücreleri dört girdide kullandı. 2.048 soruda 1.937 şık ve 1.841 özgün sayı doğru bulundu. Aynı işlem ailesi kullanıldı. Gerçek BİLSEM sorusu uygulanmadı.
+
+---
+
 # Dibekgoz · AVUL 0.006 REV1
 
 **Mustafa Akbaş · AkbasCore AI · 30 Aralık 2026 · Araştırma sürüyor**
