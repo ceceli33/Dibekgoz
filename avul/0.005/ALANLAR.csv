@@ -1,0 +1,21 @@
+﻿No;Alan;Baraj %;En az /256;AB doğru;AB karar;En düşük doğru;Ağ veya ortak sıra / havuz;Baraj altı
+1;Görsel miktar;90;231;6036;6144;248;00 / A;0
+2;İşitsel miktar;90;231;5969;6144;242;04 / B;0
+3;Görüntüden görüntüye;90;231;5963;6144;241;03 / A;0
+4;Sesten sese;90;231;5785;6144;235;00 / A;0
+5;Görüntüden sese;80;205;5810;6144;231;03 / A;0
+6;Sesten görüntüye;80;205;5924;6144;239;06 / B;0
+7;Eğitimde saklı çiftler;85;218;5840;6144;237;02 / A;0
+8;Tek örnekten aktarım;80;205;5822;6144;230;09 / A;0
+9;Kural değişimi;85;218;5843;6144;235;02 / B;0
+10;Yanıltıcı ilk örnek;80;205;5859;6144;233;02 / B;0
+11;Üç girdiyi değerlendirme;90;231;42207;43008;247;E05 / A;0
+12;İki farklı işlemi birleştirme;85;218;41483;43008;237;U03 / A;0
+13;Görülmemiş bileşim, 5 örnek;80;205;40725;43008;233;U01 / B;0
+14;Görülmemiş bileşim, 3 örnek;80;205;39905;43008;227;K07 / B;0
+15;Yeni bileşim, görüntüden sese;80;205;39650;43008;224;T02 / A;0
+16;Yeni bileşim, sesten görüntüye;80;205;39913;43008;219;K07 / B;0
+17;İki bağlamı ayrı tutma;85;218;39991;43008;225;V08 / B;0
+18;En az 32 ara görev sonrası;80;205;39813;43008;225;N03 / A;0
+19;Yanıltıcı örnek sonrası son doğruluk;80;205;38985;43008;209;V08 / B;0
+20;Birleşik sınav;75;192;38781;43008;214;U05 / A;0

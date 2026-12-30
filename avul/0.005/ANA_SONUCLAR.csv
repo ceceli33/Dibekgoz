@@ -1,0 +1,12 @@
+﻿Kod;Yöntem;AB geçen;CD geçen;Dört havuzu geçen;AB doğru;CD doğru;Etkin blok;Etkin bayt
+main;REV10 seçimi;84;84;84;401453;402530;202;203340
+pair;REV9 ikili;84;84;84;406005;406748;255;260180
+rev9;REV9 seçimi;84;84;84;405679;406544;386;390236
+base;Donmuş başlangıç;76;76;76;394692;395531;87;92412
+readpair;İkili, yeni okuma;84;84;84;400403;401476;255;260180
+oldread;REV10 seçimi, eski okuma;84;84;84;406169;406932;202;203340
+noalt;Seçimden 8 çıkarıldı;83;83;83;401335;402403;179;184204
+random;Seçimde 8 yerine 9;84;84;84;401365;402442;202;203340
+focus;İkili + odaklı 8;84;84;84;399735;400955;339;330068
+uniform;İkili + rastgele 9;84;84;84;399892;401000;339;330068
+allnew;Tüm yeni yollar + 8;84;84;84;398876;399996;501;492180

@@ -1,0 +1,1164 @@
+[
+ {
+  "tur": 1,
+  "islem": "REV9 dosyaları ve REV10 eğitim planı",
+  "sha256": "38766ee5cad27e1a2e3dcb2908a26ab26d2f10e27e5cbc7f6f59a57135b286ce",
+  "onceki": null,
+  "ozet": {}
+ },
+ {
+  "tur": 2,
+  "islem": "84 ağın tüm donmuş blokları",
+  "sha256": "ca73600145a00f6e03f49b8866ea9c673e1854adf16de59a1ff64b08b8367078",
+  "onceki": "38766ee5cad27e1a2e3dcb2908a26ab26d2f10e27e5cbc7f6f59a57135b286ce",
+  "ozet": {
+   "adet": 630
+  }
+ },
+ {
+  "tur": 3,
+  "islem": "Yalnızca 0 numaralı eğitim bankası",
+  "sha256": "c449af685ab3a5587bdff8d60640851edc0860f640f379f73bd75ab165cf5256",
+  "onceki": "ca73600145a00f6e03f49b8866ea9c673e1854adf16de59a1ff64b08b8367078",
+  "ozet": {
+   "ozet": "e3bf52728f674cde70931f1c67f85304ed08e7780fe7b31b6750225b26d2319f"
+  }
+ },
+ {
+  "tur": 4,
+  "islem": "Saklı işlemler ve yirmi baraj",
+  "sha256": "f795ee1c0ee7341c1d9f42c14fd41c5a2b92d8be7c77037b2811d27a501ce759",
+  "onceki": "c449af685ab3a5587bdff8d60640851edc0860f640f379f73bd75ab165cf5256",
+  "ozet": {
+   "baraj": [
+    90,
+    90,
+    90,
+    90,
+    80,
+    80,
+    85,
+    80,
+    85,
+    80,
+    90,
+    85,
+    80,
+    80,
+    80,
+    80,
+    85,
+    80,
+    80,
+    75
+   ]
+  }
+ },
+ {
+  "tur": 5,
+  "islem": "Eski kararların referansı",
+  "sha256": "8c14e305a448405026db39974403ddfbfe708818d68002d972a6d0e446532f24",
+  "onceki": "f795ee1c0ee7341c1d9f42c14fd41c5a2b92d8be7c77037b2811d27a501ce759",
+  "ozet": {}
+ },
+ {
+  "tur": 6,
+  "islem": "Bağımsız eğitim ve maske tohumları",
+  "sha256": "c45265e9fdd50c3ff65cbdc0e1e3a25f045c102bd11a05374b31473f2055b9e1",
+  "onceki": "8c14e305a448405026db39974403ddfbfe708818d68002d972a6d0e446532f24",
+  "ozet": {
+   "ozet": "3e45dfae449f7207acb8d205a885d49de44dfa0e32504c24472b691f6826899b"
+  }
+ },
+ {
+  "tur": 7,
+  "islem": "Öğrenme ve uyutma V00, V01",
+  "sha256": "7a32498ed69f293cef11f6bcac84d17b29f24d00037d94bf8958d7e25f1ef936",
+  "onceki": "c45265e9fdd50c3ff65cbdc0e1e3a25f045c102bd11a05374b31473f2055b9e1",
+  "ozet": {}
+ },
+ {
+  "tur": 8,
+  "islem": "Öğrenme ve uyutma V02, V03",
+  "sha256": "48e64c261b237fc5549e0adbc14bdb428403b0a19a23c102e20945019d9f9eb5",
+  "onceki": "7a32498ed69f293cef11f6bcac84d17b29f24d00037d94bf8958d7e25f1ef936",
+  "ozet": {}
+ },
+ {
+  "tur": 9,
+  "islem": "Öğrenme ve uyutma V04, V05",
+  "sha256": "272d90839f33633c1129e25a2b81907a8db55fbce1ebe305a0abb0bf80d53e1e",
+  "onceki": "48e64c261b237fc5549e0adbc14bdb428403b0a19a23c102e20945019d9f9eb5",
+  "ozet": {}
+ },
+ {
+  "tur": 10,
+  "islem": "Öğrenme ve uyutma V06, V07",
+  "sha256": "f6610b583008c09502879bd980642bb62c58c2c4bf1ffc314f233690596b6172",
+  "onceki": "272d90839f33633c1129e25a2b81907a8db55fbce1ebe305a0abb0bf80d53e1e",
+  "ozet": {}
+ },
+ {
+  "tur": 11,
+  "islem": "Öğrenme ve uyutma V08, V09",
+  "sha256": "a44238e314e941fd75149b2e76e8dcd971a097b3cd4f655349ecd8dc9c42fd9a",
+  "onceki": "f6610b583008c09502879bd980642bb62c58c2c4bf1ffc314f233690596b6172",
+  "ozet": {}
+ },
+ {
+  "tur": 12,
+  "islem": "Öğrenme ve uyutma V10, V11",
+  "sha256": "68ab46ce7abb0053f1eab9a29d53ccb05bc773c6e578d2e39a38bd965b7b0571",
+  "onceki": "a44238e314e941fd75149b2e76e8dcd971a097b3cd4f655349ecd8dc9c42fd9a",
+  "ozet": {}
+ },
+ {
+  "tur": 13,
+  "islem": "Öğrenme ve uyutma U00, U01",
+  "sha256": "62f951bb5929020470f83b75fcbb5dff13e873c012240772ed0dfbb3fe60ea21",
+  "onceki": "68ab46ce7abb0053f1eab9a29d53ccb05bc773c6e578d2e39a38bd965b7b0571",
+  "ozet": {}
+ },
+ {
+  "tur": 14,
+  "islem": "Öğrenme ve uyutma U02, U03",
+  "sha256": "76be7e4d105fc529762a2c543beb355db1907827bc9a9b0ee99b0e2d9f814bad",
+  "onceki": "62f951bb5929020470f83b75fcbb5dff13e873c012240772ed0dfbb3fe60ea21",
+  "ozet": {}
+ },
+ {
+  "tur": 15,
+  "islem": "Öğrenme ve uyutma U04, U05",
+  "sha256": "01fbf58c3097c0db9df6557a9938ca01d2d2332864229eb2a0d48192a60cb822",
+  "onceki": "76be7e4d105fc529762a2c543beb355db1907827bc9a9b0ee99b0e2d9f814bad",
+  "ozet": {}
+ },
+ {
+  "tur": 16,
+  "islem": "Öğrenme ve uyutma U06, U07",
+  "sha256": "0c3fc052687081889c2eedf208987d086fa399b91a76c8c4ace435347b71663b",
+  "onceki": "01fbf58c3097c0db9df6557a9938ca01d2d2332864229eb2a0d48192a60cb822",
+  "ozet": {}
+ },
+ {
+  "tur": 17,
+  "islem": "Öğrenme ve uyutma U08, U09",
+  "sha256": "140d178176aea7d659a8b21e7149460774748d7e1e0685fa0a28caa41b38b4a8",
+  "onceki": "0c3fc052687081889c2eedf208987d086fa399b91a76c8c4ace435347b71663b",
+  "ozet": {}
+ },
+ {
+  "tur": 18,
+  "islem": "Öğrenme ve uyutma U10, U11",
+  "sha256": "a0c614dc10e66d56011293b19e6a79086c712bbd2e8961f2b9132b310cf5e7b1",
+  "onceki": "140d178176aea7d659a8b21e7149460774748d7e1e0685fa0a28caa41b38b4a8",
+  "ozet": {}
+ },
+ {
+  "tur": 19,
+  "islem": "Öğrenme ve uyutma T00, T01",
+  "sha256": "3454c4828ddf0bab68fceb219e854c43d08ba03eec37407bc6bba9b251eedb58",
+  "onceki": "a0c614dc10e66d56011293b19e6a79086c712bbd2e8961f2b9132b310cf5e7b1",
+  "ozet": {}
+ },
+ {
+  "tur": 20,
+  "islem": "Öğrenme ve uyutma T02, T03",
+  "sha256": "4628ec4f43a35f210eca6f04b88fd3a06263df0cea3e0090736fb46c1d314c8d",
+  "onceki": "3454c4828ddf0bab68fceb219e854c43d08ba03eec37407bc6bba9b251eedb58",
+  "ozet": {}
+ },
+ {
+  "tur": 21,
+  "islem": "Öğrenme ve uyutma T04, T05",
+  "sha256": "bcef399ab115a4a5d321fd021529696db9d343d865dcffb72a99bab6b96ee857",
+  "onceki": "4628ec4f43a35f210eca6f04b88fd3a06263df0cea3e0090736fb46c1d314c8d",
+  "ozet": {}
+ },
+ {
+  "tur": 22,
+  "islem": "Öğrenme ve uyutma T06, T07",
+  "sha256": "43c7618285afbf67701da05b87189ddb7af213c14000345fbaeb9e1e60e3a9c5",
+  "onceki": "bcef399ab115a4a5d321fd021529696db9d343d865dcffb72a99bab6b96ee857",
+  "ozet": {}
+ },
+ {
+  "tur": 23,
+  "islem": "Öğrenme ve uyutma T08, T09",
+  "sha256": "c765eec3e99da757856675294a9f1b8d81477655357c290a2f442a5bb86745c4",
+  "onceki": "43c7618285afbf67701da05b87189ddb7af213c14000345fbaeb9e1e60e3a9c5",
+  "ozet": {}
+ },
+ {
+  "tur": 24,
+  "islem": "Öğrenme ve uyutma T10, T11",
+  "sha256": "48caf41644097d29ecb8ba3728613575468599fba61256df211ba7d1082a3c97",
+  "onceki": "c765eec3e99da757856675294a9f1b8d81477655357c290a2f442a5bb86745c4",
+  "ozet": {}
+ },
+ {
+  "tur": 25,
+  "islem": "Öğrenme ve uyutma N00, N01",
+  "sha256": "287e59127ca57d558021d91fa915a6dcdb726d1ed17b5f46f8678f2762279bde",
+  "onceki": "48caf41644097d29ecb8ba3728613575468599fba61256df211ba7d1082a3c97",
+  "ozet": {}
+ },
+ {
+  "tur": 26,
+  "islem": "Öğrenme ve uyutma N02, N03",
+  "sha256": "531c90a7deaea3d895a5d26a5601b377ef3d9484fb8b23561d9f16bdd8edd3a2",
+  "onceki": "287e59127ca57d558021d91fa915a6dcdb726d1ed17b5f46f8678f2762279bde",
+  "ozet": {}
+ },
+ {
+  "tur": 27,
+  "islem": "Öğrenme ve uyutma N04, N05",
+  "sha256": "97c9ac2caa6ac3092604758c1182650cac5b8f9c64b6f2bc1eec531e614681d4",
+  "onceki": "531c90a7deaea3d895a5d26a5601b377ef3d9484fb8b23561d9f16bdd8edd3a2",
+  "ozet": {}
+ },
+ {
+  "tur": 28,
+  "islem": "Öğrenme ve uyutma N06, N07",
+  "sha256": "5bd50672e5324a4a3dfddaba38cb60d12f9112f9a1afa3c17930337a8ba7a159",
+  "onceki": "97c9ac2caa6ac3092604758c1182650cac5b8f9c64b6f2bc1eec531e614681d4",
+  "ozet": {}
+ },
+ {
+  "tur": 29,
+  "islem": "Öğrenme ve uyutma N08, N09",
+  "sha256": "b11de208f4fae84685c01098de6167f20687e4e7fb3892d05c6bd56cc0982ecc",
+  "onceki": "5bd50672e5324a4a3dfddaba38cb60d12f9112f9a1afa3c17930337a8ba7a159",
+  "ozet": {}
+ },
+ {
+  "tur": 30,
+  "islem": "Öğrenme ve uyutma N10, N11",
+  "sha256": "e4504b2a557ceb53818e760a4a5a715c4641b352c48dcb1bb7881700a0895626",
+  "onceki": "b11de208f4fae84685c01098de6167f20687e4e7fb3892d05c6bd56cc0982ecc",
+  "ozet": {}
+ },
+ {
+  "tur": 31,
+  "islem": "Öğrenme ve uyutma E00, E01",
+  "sha256": "126c26fdf9a46047baee1a726f6c3b1bb91d80e9f92169797fc38bc30033c7e7",
+  "onceki": "e4504b2a557ceb53818e760a4a5a715c4641b352c48dcb1bb7881700a0895626",
+  "ozet": {}
+ },
+ {
+  "tur": 32,
+  "islem": "Öğrenme ve uyutma E02, E03",
+  "sha256": "ab3ada1b68e0f36b82647bc444ef0a624d625ba165280793921dfc95335f8c27",
+  "onceki": "126c26fdf9a46047baee1a726f6c3b1bb91d80e9f92169797fc38bc30033c7e7",
+  "ozet": {}
+ },
+ {
+  "tur": 33,
+  "islem": "Öğrenme ve uyutma E04, E05",
+  "sha256": "96d29d2210af1280b7c0509f892279af3ab884b55647f6ffb13cf3d951302bff",
+  "onceki": "ab3ada1b68e0f36b82647bc444ef0a624d625ba165280793921dfc95335f8c27",
+  "ozet": {}
+ },
+ {
+  "tur": 34,
+  "islem": "Öğrenme ve uyutma E06, E07",
+  "sha256": "ea38d3a1a557d477eb50ee61bb5666cb4aa6c180ef330d1423842a120962089f",
+  "onceki": "96d29d2210af1280b7c0509f892279af3ab884b55647f6ffb13cf3d951302bff",
+  "ozet": {}
+ },
+ {
+  "tur": 35,
+  "islem": "Öğrenme ve uyutma E08, E09",
+  "sha256": "225e904817cba99d84eef558651873371b491cb3652d26bd639815357a76aec7",
+  "onceki": "ea38d3a1a557d477eb50ee61bb5666cb4aa6c180ef330d1423842a120962089f",
+  "ozet": {}
+ },
+ {
+  "tur": 36,
+  "islem": "Öğrenme ve uyutma E10, E11",
+  "sha256": "69f9f582319fcc677923e8cbc0b7465cc5877ecbc42e5cc49fab3ab156d35a58",
+  "onceki": "225e904817cba99d84eef558651873371b491cb3652d26bd639815357a76aec7",
+  "ozet": {}
+ },
+ {
+  "tur": 37,
+  "islem": "Öğrenme ve uyutma F00, F01",
+  "sha256": "1310e6229cfd829cf1a4b743b905b5b0bb85d73965cecf5f06e1f4907d93e163",
+  "onceki": "69f9f582319fcc677923e8cbc0b7465cc5877ecbc42e5cc49fab3ab156d35a58",
+  "ozet": {}
+ },
+ {
+  "tur": 38,
+  "islem": "Öğrenme ve uyutma F02, F03",
+  "sha256": "d893afe5f314abd2f79774eb0cd8ce185a4845d43671d875b01babed3a8efe3b",
+  "onceki": "1310e6229cfd829cf1a4b743b905b5b0bb85d73965cecf5f06e1f4907d93e163",
+  "ozet": {}
+ },
+ {
+  "tur": 39,
+  "islem": "Öğrenme ve uyutma F04, F05",
+  "sha256": "986bb8dfee1fd4b20a2a5122614c8cc0741dfd0852033d1f86316c2a7f261c0d",
+  "onceki": "d893afe5f314abd2f79774eb0cd8ce185a4845d43671d875b01babed3a8efe3b",
+  "ozet": {}
+ },
+ {
+  "tur": 40,
+  "islem": "Öğrenme ve uyutma F06, F07",
+  "sha256": "168ac43d5ab3d7a6ec7ace65d6672693db14f34ab4b238c29aa07584d49feb0e",
+  "onceki": "986bb8dfee1fd4b20a2a5122614c8cc0741dfd0852033d1f86316c2a7f261c0d",
+  "ozet": {}
+ },
+ {
+  "tur": 41,
+  "islem": "Öğrenme ve uyutma F08, F09",
+  "sha256": "4384eafb233adf1969ad8f96aaa47e78c76531f7f87c08d890b00b152b34ca9e",
+  "onceki": "168ac43d5ab3d7a6ec7ace65d6672693db14f34ab4b238c29aa07584d49feb0e",
+  "ozet": {}
+ },
+ {
+  "tur": 42,
+  "islem": "Öğrenme ve uyutma F10, F11",
+  "sha256": "27730666b9442029e4526948b93fa17d222f4e0698232813944a1d5fc1c3f4b8",
+  "onceki": "4384eafb233adf1969ad8f96aaa47e78c76531f7f87c08d890b00b152b34ca9e",
+  "ozet": {}
+ },
+ {
+  "tur": 43,
+  "islem": "Öğrenme ve uyutma K00, K01",
+  "sha256": "2730d22ed415542ff14a07effc439c1951265c08b76291ce8b9c05188665f5d9",
+  "onceki": "27730666b9442029e4526948b93fa17d222f4e0698232813944a1d5fc1c3f4b8",
+  "ozet": {}
+ },
+ {
+  "tur": 44,
+  "islem": "Öğrenme ve uyutma K02, K03",
+  "sha256": "498369ab65b4ff06e8e635d59b917ff73547b9aea36f53827daa5489bf1fee4b",
+  "onceki": "2730d22ed415542ff14a07effc439c1951265c08b76291ce8b9c05188665f5d9",
+  "ozet": {}
+ },
+ {
+  "tur": 45,
+  "islem": "Öğrenme ve uyutma K04, K05",
+  "sha256": "9fbacdda60269c79a8c14b43ce54bdbc8500172e8e14cc1b9a04d2d5f1f0f41b",
+  "onceki": "498369ab65b4ff06e8e635d59b917ff73547b9aea36f53827daa5489bf1fee4b",
+  "ozet": {}
+ },
+ {
+  "tur": 46,
+  "islem": "Öğrenme ve uyutma K06, K07",
+  "sha256": "b88dd213002efed75766c70c0a08ba095034e18f1f6c66612303224a08089ce4",
+  "onceki": "9fbacdda60269c79a8c14b43ce54bdbc8500172e8e14cc1b9a04d2d5f1f0f41b",
+  "ozet": {}
+ },
+ {
+  "tur": 47,
+  "islem": "Öğrenme ve uyutma K08, K09",
+  "sha256": "8d1a3d2cecd1633b10a19b6ce3c6afc13e691cdf1b8408c39fd55b36e67a48bc",
+  "onceki": "b88dd213002efed75766c70c0a08ba095034e18f1f6c66612303224a08089ce4",
+  "ozet": {}
+ },
+ {
+  "tur": 48,
+  "islem": "Öğrenme ve uyutma K10, K11",
+  "sha256": "92b8791e9f78f6f1182a31facba40a03c642098a998abd2cb10ce55a5085a328",
+  "onceki": "8d1a3d2cecd1633b10a19b6ce3c6afc13e691cdf1b8408c39fd55b36e67a48bc",
+  "ozet": {}
+ },
+ {
+  "tur": 49,
+  "islem": "Ağırlık denetimi V",
+  "sha256": "2a3a91044a08bc169f62fee284e2c1df90293acbc7cd41dad7ffa584d4c47396",
+  "onceki": "92b8791e9f78f6f1182a31facba40a03c642098a998abd2cb10ce55a5085a328",
+  "ozet": {
+   "ikinci": 1447,
+   "ortak": 7722
+  }
+ },
+ {
+  "tur": 50,
+  "islem": "Etkin yollar V",
+  "sha256": "ad4fa2cc4adf410b479b978e16e6a0052742a92da76bdddcd3aee50b77b292a2",
+  "onceki": "2a3a91044a08bc169f62fee284e2c1df90293acbc7cd41dad7ffa584d4c47396",
+  "ozet": {
+   "ek_sayisi": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    3
+   ]
+  }
+ },
+ {
+  "tur": 51,
+  "islem": "İç kontrolü yeniden say V",
+  "sha256": "31635632650cdc374171792dfa814e4ffa3f364e49b81cadf08e10bc3d82a232",
+  "onceki": "ad4fa2cc4adf410b479b978e16e6a0052742a92da76bdddcd3aee50b77b292a2",
+  "ozet": {
+   "ret": 0
+  }
+ },
+ {
+  "tur": 52,
+  "islem": "Ağırlık denetimi U",
+  "sha256": "1740d8c8166bf48d9f8a2038f910660e0ee517409325014489c840c92f2fe951",
+  "onceki": "31635632650cdc374171792dfa814e4ffa3f364e49b81cadf08e10bc3d82a232",
+  "ozet": {
+   "ikinci": 1493,
+   "ortak": 7844
+  }
+ },
+ {
+  "tur": 53,
+  "islem": "Etkin yollar U",
+  "sha256": "d2f20dc8a0bdcb382283c70b795e752f79ad9eeb6fa4dcbf96dd16f5241a9cbd",
+  "onceki": "1740d8c8166bf48d9f8a2038f910660e0ee517409325014489c840c92f2fe951",
+  "ozet": {
+   "ek_sayisi": [
+    1,
+    1,
+    0,
+    2,
+    3,
+    1,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1
+   ]
+  }
+ },
+ {
+  "tur": 54,
+  "islem": "İç kontrolü yeniden say U",
+  "sha256": "9742c4e5b542000bbc52db496a5c158745e9c32d76dcdd1b560e23cc4f071bb2",
+  "onceki": "d2f20dc8a0bdcb382283c70b795e752f79ad9eeb6fa4dcbf96dd16f5241a9cbd",
+  "ozet": {
+   "ret": 0
+  }
+ },
+ {
+  "tur": 55,
+  "islem": "Ağırlık denetimi T",
+  "sha256": "5310661fa1a6019b8a2580a1ad1feeb89eddbbaf0b8942efd6d3b63fa36ed66a",
+  "onceki": "9742c4e5b542000bbc52db496a5c158745e9c32d76dcdd1b560e23cc4f071bb2",
+  "ozet": {
+   "ikinci": 1732,
+   "ortak": 8487
+  }
+ },
+ {
+  "tur": 56,
+  "islem": "Etkin yollar T",
+  "sha256": "c6359784ebc6b9fcbcce53fbf11e7c6a04aa5ee950b2eb6e0cb8147d3a5f5f10",
+  "onceki": "5310661fa1a6019b8a2580a1ad1feeb89eddbbaf0b8942efd6d3b63fa36ed66a",
+  "ozet": {
+   "ek_sayisi": [
+    0,
+    6,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2
+   ]
+  }
+ },
+ {
+  "tur": 57,
+  "islem": "İç kontrolü yeniden say T",
+  "sha256": "7eb141f75afb08dacf2776a4b70b065d801a97942516c18ebb202d63da582a02",
+  "onceki": "c6359784ebc6b9fcbcce53fbf11e7c6a04aa5ee950b2eb6e0cb8147d3a5f5f10",
+  "ozet": {
+   "ret": 0
+  }
+ },
+ {
+  "tur": 58,
+  "islem": "Ağırlık denetimi N",
+  "sha256": "8d5e932f574eebc3f3c0e685a26237ac1b01a116077191adb1da59280e9fb9c8",
+  "onceki": "7eb141f75afb08dacf2776a4b70b065d801a97942516c18ebb202d63da582a02",
+  "ozet": {
+   "ikinci": 1632,
+   "ortak": 8073
+  }
+ },
+ {
+  "tur": 59,
+  "islem": "Etkin yollar N",
+  "sha256": "8c11934540c603ebc8877d5791823313fa5b71c8c0b483ae1e1eafff1895a82a",
+  "onceki": "8d5e932f574eebc3f3c0e685a26237ac1b01a116077191adb1da59280e9fb9c8",
+  "ozet": {
+   "ek_sayisi": [
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "tur": 60,
+  "islem": "İç kontrolü yeniden say N",
+  "sha256": "d6da84b78062e4a0d7e1a74ab930e1b8b4fd696cf6a3ef2d3a3f3a158e4c6dc1",
+  "onceki": "8c11934540c603ebc8877d5791823313fa5b71c8c0b483ae1e1eafff1895a82a",
+  "ozet": {
+   "ret": 1
+  }
+ },
+ {
+  "tur": 61,
+  "islem": "Ağırlık denetimi E",
+  "sha256": "a806163e9439d7efb07601e106198a7f78008f35326676444ec5652de72e65d6",
+  "onceki": "d6da84b78062e4a0d7e1a74ab930e1b8b4fd696cf6a3ef2d3a3f3a158e4c6dc1",
+  "ozet": {
+   "ikinci": 1747,
+   "ortak": 8350
+  }
+ },
+ {
+  "tur": 62,
+  "islem": "Etkin yollar E",
+  "sha256": "c9e972a36b847c42f295e6c602c0c8705189e51a5ac09e421aba50cb34e3ce0c",
+  "onceki": "a806163e9439d7efb07601e106198a7f78008f35326676444ec5652de72e65d6",
+  "ozet": {
+   "ek_sayisi": [
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    6,
+    1,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "tur": 63,
+  "islem": "İç kontrolü yeniden say E",
+  "sha256": "a11fba750e5fddcbd82953de4f8239e904ed690e8f74d8be5758de51a555ab9f",
+  "onceki": "c9e972a36b847c42f295e6c602c0c8705189e51a5ac09e421aba50cb34e3ce0c",
+  "ozet": {
+   "ret": 1
+  }
+ },
+ {
+  "tur": 64,
+  "islem": "Ağırlık denetimi F",
+  "sha256": "d546b28fa78682feac12c5bea4ac23f44fb0a8e13ef5784fd6f058f7f257b632",
+  "onceki": "a11fba750e5fddcbd82953de4f8239e904ed690e8f74d8be5758de51a555ab9f",
+  "ozet": {
+   "ikinci": 1652,
+   "ortak": 8165
+  }
+ },
+ {
+  "tur": 65,
+  "islem": "Etkin yollar F",
+  "sha256": "08f4f8f7991909f11d6d3bafc85f7e59f3079984ff8f212bce0a775f2cbc3c53",
+  "onceki": "d546b28fa78682feac12c5bea4ac23f44fb0a8e13ef5784fd6f058f7f257b632",
+  "ozet": {
+   "ek_sayisi": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "tur": 66,
+  "islem": "İç kontrolü yeniden say F",
+  "sha256": "6796dc2d685e72f45eaded6cf1aa976ee62e1ef0af6e30b9e6dacc7075f3163a",
+  "onceki": "08f4f8f7991909f11d6d3bafc85f7e59f3079984ff8f212bce0a775f2cbc3c53",
+  "ozet": {
+   "ret": 1
+  }
+ },
+ {
+  "tur": 67,
+  "islem": "Ağırlık denetimi K",
+  "sha256": "179dcaef34f9c6248d8bf09b7bcdf4b893c28a84dc3319fc55645008d3dc2177",
+  "onceki": "6796dc2d685e72f45eaded6cf1aa976ee62e1ef0af6e30b9e6dacc7075f3163a",
+  "ozet": {
+   "ikinci": 1553,
+   "ortak": 7847
+  }
+ },
+ {
+  "tur": 68,
+  "islem": "Etkin yollar K",
+  "sha256": "4d29426beb78b0ad15e532ab8125939e972b219aa5e12794e7a6ea74ba6473b4",
+  "onceki": "179dcaef34f9c6248d8bf09b7bcdf4b893c28a84dc3319fc55645008d3dc2177",
+  "ozet": {
+   "ek_sayisi": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1
+   ]
+  }
+ },
+ {
+  "tur": 69,
+  "islem": "İç kontrolü yeniden say K",
+  "sha256": "eb85fe1b70a012bb7d9a1d1200005c362465a426b8176931e89ac339eb670e0d",
+  "onceki": "4d29426beb78b0ad15e532ab8125939e972b219aa5e12794e7a6ea74ba6473b4",
+  "ozet": {
+   "ret": 0
+  }
+ },
+ {
+  "tur": 70,
+  "islem": "Ortak on alanı ağırlıklardan yeniden hesapla",
+  "sha256": "2cff26355756f8a3a9832c443e1c92787d39ffbd37fcbf9eb4de0d0eb09aee61",
+  "onceki": "eb85fe1b70a012bb7d9a1d1200005c362465a426b8176931e89ac339eb670e0d",
+  "ozet": {
+   "ozet": "66b458b86b4e8692726cfec787b5fdc875cef610795e5b43436337323154f0d9"
+  }
+ },
+ {
+  "tur": 71,
+  "islem": "Seçim listelerini ayır",
+  "sha256": "75ea7d6c14b5be4536723fbcb5fb02ec6f76837a46cf8b0a7ba82206882e0225",
+  "onceki": "2cff26355756f8a3a9832c443e1c92787d39ffbd37fcbf9eb4de0d0eb09aee61",
+  "ozet": {
+   "kollar": [
+    "main",
+    "base",
+    "rev9",
+    "pair",
+    "noalt",
+    "random",
+    "readpair",
+    "oldread",
+    "focus",
+    "uniform",
+    "allnew"
+   ],
+   "ozet": "2efe659b26da06c53c630267c91c453ae1d5dfb406290f36cf9694953f373d90"
+  }
+ },
+ {
+  "tur": 72,
+  "islem": "Sınav, puanlama ve öğrenme kodları",
+  "sha256": "20b06de4daa24253b8166ae3f2964db77033e959c1c68fb574c1cdc639d5bf3a",
+  "onceki": "75ea7d6c14b5be4536723fbcb5fb02ec6f76837a46cf8b0a7ba82206882e0225",
+  "ozet": {}
+ },
+ {
+  "tur": 73,
+  "islem": "Sınav öncesi kilit",
+  "sha256": "d0d381976a769bf9e768b54f5d2a00af596229c722d0d4d2ad53ffa3275b8d28",
+  "onceki": "20b06de4daa24253b8166ae3f2964db77033e959c1c68fb574c1cdc639d5bf3a",
+  "ozet": {
+   "adet": 422,
+   "muhur": "8cb392d1f8aad2e4097957800a69843ad3b9a94fb5d6a10c364ca0fb4f37073e"
+  }
+ },
+ {
+  "tur": 74,
+  "islem": "Önceki bankaların denetimi",
+  "sha256": "24a17b4b7ace9f696168be597937f936b3edcb11a3d552846e471c18d369e225",
+  "onceki": "d0d381976a769bf9e768b54f5d2a00af596229c722d0d4d2ad53ffa3275b8d28",
+  "ozet": {
+   "adet": [
+    18432,
+    18432
+   ]
+  }
+ },
+ {
+  "tur": 75,
+  "islem": "REV4–REV9 duyularının ayrıklığı",
+  "sha256": "ff4c50f18c990b7bb8081903e851b3cdbb0990b3b82c32417978bd6dde8c131e",
+  "onceki": "24a17b4b7ace9f696168be597937f936b3edcb11a3d552846e471c18d369e225",
+  "ozet": {
+   "adet": [
+    36864,
+    36864
+   ]
+  }
+ },
+ {
+  "tur": 76,
+  "islem": "Ek C ve D bankalarını da dışarıda bırak",
+  "sha256": "da16f71871ed98253abab833d3f3a10a1812ea2c95b87628b8be225a2e69094d",
+  "onceki": "ff4c50f18c990b7bb8081903e851b3cdbb0990b3b82c32417978bd6dde8c131e",
+  "ozet": {
+   "adet": [
+    39936,
+    39936
+   ]
+  }
+ },
+ {
+  "tur": 77,
+  "islem": "Yeni sınav bankası 531",
+  "sha256": "c2910c1c2e2120b0edde31648cf54317a35ede5bcb38ae35a7039de227b4df00",
+  "onceki": "da16f71871ed98253abab833d3f3a10a1812ea2c95b87628b8be225a2e69094d",
+  "ozet": {
+   "adet": [
+    40704,
+    40704
+   ]
+  }
+ },
+ {
+  "tur": 78,
+  "islem": "Yeni sınav bankası 532",
+  "sha256": "eb119436a2bf6ff78360a4f5e98683ca44c06b82d4658030e5a095a9916b2de3",
+  "onceki": "c2910c1c2e2120b0edde31648cf54317a35ede5bcb38ae35a7039de227b4df00",
+  "ozet": {
+   "adet": [
+    41472,
+    41472
+   ]
+  }
+ },
+ {
+  "tur": 79,
+  "islem": "Yeni sınav bankası 533",
+  "sha256": "515816a1ac5504a4109202b302d9b6ef5b70f585380c7b532664c5dec515a067",
+  "onceki": "eb119436a2bf6ff78360a4f5e98683ca44c06b82d4658030e5a095a9916b2de3",
+  "ozet": {
+   "adet": [
+    42240,
+    42240
+   ]
+  }
+ },
+ {
+  "tur": 80,
+  "islem": "Yeni sınav bankası 534",
+  "sha256": "7a4a0f7eb09b8689b2481311d24505f9201848ed222d57d5ff9424e0fe5ed6ce",
+  "onceki": "515816a1ac5504a4109202b302d9b6ef5b70f585380c7b532664c5dec515a067",
+  "ozet": {
+   "adet": [
+    43008,
+    43008
+   ]
+  }
+ },
+ {
+  "tur": 81,
+  "islem": "Kilitli sınav VA",
+  "sha256": "5f696ffc4ccfb5e2b29193e80f71e9e6501747a71027b4e4aa2a7125702d70e6",
+  "onceki": "7a4a0f7eb09b8689b2481311d24505f9201848ed222d57d5ff9424e0fe5ed6ce",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "770938f9f15a6c816791b6bdbc1817fe1c2efdc2795725a3a2d044cbd346cd1c"
+  }
+ },
+ {
+  "tur": 82,
+  "islem": "Kilitli sınav VB",
+  "sha256": "c3aa88838f281afa0542d4ab0e26be69720a974fc08aa33cedc50db74ca36f4a",
+  "onceki": "5f696ffc4ccfb5e2b29193e80f71e9e6501747a71027b4e4aa2a7125702d70e6",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "78eec4e8c32bfec06070d98ac3469225b93e03fd6e6e69d197e54d2f0d1f565e"
+  }
+ },
+ {
+  "tur": 83,
+  "islem": "Kilitli sınav UA",
+  "sha256": "a034883fad123f4a192937656ed3ea4e0f8bc6f507022648eea8f6082c49328f",
+  "onceki": "c3aa88838f281afa0542d4ab0e26be69720a974fc08aa33cedc50db74ca36f4a",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "424fdb5a0f7d80c14c6c700e304d746cdab44f3a48a7d71b32b89ccb89e8aa88"
+  }
+ },
+ {
+  "tur": 84,
+  "islem": "Kilitli sınav UB",
+  "sha256": "068bc729688b724b7d1e6b25682a88e282a213bd52076c46d60492dad1b34f69",
+  "onceki": "a034883fad123f4a192937656ed3ea4e0f8bc6f507022648eea8f6082c49328f",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "ebccb1ffa0eacef84884f4da420f2eeb1c5c063d3d2bfed4020be9d64b4d92f6"
+  }
+ },
+ {
+  "tur": 85,
+  "islem": "Kilitli sınav TA",
+  "sha256": "9c41007aba947482d50844a709afaa45fd3ef2839de168495e07f2f797963fd4",
+  "onceki": "068bc729688b724b7d1e6b25682a88e282a213bd52076c46d60492dad1b34f69",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "9c9818dcebb8e6f53adffd8f4b260873ba7f513404a0d2e90b5a6628a3e43f17"
+  }
+ },
+ {
+  "tur": 86,
+  "islem": "Kilitli sınav TB",
+  "sha256": "ea7b596be5b3d901065a7be2567860761a1231399e036a0efa661680936c97ab",
+  "onceki": "9c41007aba947482d50844a709afaa45fd3ef2839de168495e07f2f797963fd4",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "968511f884d227477addcc3957a29024d77cc4a412fc0f7029ad66c8b156907c"
+  }
+ },
+ {
+  "tur": 87,
+  "islem": "Kilitli sınav NA",
+  "sha256": "8ba12f636d81859ef8d543cd40232f3f3ea136ff4b414d84b97985edce1b86f9",
+  "onceki": "ea7b596be5b3d901065a7be2567860761a1231399e036a0efa661680936c97ab",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "8e0a2b8d98f8208741332cceaf289664a3aabf01087efc52288dfd93d1fe212a"
+  }
+ },
+ {
+  "tur": 88,
+  "islem": "Kilitli sınav NB",
+  "sha256": "0736daa6cce52fa77714eb394a1161e0763918e5f0e29426c50fbdc64dd76882",
+  "onceki": "8ba12f636d81859ef8d543cd40232f3f3ea136ff4b414d84b97985edce1b86f9",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "63aa03b5b38eda9e6f069f3bc5d9665b7f164acdf7da46112ad522d7ffa6b1f9"
+  }
+ },
+ {
+  "tur": 89,
+  "islem": "Kilitli sınav EA",
+  "sha256": "852095561d638384717460c7238bc3fae96b18aec62a2fa4075dcf0ae23670ac",
+  "onceki": "0736daa6cce52fa77714eb394a1161e0763918e5f0e29426c50fbdc64dd76882",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "6143a93c324bca918291d3b53d706d27ec69ac6fc7d848e4ea685bbf6efcf2bc"
+  }
+ },
+ {
+  "tur": 90,
+  "islem": "Kilitli sınav EB",
+  "sha256": "6849267502f5e42cc8cd1cbbf557c737f4574b756f347a7c0f0fddf928622df7",
+  "onceki": "852095561d638384717460c7238bc3fae96b18aec62a2fa4075dcf0ae23670ac",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "1d311f151f5042c53f586b8badf692d42c8d0736aceefdf9707bcb8b75ca4b98"
+  }
+ },
+ {
+  "tur": 91,
+  "islem": "Kilitli sınav FA",
+  "sha256": "4678c023f082166878642356b8734e121b61248cc327d0309510293177aa2c6f",
+  "onceki": "6849267502f5e42cc8cd1cbbf557c737f4574b756f347a7c0f0fddf928622df7",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "b0fe583c0bb4c8054211a95da55a202cb11adc2b973a7d682af692b50f49d0c3"
+  }
+ },
+ {
+  "tur": 92,
+  "islem": "Kilitli sınav FB",
+  "sha256": "916de04bc426811b30c621bad1edcb8f87f1f27db1e4155d349b554104193f36",
+  "onceki": "4678c023f082166878642356b8734e121b61248cc327d0309510293177aa2c6f",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "0b9fc9c1c2e814b6b1d0be621da809b5206c36e4028275357eaf963dd5362ed4"
+  }
+ },
+ {
+  "tur": 93,
+  "islem": "Kilitli sınav KA",
+  "sha256": "c4f519134c10292a7d7dfcb1a4becec3f9c0fc44d979a966f7d5e27e827da465",
+  "onceki": "916de04bc426811b30c621bad1edcb8f87f1f27db1e4155d349b554104193f36",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "1fa615a21a8279c9b96cfa8fd07e643f53fee56609e119feacf71d308b5997f9"
+  }
+ },
+ {
+  "tur": 94,
+  "islem": "Kilitli sınav KB",
+  "sha256": "c1dc43e756c698ee202374aceb4bbb4a31efff05f410bef63934be5249d1b968",
+  "onceki": "c4f519134c10292a7d7dfcb1a4becec3f9c0fc44d979a966f7d5e27e827da465",
+  "ozet": {
+   "adet": [
+    12,
+    10,
+    256,
+    2
+   ],
+   "ozet": "db5861a7695f69ec1ecdc142a2f979dfdb7f4181d51b1c66c470807dfc4c9fee"
+  }
+ },
+ {
+  "tur": 95,
+  "islem": "Alan, öğrenci ve grup barajları",
+  "sha256": "a96cc0bd16cf41700985e54f3f810ef41ba817186ae7bfe62e3c92538dd9c6f0",
+  "onceki": "c1dc43e756c698ee202374aceb4bbb4a31efff05f410bef63934be5249d1b968",
+  "ozet": {
+   "sayim": {
+    "allnew": {
+     "dogru": 398876,
+     "hedef": true,
+     "n": 84
+    },
+    "base": {
+     "dogru": 394692,
+     "hedef": false,
+     "n": 76
+    },
+    "focus": {
+     "dogru": 399735,
+     "hedef": true,
+     "n": 84
+    },
+    "main": {
+     "dogru": 401453,
+     "hedef": true,
+     "n": 84
+    },
+    "noalt": {
+     "dogru": 401335,
+     "hedef": false,
+     "n": 83
+    },
+    "oldread": {
+     "dogru": 406169,
+     "hedef": true,
+     "n": 84
+    },
+    "pair": {
+     "dogru": 406005,
+     "hedef": true,
+     "n": 84
+    },
+    "random": {
+     "dogru": 401365,
+     "hedef": true,
+     "n": 84
+    },
+    "readpair": {
+     "dogru": 400403,
+     "hedef": true,
+     "n": 84
+    },
+    "rev9": {
+     "dogru": 405679,
+     "hedef": true,
+     "n": 84
+    },
+    "uniform": {
+     "dogru": 399892,
+     "hedef": true,
+     "n": 84
+    }
+   }
+  }
+ },
+ {
+  "tur": 96,
+  "islem": "Bağımsız iki puanlama kodu",
+  "sha256": "0671d0c8cee23755916d222a8e6a215ed96881014f99883f5ca0285e19fe0884",
+  "onceki": "a96cc0bd16cf41700985e54f3f810ef41ba817186ae7bfe62e3c92538dd9c6f0",
+  "ozet": {
+   "grup": 154,
+   "karar": 1848
+  }
+ },
+ {
+  "tur": 97,
+  "islem": "Düzeltilen ve bozulan kararlar",
+  "sha256": "ea70f2a588c6f790f19ccbacb0d5ca1c9f18809c6aec928f7424834698ac3f2a",
+  "onceki": "0671d0c8cee23755916d222a8e6a215ed96881014f99883f5ca0285e19fe0884",
+  "ozet": {}
+ },
+ {
+  "tur": 98,
+  "islem": "Etkin blok ve dizi yükü",
+  "sha256": "aac3cc087572b1ff116cfd26f93b5b9c72346e66930a4b4cc2b30eb4c248d0f8",
+  "onceki": "ea70f2a588c6f790f19ccbacb0d5ca1c9f18809c6aec928f7424834698ac3f2a",
+  "ozet": {
+   "ortak": 56488,
+   "yeni": 23
+  }
+ },
+ {
+  "tur": 99,
+  "islem": "Sıra bazında eşleştirilmiş belirsizlik",
+  "sha256": "359b1d53349e5357eb67f24342110adc4b4b12733fdad04c89b7ed174433fcfe",
+  "onceki": "aac3cc087572b1ff116cfd26f93b5b9c72346e66930a4b4cc2b30eb4c248d0f8",
+  "ozet": {}
+ },
+ {
+  "tur": 100,
+  "islem": "Ana hüküm ve koruma",
+  "sha256": "555e1888c1ff48ddfb34fc1d1b67bf77bee77047944f903b76b5d5a05ccef2f1",
+  "onceki": "359b1d53349e5357eb67f24342110adc4b4b12733fdad04c89b7ed174433fcfe",
+  "ozet": {
+   "eski_esit": 61440,
+   "hedef": true,
+   "kuculdu": true,
+   "ustun": false,
+   "kollar": {
+    "allnew": {
+     "dogru": 398876,
+     "hedef": true,
+     "n": 84
+    },
+    "base": {
+     "dogru": 394692,
+     "hedef": false,
+     "n": 76
+    },
+    "focus": {
+     "dogru": 399735,
+     "hedef": true,
+     "n": 84
+    },
+    "main": {
+     "dogru": 401453,
+     "hedef": true,
+     "n": 84
+    },
+    "noalt": {
+     "dogru": 401335,
+     "hedef": false,
+     "n": 83
+    },
+    "oldread": {
+     "dogru": 406169,
+     "hedef": true,
+     "n": 84
+    },
+    "pair": {
+     "dogru": 406005,
+     "hedef": true,
+     "n": 84
+    },
+    "random": {
+     "dogru": 401365,
+     "hedef": true,
+     "n": 84
+    },
+    "readpair": {
+     "dogru": 400403,
+     "hedef": true,
+     "n": 84
+    },
+    "rev9": {
+     "dogru": 405679,
+     "hedef": true,
+     "n": 84
+    },
+    "uniform": {
+     "dogru": 399892,
+     "hedef": true,
+     "n": 84
+    }
+   }
+  }
+ }
+]

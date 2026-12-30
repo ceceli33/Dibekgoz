@@ -1,0 +1,62 @@
+{
+  "old": {
+    "files": 13,
+    "sha256": "219a0eee8b799a94380119a3c495030e04717c7c2a1c8e88ee1a8b95e2b6fa18"
+  },
+  "V_models": {
+    "files": 59,
+    "sha256": "a73411634a1375435f82dd050f3f6d8e643f748ef66baa80297124bd60604380"
+  },
+  "V_weights": {
+    "files": 24,
+    "sha256": "b533438d71667fbd724ef5cafeaefb245c1a00a810d6b397cd11c208049cdcee"
+  },
+  "U_models": {
+    "files": 96,
+    "sha256": "51bc6938b396fb5cc2cd82363c4d6195afa9a81bb3302bf20e6e9962987465cc"
+  },
+  "U_weights": {
+    "files": 24,
+    "sha256": "846da197b2d6fdfec9339633c01e0cc9b28b679e201786d89b322db7df812882"
+  },
+  "T_models": {
+    "files": 96,
+    "sha256": "0af05cd696819706d1da0263efcd0a7e229162d5cc7654131d84b8350a7d4b19"
+  },
+  "T_weights": {
+    "files": 24,
+    "sha256": "29f924b5fa2b531ec761f5a11b7b843426fce544a336f7d27ea5848a6aa75904"
+  },
+  "N_models": {
+    "files": 95,
+    "sha256": "1aed97807c5ec71f9207aef8d4fed5af2cac96a9681662246954811f7040da2d"
+  },
+  "N_weights": {
+    "files": 24,
+    "sha256": "a614c2481be5d79c404eda35b1b092f649c7e8244ff2cc0ab8ffba7b1146d16e"
+  },
+  "E_models": {
+    "files": 94,
+    "sha256": "e8e6d1f7d4b55bb3f5ad44738c77fb75ada29f529790b1af00d0c827df60b4a5"
+  },
+  "E_weights": {
+    "files": 24,
+    "sha256": "d0bd81a17075b1fa4d622bd78008fa2908bc9aaa2c85bd426455468bf5f2d2c5"
+  },
+  "F_models": {
+    "files": 96,
+    "sha256": "8e2de5c69902de5cafd19a79c08377ec43d1e18b4e6502e6ed33b14550788440"
+  },
+  "F_weights": {
+    "files": 24,
+    "sha256": "a501ceb232d65a1a9863f217df7ad1020b11c1636cef3aac34ce3a787ff6d86c"
+  },
+  "K_models": {
+    "files": 94,
+    "sha256": "e7f51f4caa4a87a41b8a05e0970c6cdd6cb1049589579c72cc9f0239bf72edcc"
+  },
+  "K_weights": {
+    "files": 24,
+    "sha256": "204e651e9b88bbe40ae4ed310c5f27ad85529e3e6a853f1d253f187f478f28a8"
+  }
+}
